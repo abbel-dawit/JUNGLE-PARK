@@ -3538,6 +3538,38 @@ body.cif-on{overflow:hidden}
 @media (max-width:430px){.appbar{gap:6px}.appbar .iconbtn{width:38px;height:38px}.appbar .status{padding:6px}.appbar .brand{font-size:15.5px}}
 @media (max-width:360px){.appbar .brand>span:last-child{display:none}}
 /*__V35CSS_END__*/
+/* ===== v3.6 ===== */
+/* heart rate removed: hide every leftover entry point */
+[data-act="pairHr"],[data-act="liveHealth"],[data-act="openHealth"],[data-act="whoopConnect"],.hr-chip,.hl-btn,.hr-card,.devs-card,.hr-row-wrap,.hero-chips:empty{display:none!important}
+/* notifications: padded highlight, unread dot centred */
+.nt-row{padding:12px 14px;align-items:center;gap:12px}
+.nt-row .nt-dot{margin:0;align-self:center}
+.nt-row.unread{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* your progress (from your coach) */
+.hub-card{display:flex;flex-direction:column;gap:12px}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:min-content;align-content:start;flex:none}
+.o4 .hub-card,.hub-card{flex:none;height:auto}
+.hub-t{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);text-align:left;cursor:pointer;font:inherit;position:relative;min-width:0}
+.hub-t:active{transform:scale(.985)}
+.hub-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.hub-ic .ico{width:19px;height:19px}
+.hub-tt{display:flex;flex-direction:column;min-width:0;max-width:100%}.hub-tt b{font-size:14px}.hub-tt small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hub-v{position:absolute;top:14px;right:14px;font-size:20px;line-height:1}.hub-v small{font-size:11px;color:var(--muted)}
+.hub-note{margin:0;font-size:13px;color:var(--muted)}
+.hub-view{display:flex;flex-direction:column;gap:12px}
+.hv-item{border:1px solid var(--line);border-radius:18px;background:var(--surface-2);padding:14px}
+.hv-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.hv-h>div{display:flex;flex-direction:column;min-width:0}
+.hv-note{margin:8px 0 0;font-size:13.5px;font-style:italic;color:var(--muted)}
+.hv-ex{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.hv-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hv-ph{display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:11.5px}.hv-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.cl-log{display:flex;flex-direction:column;gap:8px}
+.cl-log-f{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+/* buddy board: the photo to send sits inside the message box */
+.bc-in.has-att{flex-wrap:wrap;border-radius:22px;padding:8px}
+.bc-att{flex-basis:100%;display:flex;align-items:center;gap:10px;padding:6px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.bc-att img{width:54px;height:54px;object-fit:cover;border-radius:12px;flex:none}
+.bc-att-t{flex:1;min-width:0;display:flex;flex-direction:column}.bc-att-t b{font-size:13.5px}.bc-att-t small{font-size:12px;color:var(--muted)}
+
 </style>
 <div id="splash" aria-live="polite" aria-label="Loading JUNGLE PARK"><div class="sp-bg"></div><div class="sp-in">
  <span class="logo sp-logo"><i class="paw"></i></span><div class="sp-title">JUNGLE PARK</div>
@@ -4756,15 +4788,7 @@ function jTrain(el){
       ${(()=>{const mg=mainGymId();return `<div class="field"><label for="gymSel">Select gym</label><select class="inp gym-sel" id="gymSel">${S.gyms.map(g=>`<option value="${g.id}" ${g.id===mg?'selected':''}>${esc(g.name)}${g.city?' · '+esc(g.city):''}${g.id===mg&&S.gyms.length>1?' (main)':''}</option>`).join('')}<option value="home" ${mg==='home'?'selected':''}>Home or outdoors</option></select></div>
       ${S.gyms.length?'':`<p class="ci-empty">Training at a gym? Add it, or scan the QR code at the front desk.</p>`}
       <div class="ci-btns"><button class="btn ci-go ci-main" data-act="scan" aria-label="Scan the gym's QR code to check in">${ICON.scan} QR check-in</button><button class="btn ci-qr" data-act="checkIn">${ICON.pin} Check in</button></div>`})()}</div>`}${myReqsCard()}`;
-  const J_log=`<div class="slide-h"><h3>Training log</h3><small>Tap a card to open it</small></div><div class="card${fd('j-sess')}"><div class="card-h"><h3>Session history</h3><span class="muted" style="font-size:13px">${S.sessions.length} sessions</span></div>${histList('sessions')}</div>
-   ${workoutsCard()}
-   ${reportsCard()}
-   ${hrTrendCard()}
-   ${weightCard()}
-   ${photosCard()}
-   ${exLogCard()}
-   ${prCard()}
-   ${perGym.length?`<div class="card${fd('j-gyms')}"><div class="card-h"><h3>Your gyms</h3><span class="muted" style="font-size:13px">${perGym.length}</span></div><div class="list">${perGym.map(({g,n})=>`<div class="li"><span class="badge">${ICON.pin}</span><span class="t"><b>${esc(g.name)}</b><small>${esc(g.city||'')}</small></span>${g.gid?`<span data-memfor="${g.gid}"></span>`:''}<span class="r num">${n}<small>check-ins</small></span><button class="iconbtn" data-act="delGym" data-id="${g.id}" aria-label="Remove ${esc(g.name)}">${ICON.trash}</button></div>`).join('')}</div></div>`:''}`;
+  const J_log=progressHub();
   const pill=(c,ic,lab,val,unit,sub,pct)=>`<div class="card metric ic fx mrow" style="--tint:${c}"><span class="mt">${lab}</span><span class="mi" style="background:${c}">${ic}</span><div class="v num">${val}<small>${unit}</small></div>${pct!=null?`<span class="meter"><i style="width:${Math.max(0,Math.min(100,pct)).toFixed(0)}%"></i></span>`:''}<span class="fx-sub">${sub}</span></div>`;
   const J_rate=`<div class="slide-h"><h3>Session rate</h3><span class="pill ${rate>=target?'g':rate>=target*.6?'w':'n'}">${rate>=target?'8 week avg on target':rate>=target*.6?'8 week avg close':'8 week avg below'}</span></div>
    <div class="stack-m park-stats">
@@ -4772,7 +4796,6 @@ function jTrain(el){
     ${pill('#E2553A',ICON.fire,'Week streak',`<span data-count="${streak}">${streak}</span>`,streak===1?'week':'weeks',streak?'Keep it alive':'Start one this week',null)}
     ${pill('#6F9BE0',ICON.clock,'Avg session',avgMin?fmtMin(avgMin):'0m','',`${fmtMin(wk.gymMin)} this week`,null)}
     ${pill('#8C6FE0','<span class="ico mico lifti" aria-hidden="true"></span>','Volume this week',`<span data-count="${Math.round(vol)}">${Math.round(vol).toLocaleString()}</span>`,'kg','Reps × weight',null)}
-    ${pill('#E5383B',HEARTF,'Avg heart rate',avgHr8()||'--','bpm',avgHr8()?'Last 8 weeks':'Measure to start tracking',null)}
    </div>`;
   if(WK.on&&!DK.wv){DK.pos.jtrain=0;DK.wv=1}if(!WK.on)DK.wv=0;
   el.innerHTML=`<div class="lay2"><div class="lay-col"><section class="o1">${J_dash}</section><section class="o4">${J_log}</section></div><div class="lay-col"><section class="o2">${J_ci}${coachWeekCard()}${coachPlanCard()}</section><section class="o3 pk-pills">${J_rate}</section></div></div>`;
@@ -8058,10 +8081,10 @@ RENDER.home=()=>{
      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.4"/><circle cx="18" cy="18" r="15.5" fill="none" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${(pct/100*97.4).toFixed(1)} 97.4"/></svg><b class="num"><span><span data-count="${pct}">${pct}</span>%</span></b></div></div>
      <div class="wi-days">${wkDays.map(d=>`<div class="wi-d ${d.today?'today':''} ${d.fut?'fut':''}"><span class="wi-bar">${d.run?`<i class="r" title="Run"></i>`:''}${d.gym?`<i class="g" title="Gym"></i>`:''}</span><small>${d.l}</small></div>`).join('')}</div>
      <div class="daily-meta"><span class="pill wi-pill">${ICON.bolt} Level ${L.lvl}</span><span class="pill wi-pill">${ICON.fire} ${streak} week streak</span><span class="wi-leg"><i class="r"></i>Run<i class="g"></i>Gym</span></div></div>
-   ${today&&(today.gym||today.run)?`<div class="card"><div class="card-h"><h3>Today's plan</h3><button class="link" data-act="goSched">Schedule</button></div><div class="list">
+   ${today&&(today.gym||today.run)?`<div class="card"><div class="card-h"><h3>Today's plan</h3><button class="link" data-act="goTrain">Your week</button></div><div class="list">
      ${today.gym?`<div class="li"><span class="badge">${ICON.gym}</span><span class="t"><b>${esc(today.gym.l)}</b><small>${hhmm(today.gym.s)} to ${hhmm(today.gym.e)}</small></span></div>`:''}
      ${today.run?`<div class="li"><span class="badge">${ICON.run}</span><span class="t"><b>Easy run</b><small>${hhmm(today.run.s)} to ${hhmm(today.run.e)}</small></span></div>`:''}</div></div>`:''}
-   <div class="sec-t">Health metrics<button class="link" data-act="openHealth">More stats →</button></div>
+   <div class="sec-t">This week</div>
    <div class="stack-m" aria-label="Health metrics">
     <div class="card metric ic fx mrow" style="--tint:var(--g-run)" title="Distance this week"><span class="mi" style="background:var(--g-run)">${ICON.run}</span><span class="mt">Distance<small>this week</small></span><svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="${sp}" fill="none" stroke="var(--g-run)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="v num"><span data-count="${(wk.dist/U()).toFixed(1)}" data-dec="1">${fmtDist(wk.dist,1)}</span><small>${uName()}</small></div></div>
     <div class="card metric ic fx mrow" style="--tint:var(--g-gym)" title="Gym sessions this week"><span class="mi" style="background:var(--g-gym)">${ICON.gym}</span><span class="mt">Gym sessions<small>this week</small></span><span class="meter"><i style="width:${Math.min(100,wk.gym/target*100).toFixed(0)}%"></i></span><div class="v num"><span data-count="${wk.gym}">${wk.gym}</span><small>/ ${target}</small></div></div>
@@ -11957,6 +11980,89 @@ function renderBoard(){const box=$('#boardCard');if(!box)return;const cut=+S.boa
        const mine=WALL[S.profile.id]||[];if(mine.length>=40){for(const old of mine.slice(39))NET.db.doc(`w/${S.profile.id}/posts/${old._id}`).delete().catch(()=>{})}}catch(err){dbErr(err);toast('Could not send right now')}}}}
 
 //__V35_END__
+
+// ================= v3.6 =================
+// ---------- Coach icon (from the supplied artwork): a coach with a cap and a whistle ----------
+ICON.coach='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.4C7.5 4.3 9.5 1.6 12 1.6s4.5 2.7 4.5 5.8v1.8c0 2.4-2 4.1-4.5 4.1s-4.5-1.7-4.5-4.1z"/><path d="M7.6 4.9h8.8l-1.2 2H8.8z"/><path d="M2 22.4l1.1-4.9a3.2 3.2 0 0 1 2.4-2.4l3.4-.9M15.1 14.2l3.4.9a3.2 3.2 0 0 1 2.4 2.4l1.1 4.9zM2 22.4h20"/><path d="M8.9 14.2 12 17.4l3.1-3.2"/><circle cx="12" cy="19.2" r="1.6"/><path d="M6.2 18.3v4.1M17.8 18.3v4.1"/></svg>';
+try{document.querySelectorAll('#jSeg button[data-j="coach"] .ico').forEach(i=>i.outerHTML=ICON.coach)}catch(e){}
+
+// ---------- Heart rate removed ----------
+// The camera heart-rate scan, WHOOP pairing, the heart-rate cards, chips and the health page are gone from the app.
+ACT.pairHr=()=>{};ACT.liveHealth=()=>{};ACT.liveHealthFull=()=>{};ACT.openHealth=()=>{};ACT.whoopConnect=()=>{};
+function devicesCard(){return ''}
+function hrTrendCard(){return ''}
+RENDER.health=()=>{go('home')};
+
+// ---------- Home: find a gym / find a coach instead of "Build my plan" ----------
+function hasGymNow(){try{return (S.gyms||[]).length>0||Object.values(S.gymReqs||{}).some(r=>r&&(r.status==='active'||r.status==='approved'))}catch(e){return false}}
+ACT.findGym=()=>{jTab='gyms';go('jungle')};
+ACT.findCoach=()=>{jTab='coach';go('jungle')};
+ACT.goSched=()=>{jTab='train';go('jungle')};ACT.goPlan=()=>{jTab='train';go('jungle')};
+const GO_ARROW='<span class="todo-go"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
+function noteCarousel(today){const sl=[];
+  if(profileTodo())sl.push(`<button class="nt-slide" data-act="finishProfile"><span class="watch-ico">${USERSVG}</span><span class="t"><b>Finish your intake form</b><small>Your answers are shared with the coach you hire, so they can plan your training safely.</small><span class="nt-prog"><span class="nt-bar"><i style="width:${intakePct()}%"></i></span><b class="num">${intakePct()}%</b></span><span class="nt-cta">${ICON.pen} Finish now</span></span>${GO_ARROW}</button>`);
+  if(!hasGymNow())sl.push(`<button class="nt-slide" data-act="findGym"><span class="watch-ico">${GYMSVG}</span><span class="t"><b>Find a gym</b><small>Browse gyms near you, see prices and opening hours, and join in a few taps. Check in with the gym's QR code.</small><span class="nt-cta">${ICON.pin} Find a gym</span></span>${GO_ARROW}</button>`);
+  if(!hasCoach())sl.push(`<button class="nt-slide" data-act="findCoach"><span class="watch-ico">${ICON.coach}</span><span class="t"><b>Find a coach</b><small>A coach sets up your workouts, weekly schedule, check-ins and records, and you follow along in the app.</small><span class="nt-cta">${ICON.coach} Find a coach</span></span>${GO_ARROW}</button>`);
+  if(!sl.length)return '';
+  return `<div class="card nt-car todo-card" aria-roledescription="carousel" aria-label="Getting started"><div class="nt-track" tabindex="0">${sl.join('')}</div>${sl.length>1?`<div class="nt-dots" role="tablist">${sl.map((_,i)=>`<button role="tab" class="${i?'':'on'}" data-nt="${i}" aria-label="Step ${i+1} of ${sl.length}"></button>`).join('')}</div>`:''}</div>`}
+
+// ---------- Progress set up by the coach, shown to the client in view windows ----------
+// Coach (client page): add weight check-ins and personal records; progress photos, workouts and programs as before.
+// Client (Jungle → Train): one "Your progress" card with a tile for each thing the coach has set up. Tiles open read-only views.
+var CLOG=[],CLOG_SUB=null;
+function watchCoachLog(){if(CLOG_SUB||!NET.db)return;const me=S.profile.id;CLOG_SUB=NET.db.collection(`cplans/${me}/log`).onSnapshot(q=>{const L=q.docs.map(d=>Object.assign({_id:d.id},d.data())).sort((a,b)=>b.t-a.t);const was=CLOG.length;const nw=L.filter(x=>!CLOG.some(y=>y._id===x._id));CLOG=L;
+  if(was&&nw.length)nw.forEach(x=>addNotif({id:'clog:'+x._id,kind:'coach',title:x.type==='weight'?`Check-in from ${x.coach||'your coach'}: ${x.kg} kg`:`New record from ${x.coach||'your coach'}: ${x.ex} ${x.val}`,go:'tab:jungle'}));
+  if(cur==='jungle'&&jTab==='train'&&!document.querySelector('.sheet'))RENDER.jungle()},()=>{})}
+function coachPhotos(){try{return myPhotos().filter(p=>p.coach)}catch(e){return []}}
+function progressHub(){try{watchCoachWorkouts();watchCoachPrograms();watchCoachLog();watchMyPhotos()}catch(e){}
+  const coach=hasCoach();const W=(typeof CW!=='undefined'?CW:[]);const P=(typeof CPROG!=='undefined'?CPROG:[]);const wt=CLOG.filter(x=>x.type==='weight');const pr=CLOG.filter(x=>x.type==='pr');const ph=coachPhotos();const ses=S.sessions||[];
+  const tile=(k,ico,t,v,s)=>`<button class="hub-t" data-hub="${k}"><span class="hub-ic">${ico}</span><span class="hub-tt"><b>${t}</b><small>${s}</small></span><b class="hub-v num">${v}</b></button>`;
+  const T=[];
+  if(W.length)T.push(tile('wk',ICON.gym,'Workouts',W.length,'Assigned by your coach'));
+  if(P.length)T.push(tile('prog',ICON.bolt,'Program',P.length,esc(P[0].name||'Training program')));
+  if(wt.length)T.push(tile('wt','<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a4.5 4.5 0 0 1 7 0l-2.3 2.2"/></svg>','Weight check-ins',wt[0].kg+'<small> kg</small>',relDate(wt[0].t)));
+  if(pr.length)T.push(tile('pr',ICON.trophy||ICON.bolt,'Records',pr.length,esc(pr[0].ex)+' · '+esc(pr[0].val)));
+  if(ph.length)T.push(tile('ph',ICON.cam,'Progress photos',ph.length,'Taken by your coach'));
+  const mine=ses.length?tile('ses',ICON.clock,'Session history',ses.length,'Your check-ins and workouts'):'';
+  if(!T.length&&!mine)return '';
+  return `<div class="slide-h"><h3>Your progress</h3><small>${coach?'Set up and updated by your coach':'Tap to view'}</small></div>
+   <div class="card hub-card"><div class="hub-grid">${T.join('')}${mine}</div>${coach&&!T.length?`<p class="hub-note">Workouts, check-ins, records and photos from your coach show up here once they add them.</p>`:''}${!coach?`<button class="btn soft block" data-act="findCoach">${ICON.coach} Find a coach to track your progress</button>`:''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hub]');if(!b)return;hubOpen(b.dataset.hub)});
+function hubOpen(k){const W=(typeof CW!=='undefined'?CW:[]);const P=(typeof CPROG!=='undefined'?CPROG:[]);
+  if(k==='wk')openSheet('Workouts from your coach',`<div class="hub-view">${W.map(w=>`<div class="hv-item"><div class="hv-h"><div><b>${esc(w.name)}</b><small class="muted">${esc(w.coach||'Your coach')}${w.day?' · '+esc(w.day):''} · ${(w.ex||[]).length} exercises</small></div><button class="btn sm" data-act="wkStart" data-id="${esc(w._id)}" data-src="coach">${ICON.play} Start</button></div>${w.note?`<p class="hv-note">“${esc(w.note)}”</p>`:''}<ol class="hv-ex">${(w.ex||[]).map(x=>`<li><b>${esc(x.n)}</b> <small>${[x.sets&&x.reps?x.sets+'×'+x.reps:x.sets?x.sets+' sets':'',x.kg?(isNaN(+x.kg)?esc(x.kg):x.kg+' kg'):'',x.time||'',x.rest?'rest '+x.rest+' s':''].filter(Boolean).join(' · ')}</small>${x.note?`<br><small class="muted">${esc(x.note)}</small>`:''}</li>`).join('')}</ol></div>`).join('')}</div>`);
+  else if(k==='prog')openSheet('Your program',`<div class="hub-view">${P.map(a=>{const pr=Object.assign({},progById(a.pid)||{},a.custom?{days:a.custom}:{});const wk=Math.floor((Date.now()-a.start)/(7*864e5))+1;return `<div class="hv-item"><div class="hv-h"><div><b>${esc(a.name||pr.name||'Program')}</b><small class="muted">${esc(a.coach||'Your coach')} · week ${Math.max(1,Math.min(wk,pr.weeks||wk))} of ${pr.weeks||'?'}</small></div></div>${a.note?`<p class="hv-note">“${esc(a.note)}”</p>`:''}<ol class="hv-ex">${(pr.days||[]).map(d=>`<li><b>${esc(d.name)}</b> <small>${(d.ex||[]).length} exercises</small></li>`).join('')}</ol></div>`}).join('')}<p class="muted" style="font-size:13px">Program days are on your weekly calendar.</p></div>`);
+  else if(k==='wt'){const L=CLOG.filter(x=>x.type==='weight');const asc=L.slice().reverse();const ch=asc.length>1?(asc[asc.length-1].kg-asc[0].kg):0;
+    openSheet('Weight check-ins',`<div class="hub-view"><div class="kpis num"><div class="kpi"><small>Latest</small><b>${L[0].kg} kg</b></div><div class="kpi"><small>Change</small><b>${ch>0?'+':''}${ch.toFixed(1)} kg</b></div><div class="kpi"><small>Check-ins</small><b>${L.length}</b></div></div>${asc.length>1?barsSvg(asc.slice(-12).map(x=>({l:new Date(x.t).toLocaleDateString([],{day:'numeric',month:'short'}),v:+x.kg})),{line:1,fmt:v=>v.toFixed(1)}):''}<div class="list">${L.map(x=>`<div class="li"><span class="t"><b class="num">${x.kg} kg</b><small>${fmtDate(x.t)} · ${esc(x.coach||'Your coach')}</small>${x.note?`<small class="muted">${esc(x.note)}</small>`:''}</span></div>`).join('')}</div></div>`)}
+  else if(k==='pr'){const L=CLOG.filter(x=>x.type==='pr');openSheet('Records',`<div class="hub-view"><div class="list">${L.map(x=>`<div class="li"><span class="badge">${ICON.trophy||ICON.bolt}</span><span class="t"><b>${esc(x.ex)}</b><small>${esc(x.val)} · ${fmtDate(x.t)}</small>${x.note?`<small class="muted">${esc(x.note)}</small>`:''}</span></div>`).join('')}</div></div>`)}
+  else if(k==='ph'){const L=coachPhotos();openSheet('Progress photos',`<div class="hub-view"><div class="hv-photos">${L.map(p=>`<button class="hv-ph" data-zoomsrc="${esc(p.id||p._id)}"><img src="${p.th||p.img||p.src||''}" alt="Progress photo, ${fmtDate(p.t)}" loading="lazy"><small>${fmtDate(p.t)}</small></button>`).join('')}</div></div>`,el=>{el.onclick=e=>{const b=e.target.closest('.hv-ph');if(b){const im=b.querySelector('img');zoomImage(im.src,im.alt)}}})}
+  else if(k==='ses')openSheet('Session history',`<div class="hub-view">${histList('sessions')}</div>`)}
+// coach side: check-ins and records on the client's page
+function clientLogHtml(c){return `<div class="cl-log" data-u="${esc(c.uid)}"><div class="card-h" style="margin:0"><h4>Check-ins &amp; records</h4><div class="row-btns" style="margin:0"><button class="btn soft sm" data-clog="weight" data-u="${esc(c.uid)}">${ICON.plus} Weight</button><button class="btn sm" data-clog="pr" data-u="${esc(c.uid)}">${ICON.plus} Record</button></div></div><div class="list cl-log-l"><small class="muted">Loading…</small></div></div>`}
+async function loadClientLog(uid){const box=document.querySelector(`.cl-log[data-u="${CSS.escape(uid)}"] .cl-log-l`);if(!box||!NET.db)return;let L=[];try{const q=await NET.db.collection(`cplans/${uid}/log`).get();L=q.docs.map(d=>Object.assign({_id:d.id},d.data())).sort((a,b)=>b.t-a.t)}catch(e){}
+  box.innerHTML=L.length?L.slice(0,20).map(x=>`<div class="li"><span class="badge">${x.type==='weight'?'kg':ICON.trophy||ICON.bolt}</span><span class="t"><b>${x.type==='weight'?esc(x.kg+' kg'):esc(x.ex)+' · '+esc(x.val)}</b><small>${fmtDate(x.t)}${x.note?' · '+esc(x.note):''}</small></span><button class="iconbtn sm" data-clogdel="${esc(x._id)}" data-u="${esc(uid)}" aria-label="Delete">${ICON.trash}</button></div>`).join(''):'<small class="muted">No check-ins yet. Add their weight or a personal record; they see it in their Jungle.</small>'}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-clog]'),d=e.target.closest('[data-clogdel]');
+  if(d){try{await NET.db.doc(`cplans/${d.dataset.u}/log/${d.dataset.clogdel}`).delete();loadClientLog(d.dataset.u)}catch(err){dbErr(err)}return}
+  if(!a)return;const uid=a.dataset.u,type=a.dataset.clog;const back=document.querySelector('#sheets .sheet');const today=new Date().toISOString().slice(0,10);
+  const host=a.closest('.cl-log');host.querySelector('.cl-log-f')?.remove();
+  host.insertAdjacentHTML('beforeend',`<form class="cl-log-f">${type==='weight'?`<div class="grid2"><div class="field"><label>Weight (kg)</label><input class="inp num" name="kg" inputmode="decimal" placeholder="e.g. 78.4" required></div><div class="field"><label>Date</label><input class="inp" type="date" name="d" value="${today}"></div></div>`
+    :`<div class="field"><label>Exercise</label><select class="inp" name="ex">${EX.slice().sort((x,y)=>x.n.localeCompare(y.n)).map(x=>`<option>${esc(x.n)}</option>`).join('')}<option value="__c">Custom…</option></select><input class="inp" name="exc" placeholder="Exercise name" hidden style="margin-top:6px"></div><div class="grid2"><div class="field"><label>Result</label><input class="inp" name="val" placeholder="e.g. 100 kg × 5" required></div><div class="field"><label>Date</label><input class="inp" type="date" name="d" value="${today}"></div></div>`}
+    <div class="field"><label>Note <small class="muted">optional</small></label><input class="inp" name="note" maxlength="140" placeholder="${type==='weight'?'e.g. Down 0.6 kg, great week':'e.g. Clean depth, no belt'}"></div><div class="grid2"><button type="button" class="btn soft" data-x>Cancel</button><button class="btn">${ICON.check} Save</button></div></form>`);
+  const f=host.querySelector('.cl-log-f');f.querySelector('[data-x]').onclick=()=>f.remove();const exs=f.querySelector('[name=ex]');if(exs)exs.onchange=()=>{f.querySelector('[name=exc]').hidden=exs.value!=='__c'};
+  f.onsubmit=async ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(f));const t=v.d?new Date(v.d+'T12:00').getTime():Date.now();
+    const doc=type==='weight'?{type,kg:Math.round(parseFloat(String(v.kg).replace(',','.'))*10)/10,t,note:v.note||''}:{type,ex:v.ex==='__c'?(v.exc||'').trim():v.ex,val:String(v.val).trim(),t,note:v.note||''};
+    if(type==='weight'&&!(doc.kg>20&&doc.kg<400)){toast('Enter a weight in kg');return}if(type==='pr'&&(!doc.ex||!doc.val)){toast('Add the exercise and result');return}
+    Object.assign(doc,{coach:S.profile.name||'Coach',coachId:coachId(),ts:Date.now()});
+    try{await NET.db.collection(`cplans/${uid}/log`).add(doc);f.remove();toast('Saved. Your client sees it in their Jungle.');loadClientLog(uid)}catch(err){dbErr(err)}}});
+const _clientOpen=ACT.clientOpen;
+ACT.clientOpen=b=>{const r=_clientOpen(b);setTimeout(()=>{const el=document.querySelector('#sheets .sheet');const c=BIZ.clients.find(x=>x._id===b.dataset.id);if(!el||!c||!isActive(c)||el.querySelector('.cl-log'))return;const ph=el.querySelector('.cl-ph');if(ph){ph.insertAdjacentHTML('afterend',clientLogHtml(c));loadClientLog(c.uid)}},60);return r};
+
+// ---------- Buddy board: the photo you are about to send sits inside the message box ----------
+const _renderBoard35=renderBoard;
+renderBoard=function(){_renderBoard35();const box=$('#boardCard');if(!box)return;const att=box.querySelector('#postAtt');if(att)att.remove();const f=box.querySelector('#postF');if(!f)return;
+  if(BOARDIMG){f.classList.add('has-att');f.insertAdjacentHTML('afterbegin',`<div class="bc-att"><img src="${BOARDIMG}" alt="Photo you are about to send"><span class="bc-att-t"><b>Photo ready</b><small>Not sent yet · add a caption and tap send</small></span><button type="button" class="iconbtn sm" id="postPhX2" aria-label="Remove photo">${ICON.x}</button></div>`);
+    f.querySelector('#postIn').placeholder='Add a caption (optional)';f.querySelector('#postPhX2').onclick=()=>{BOARDIMG=null;renderBoard()}}};
+
+//__V36_END__
 route();
 initCloud();
 if(S.onboarded)setTimeout(resumeLive,600);

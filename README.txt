@@ -126,3 +126,12 @@ NEW IN 3.5
 - Theme: the logo green is the default colour and is first in Appearance → Theme colour. On a dark screen it shows in the same green, lighter, so buttons and text stay readable. People still on the old default (violet) move to the logo green once.
 - Weekly distance chart: the "max" label no longer sits on top of the tallest bar's number.
 - Crew: Weekly quests moved to the bottom; Channels is a row of round pictures under the stories (a coloured ring means new posts), with Discover; the Buddy board is a chat (your messages on the right, newest at the bottom, type at the bottom).
+
+NEW IN 3.6
+- Buddy board: a photo you pick now sits inside the message box ("Photo ready · Not sent yet") until you tap send, so it no longer looks as if it has already been posted.
+- New "My coach" tab icon: a coach with a cap and a whistle (drawn from the supplied artwork, in the same line style as the other icons). It is also used on the Find a coach notice.
+- Heart rate removed: the camera scan, WHOOP pairing, heart-rate cards and chips (home, run and workout screens), the average heart rate tile, the devices card and the health page are gone.
+- The Jungle → Train: the Training log (session history, your own workouts, reports, heart rate, weight, photos, exercise log, PRs) is replaced by one "Your progress" card. It shows a tile only for what your coach has set up: workouts, program, weight check-ins, records and progress photos, plus your session history. Each tile opens a view-only window.
+- Coaches: a client's page has a new "Check-ins & records" section to add the client's weight and personal records (with a date and an optional note). The client gets a notification and sees them in their Jungle.
+- Home: the "Get your plan / Build my plan" notice is gone. New members see "Find a gym" (until they have a gym) and "Find a coach" (until they have a coach), next to the intake form step.
+- Notifications: each item's highlight has padding inside it, and the unread dot sits centred on the right.
