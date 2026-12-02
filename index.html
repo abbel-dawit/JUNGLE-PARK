@@ -3538,6 +3538,95 @@ body.cif-on{overflow:hidden}
 @media (max-width:430px){.appbar{gap:6px}.appbar .iconbtn{width:38px;height:38px}.appbar .status{padding:6px}.appbar .brand{font-size:15.5px}}
 @media (max-width:360px){.appbar .brand>span:last-child{display:none}}
 /*__V35CSS_END__*/
+/* ===== v3.7: crew as a game ===== */
+.crew-game .arena,.crew-game .inv-card,.crew-game .medal-card,.crew-game .quest-card{--fg:#F6F2EA;--muted:#A8B0C6;--faint:#7c849a;--surface:#1a2136;--surface-2:#222a42;--line:#ffffff1f;--soft:#ffffff10;color:var(--fg);border:1px solid #ffffff14;position:relative;overflow:hidden;isolation:isolate}
+.crew-game .arena{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 60%),linear-gradient(165deg,#161d33 0%,#0d1222 55%,#1a1030 100%);box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.crew-game .arena::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff14 1px,transparent 1.4px);background-size:18px 18px;mask-image:linear-gradient(#000,transparent 55%);-webkit-mask-image:linear-gradient(#000,transparent 55%)}
+.crew-game .arena .ar-title{font-size:30px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#FFD66B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crew-game .arena .season{color:#FFD66B;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:800}
+.crew-game .ar-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ar-badges{display:flex;gap:8px}
+.ar-badges span{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:14px}
+.ar-badges b{font-size:15px}
+.ab-fire{box-shadow:0 0 18px -4px #ff7a3c}
+.crew-game .arena .timer span{background:#ffffff10;border:1px solid #ffffff1a;border-radius:12px}
+.crew-game .me-card{background:linear-gradient(120deg,color-mix(in srgb,var(--tier) 26%,#1a2136),#1a2136 70%);border:1px solid color-mix(in srgb,var(--tier) 45%,transparent);box-shadow:0 0 30px -10px var(--tier)}
+.crew-game .xpbar{position:relative;overflow:hidden}
+.crew-game .xpbar i{background:linear-gradient(90deg,var(--accent),#FFD66B)!important;position:relative}
+.crew-game .xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff80,transparent);transform:translateX(-100%);animation:gShine 2.6s ease-in-out infinite}
+@keyframes gShine{60%,100%{transform:translateX(100%)}}
+.crew-game .stage .pod .stand{border-radius:14px 14px 4px 4px;box-shadow:inset 0 2px 0 #ffffff40}
+.crew-game .pod.p1 .stand{background:linear-gradient(#FFD66B,#C99A1E)!important;color:#3a2a00}
+.crew-game .pod.p2 .stand{background:linear-gradient(#E6EAF2,#9AA3B5)!important;color:#25293a}
+.crew-game .pod.p3 .stand{background:linear-gradient(#F0B27A,#B06A33)!important;color:#3a1d05}
+.crew-game .pod.p1 .ava{filter:drop-shadow(0 0 16px #FFD66B90);animation:gFloat 3s ease-in-out infinite}
+@keyframes gFloat{50%{transform:translateY(-5px)}}
+.crew-game .lb-row{background:#ffffff08;border:1px solid #ffffff12;border-radius:16px;margin-bottom:6px;box-shadow:inset 3px 0 0 var(--tier)}
+.crew-game .lb-row.me{background:color-mix(in srgb,var(--accent) 22%,#ffffff08);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.crew-game .lb-row .rk{font-weight:900}
+/* invites: a reward road */
+.crew-game .inv-card{background:radial-gradient(90% 70% at 100% 0%,#3b2a7a 0%,transparent 60%),linear-gradient(160deg,#1c1640,#0f1226)}
+.crew-game .inv-n{font-size:28px;font-weight:900;color:#FFD66B}
+.inv-road .inv-prog{position:relative;--road:0%}
+.inv-road .inv-prog::before,.inv-road .inv-prog::after{content:"";position:absolute;left:16%;right:16%;top:30px;height:4px;border-radius:4px;background:#ffffff1c;z-index:0}
+.inv-road .inv-prog::after{right:auto;width:calc(68% * var(--road) / 100);background:linear-gradient(90deg,#FFD66B,#ff8a3c);box-shadow:0 0 12px #FFB34780}
+.inv-road .inv-m{position:relative;z-index:1}
+.inv-road .inv-m:not(.on) svg{filter:grayscale(1) brightness(.6)}
+.inv-road .inv-m.on svg{filter:drop-shadow(0 0 10px #FFD66B90)}
+.crew-game .inv-card .btn:not(.soft){background:linear-gradient(135deg,#FFD66B,#ff8a3c);color:#2a1600;border:0}
+/* medals: a trophy cabinet */
+.crew-game .medal-card{background:linear-gradient(180deg,#22182e,#120e1c)}
+.crew-game .medals .medal{background:linear-gradient(180deg,#ffffff0d,#ffffff04);border:1px solid #ffffff14;border-radius:16px;position:relative;overflow:hidden;box-shadow:inset 0 -6px 0 #00000040}
+.crew-game .medals .medal:not(.locked)::after,.crew-game .medal-hero:not(.locked)::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-60%);animation:gSweep 3.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes gSweep{55%,100%{transform:translateX(60%)}}
+.crew-game .medals .medal:not(.locked) svg{filter:drop-shadow(0 4px 10px #FFC94A55)}
+.crew-game .medals .medal.locked{opacity:.55}
+.crew-game .medals .medal.locked svg{filter:grayscale(1) brightness(.5)}
+.crew-game .medal-hero{background:linear-gradient(120deg,#3a2a12,#1d1626);border:1px solid #FFD66B40;position:relative;overflow:hidden}
+.crew-game .mc-count{color:#FFD66B;font-weight:900}
+.crew-game .medal-grp{color:#FFD66B;letter-spacing:.1em}
+/* quests: a quest board with a chest */
+.crew-game .quest-card{background:radial-gradient(90% 60% at 0% 0%,#0f4b3a 0%,transparent 60%),linear-gradient(165deg,#10261f,#0b1512)}
+.crew-game .quest{background:#ffffff08;border:1px solid #ffffff14;border-radius:16px}
+.crew-game .quest .qbar i{background:linear-gradient(90deg,var(--tint),#FFD66B);box-shadow:0 0 10px var(--tint)}
+.crew-game .quest .coin{background:linear-gradient(135deg,#FFD66B,#E0A21C);color:#3a2600;box-shadow:0 2px 0 #9b6b06}
+.crew-game .quest.done .coin{animation:gCoin 2.4s ease-in-out infinite}
+@keyframes gCoin{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}
+.q-chest{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;border-radius:18px;border:1.5px dashed #ffffff30;background:#ffffff06;color:var(--fg);text-align:left;font:inherit;cursor:pointer}
+.q-chest .qc-box{font-size:32px;line-height:1;filter:grayscale(1);opacity:.7}
+.q-chest .t{display:flex;flex-direction:column}.q-chest .t small{color:var(--muted);font-size:12.5px}
+.q-chest.ready{border-style:solid;border-color:#FFD66B;background:linear-gradient(120deg,#5a3f08,#2a1d06);box-shadow:0 0 26px -6px #FFD66B}
+.q-chest.ready .qc-box,.q-chest.opened .qc-box{filter:none;opacity:1}
+.q-chest.ready .qc-box{animation:gWiggle 1.4s ease-in-out infinite}
+@keyframes gWiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}90%{transform:rotate(-6deg)}}
+.q-chest.opened{border-style:solid;border-color:#ffffff25}
+/* buddies: a row of faces */
+.bud-dock{display:flex;flex-direction:column;gap:10px}
+.bd-h{display:flex;align-items:center;gap:10px;padding:0 2px}.bd-h b{font-size:17px}
+.bd-slots{display:flex;gap:4px}.bd-slots i{width:14px;height:6px;border-radius:3px;background:var(--line)}.bd-slots i.on{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.bd-n{font-size:12px;color:var(--muted);font-weight:700}
+.bd-h .link{margin-left:auto}
+.bd-list{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:none;scroll-snap-type:x proximity}.bd-list::-webkit-scrollbar{display:none}
+.bd-it{display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;flex:none;border:0;background:none;padding:0;color:var(--fg);font:inherit;cursor:pointer;scroll-snap-align:start}
+.bd-av{position:relative;width:66px;height:66px;border-radius:50%;padding:3px;background:var(--line);display:grid;place-items:center}
+.bd-av .avatar{width:100%!important;height:100%!important;border:3px solid var(--bg);font-size:20px}
+.bd-it.star .bd-av{background:conic-gradient(var(--accent),#FFD66B,var(--accent))}
+.bd-it.live .bd-av{background:conic-gradient(#2FD27A,#9BF0C2,#2FD27A);animation:gPulse 1.8s ease-in-out infinite}
+@keyframes gPulse{50%{box-shadow:0 0 0 6px #2fd27a26}}
+.bd-star{position:absolute;right:-2px;top:-2px;width:22px;height:22px;border-radius:50%;background:#FFD66B;color:#3a2600;display:grid;place-items:center;border:2px solid var(--bg)}.bd-star .ico{width:12px;height:12px;fill:currentColor}
+.bd-live{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.06em;background:#2FD27A;color:#04210f;padding:1px 6px;border-radius:6px;border:2px solid var(--bg)}
+.bd-it b{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-it small{font-size:10.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-it.snap .bd-av{opacity:.75}
+.bd-it.add .bd-av{background:none;border:1.5px dashed var(--line);color:var(--muted)}.bd-it.add .ico{width:24px;height:24px}
+.bd-empty{margin:0;font-size:13px;color:var(--muted)}
+.bd-sh{display:flex;align-items:center;gap:14px;margin-bottom:12px}.bd-sh>div{display:flex;flex-direction:column}
+/* buddy board: an open chat, not a card */
+.crew-chat{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;box-shadow:none}
+.crew-chat .card-h{padding:0 2px}
+.crew-chat .bc-msgs{margin:0;border-radius:22px;background:linear-gradient(180deg,var(--surface-2),color-mix(in srgb,var(--surface-2) 60%,transparent));border:1px solid var(--line);max-height:380px}
+@media (prefers-reduced-motion:reduce){.crew-game *{animation:none!important}}
+
 /* ===== v3.6 ===== */
 /* heart rate removed: hide every leftover entry point */
 [data-act="pairHr"],[data-act="liveHealth"],[data-act="openHealth"],[data-act="whoopConnect"],.hr-chip,.hl-btn,.hr-card,.devs-card,.hr-row-wrap,.hero-chips:empty{display:none!important}
@@ -3751,98 +3840,10 @@ body.cif-on{overflow:hidden}
 <input type="file" id="backupFile" accept=".json,application/json" hidden>
 <input type="file" id="photoFile" accept="image/*" hidden>
 <script>
-// ================= DEMO MODE (runs before the app) =================
-// A self-contained sandbox: its own profile and a local database on this device, pre-filled with a gym business and a
-// coach (personal trainer & nutritionist) profile, so every business and coaching feature can be tried without a server.
-window.__JP_DEMO=(()=>{try{return localStorage.getItem('jp:demo')==='1'}catch(e){return false}})();
-if(window.__JP_DEMO){(()=>{
-  const K='jp-demo-db';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){D={}}
-  const id_=()=>Math.random().toString(36).slice(2,12);const now=Date.now(),DAY=864e5;
-  // v3.4: big values (photos, story videos) are kept in IndexedDB, so the demo database never hits the ~5 MB localStorage limit.
-  // localStorage holds the rest with a short placeholder (\u0001B:<hash>) in their place, filled back in when the app opens.
-  const BIG=20000,PH='\u0001B:',BL={mem:new Map(),saved:new Set(),db:null,pending:0};
-  const bh=s=>{let h=0x811c9dc5,g=0x01000193;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);g=(g+h)|0}return (h>>>0).toString(36)+(g>>>0).toString(36)+s.length.toString(36)};
-  const bdb=()=>BL.db||(BL.db=new Promise((res,rej)=>{let r;try{r=indexedDB.open('jp-demo-blobs',1)}catch(e){rej(e);return}r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
-  const bput=list=>bdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('b','readwrite');const st=tx.objectStore('b');list.forEach(([k,v])=>st.put(v,k));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}));
-  const bget=ids=>bdb().then(db=>new Promise(res=>{const out={};const tx=db.transaction('b','readonly');const st=tx.objectStore('b');ids.forEach(k=>{const r=st.get(k);r.onsuccess=()=>{if(r.result!=null)out[k]=r.result}});tx.oncomplete=()=>res(out);tx.onerror=()=>res(out)})).catch(()=>({}));
-  const isPH=v=>typeof v==='string'&&v.charCodeAt(0)===1&&v.startsWith(PH);
-  const walk=(o,fn)=>{if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){const v=o[k];if(isPH(v))fn(o,k,v.slice(PH.length));else if(v&&typeof v==='object')walk(v,fn)}};
-  // fill placeholders back in (from memory first, then IndexedDB); anything still missing reads as '' until it arrives
-  function hydrate(){const need=new Set();walk(D,(o,k,id)=>{const m=BL.mem.get(id);if(m!=null)o[k]=m;else need.add(id)});if(!need.size)return Promise.resolve(0);BL.pending++;
-    return bget([...need]).then(got=>{for(const [id,v] of Object.entries(got)){BL.mem.set(id,v);BL.saved.add(id)}let n=0;walk(D,(o,k,id)=>{if(got[id]!=null){o[k]=got[id];n++}});BL.pending--;if(n)notify();return n})}
-  const clone=o=>o==null?o:BL.pending||JSON.stringify(o).includes(PH)?JSON.parse(JSON.stringify(o),(k,v)=>isPH(v)?'':v):JSON.parse(JSON.stringify(o));
-  let pt=0,gcT=0;const persist=()=>{clearTimeout(pt);pt=setTimeout(save_,250)};
-  async function save_(){const need=[],used=new Set();const txt=JSON.stringify(D,(k,v)=>{if(typeof v==='string'&&v.length>BIG){const id=bh(v);used.add(id);if(!BL.saved.has(id)){need.push([id,v]);BL.mem.set(id,v)}return PH+id}if(isPH(v))used.add(v.slice(PH.length));return v});
-    if(need.length){try{await bput(need);need.forEach(([id])=>BL.saved.add(id))}catch(e){}}
-    try{localStorage.setItem(K,txt)}catch(e){}
-    clearTimeout(gcT);gcT=setTimeout(()=>bdb().then(db=>{const tx=db.transaction('b','readwrite');const st=tx.objectStore('b');const r=st.getAllKeys();r.onsuccess=()=>{(r.result||[]).forEach(k=>{if(!used.has(k)){st.delete(k);BL.saved.delete(k);BL.mem.delete(k)}})}}).catch(()=>{}),30000)}
-  // v3.4: every write carries a time, so changes from other demo devices (over the relay) merge newest-wins
-  let TS={};try{TS=JSON.parse(localStorage.getItem('jp-demo-ts')||'{}')||{}}catch(e){TS={}}
-  let tsT=0;const saveTS=()=>{clearTimeout(tsT);tsT=setTimeout(()=>{const lim=Date.now()-7*DAY;for(const k of Object.keys(TS))if(TS[k]<lim&&!Object.prototype.hasOwnProperty.call(D,k))delete TS[k];try{localStorage.setItem('jp-demo-ts',JSON.stringify(TS))}catch(e){}},400)};
-  // private or short-lived paths stay on this device: account backups, live pings, sign-in codes
-  const LOCAL_ONLY=/^(v|live|codes|login|share)\//;let outQ={};
-  // an update sends only the fields it changed (merged on the other side); a set or delete sends the whole document
-  const mark=(p,patch)=>{if(LOCAL_ONLY.test(p))return;TS[p]=Math.max(Date.now(),(TS[p]||0)+1);outQ[p]=patch&&outQ[p]!==1?Object.assign(outQ[p]||{},clone(patch)):1;saveTS();try{window.__demoOut&&window.__demoOut()}catch(e){}};
-  const subs=new Set();let nq=0;const notify=()=>{if(nq)return;nq=setTimeout(()=>{nq=0;for(const f of [...subs])try{f()}catch(e){}},0)};
-  // ---------- v3.3: demo data is just one gym and one coach. Older demo data (sample members, clients, other gyms) is cleared once ----------
-  const VER='4';try{if(localStorage.getItem('jp-demo-ver')!==VER){['jp-demo-state','jp-demo-member','jp-demo-ts',K].forEach(k=>localStorage.removeItem(k));try{indexedDB.deleteDatabase('jp-photos-demo');indexedDB.deleteDatabase('jp-demo-blobs')}catch(e){}D={};TS={};localStorage.setItem('jp-demo-ver',VER)}}catch(e){}
-  // two sides share this database: the business side (gym owner + coach) and the member side
-  window.__JP_DEMO_SIDE=(()=>{try{return sessionStorage.getItem('jp:demoSide')||localStorage.getItem('jp:demoSide')||'biz'}catch(e){return 'biz'}})();
-  if(!localStorage.getItem('jp-demo-state')){
-    // v3.4: fixed ids, so the gym QR, coach link and channels work between devices (every demo device has the same gym and coach)
-    const me='demojungleco',gid='dgjungledemo';
-    const plans=[{n:'1 month',price:'1500 ETB',m:1},{n:'3 months',price:'4000 ETB',m:3},{n:'1 year',price:'14000 ETB',m:12}];
-    D['gyms/'+gid]={name:'Jungle Demo Gym',desc:'The demo gym for testing. A free-weights floor, squat racks, a turf sled lane and a stretching studio. Everything you do here as a member shows up on the gym dashboard on the business side.',city:'Addis Ababa',phone:'+251 911 000 000',phones:['+251 911 000 000'],address:'Bole Road, near Edna Mall',hours:'6 AM to 10 PM',tin:'0012345678',plans,owner:me,ownerName:'Demo Coach',approved:true,demo:1,btype:'gym',ts:now};
-    D[`gyms/${gid}/courses/k0`]={title:'HIIT Bootcamp',coach:'Demo Coach',desc:'45 minutes of intervals: sleds, kettlebells and rowing. All levels.',price:300,cur:'ETB',memberFree:true,cap:12,regs:0,sched:{win:[{d:1,s:'06:30',e:'06:30'},{d:3,s:'06:30',e:'06:30'},{d:5,s:'06:30',e:'06:30'}],len:45,cap:12,ahead:21,lead:1},ts:now};
-    D[`gyms/${gid}/courses/k1`]={title:'Morning Yoga',coach:'Demo Coach',desc:'Gentle flow and mobility to start the day.',price:0,cur:'ETB',cap:10,regs:0,sched:{win:[{d:2,s:'07:00',e:'07:00'},{d:4,s:'07:00',e:'07:00'}],len:60,cap:10,ahead:21,lead:0},ts:now};
-    D['pros/'+me]={type:'both',types:['trainer','nutritionist'],name:'Demo Coach',city:'Addis Ababa',nat:'Ethiopian',bio:'The demo coach for testing. Personal trainer and nutritionist: strength, fat loss and meal plans.',tags:['Strength','Weight loss','Nutrition','Meal plans','Mobility'],years:6,wa:'+251 911 000 000',tg:'demo_coach',owner:me,approved:true,certified:true,certs:[{n:'Personal Trainer',org:'NASM',y:'2019'},{n:'Sports Nutrition',org:'ISSA',y:'2021'}],ts:now};
-    D['pro/'+me]={until:'forever',by:'demo',ts:now};
-    const st={v:1,onboarded:true,profile:{id:me,name:'Demo Coach',city:'Addis Ababa',nat:'Ethiopian',gender:'male',age:31,height:178,weight:79,goalWeight:76,freq:4,level:'hard',equip:'gym',setup:1},
-      gyms:[{id:gid,gid,name:'Jungle Demo Gym',city:'Addis Ababa',u:now}],myGyms:[gid],coachMode:true,coachId:me,keysUsed:['DEMO'],ts:{profile:now,myGyms:now,coachMode:now,coachId:now}};
-    try{localStorage.setItem('jp-demo-state',JSON.stringify(st));localStorage.setItem(K,JSON.stringify(D))}catch(e){}
-  }
-  // ---------- the member side: its own profile (your name and body stats copied from your real profile), no gyms or coaches yet ----------
-  if(window.__JP_DEMO_SIDE==='member'&&!localStorage.getItem('jp-demo-member')){let p0={};try{p0=(JSON.parse(localStorage.getItem('jp:v1')||'{}')||{}).profile||{}}catch(e){}
-    const p={id:'dmem'+id_().slice(0,8),name:p0.name||'Demo Member',city:'Addis Ababa',nat:p0.nat||'Ethiopian',gender:p0.gender||'female',age:p0.age||27,height:p0.height||165,weight:p0.weight||62,goalWeight:p0.goalWeight||58,freq:p0.freq||3,level:p0.level||'medium',equip:p0.equip||'gym',setup:1,photo:p0.photo||''};
-    try{localStorage.setItem('jp-demo-member',JSON.stringify({v:1,onboarded:true,profile:p,gyms:[],myGyms:[],coachMode:false,keysUsed:[],ts:{profile:now,myGyms:now,coachMode:now}}))}catch(e){}}
-  // two tabs (member in one, business in the other) see each other's changes
-  addEventListener('storage',e=>{if(e.key==='jp-demo-ts'&&e.newValue){try{TS=JSON.parse(e.newValue)||TS}catch(err){}return}if(e.key!==K||!e.newValue)return;try{D=JSON.parse(e.newValue);hydrate();notify()}catch(err){}});
-  // ---------- demo access keys: open the demo as a trainer, a nutritionist or a gym ----------
-  try{const role=localStorage.getItem('jp:demoRole');const st=JSON.parse(localStorage.getItem('jp-demo-state')||'null');
-    if(role&&st&&st.demoRole!==role&&st.profile){const me=st.profile.id;const gid=(st.myGyms&&st.myGyms[0])||(Object.keys(D).find(k=>/^gyms\/dg[^/]*$/.test(k))||'').split('/')[1];const p=D['pros/'+me]||{};
-      if(role==='gym'){st.coachMode=false;st.myGyms=gid?[gid]:[];st.profile.name='Demo Gym Owner';st.keysUsed=['JP-DEMO-GYMS-2026']}
-      else{const types=role==='both'?['trainer','nutritionist']:[role];st.coachMode=true;st.coachId=me;st.myGyms=role==='both'&&gid?[gid]:[];st.profile.name=role==='trainer'?'Demo Trainer':role==='nutritionist'?'Demo Nutritionist':'Demo Coach';
-        D['pros/'+me]=Object.assign(p,{type:types.length>1?'both':types[0],types,name:st.profile.name,tags:role==='nutritionist'?['Meal plans','Fat loss','Sports nutrition','Weight management']:role==='trainer'?['Strength','Weight loss','Muscle gain','Mobility']:p.tags});
-        st.keysUsed=[role==='trainer'?'JP-DEMO-TRNR-2026':role==='nutritionist'?'JP-DEMO-NUTR-2026':'DEMO']}
-      st.demoRole=role;st.ts=Object.assign(st.ts||{},{profile:now,myGyms:now,coachMode:now,coachId:now});localStorage.setItem('jp-demo-state',JSON.stringify(st));persist()}}catch(e){}
-  // ---------- a small local database with the same API the app uses ----------
-  const kids=p=>{const n=p.split('/').length+1;return Object.keys(D).filter(k=>k.startsWith(p+'/')&&k.split('/').length===n)};
-  const cmp=(x,op,v)=>op==='=='?x===v:op==='>'?x>v:op==='<'?x<v:op==='>='?x>=v:op==='<='?x<=v:op==='in'?(v||[]).includes(x):op==='array-contains'?Array.isArray(x)&&x.includes(v):op==='!='?x!==v:true;
-  function run(p,q){let r=kids(p).map(k=>[k,D[k]]);for(const [f,op,v] of q.w)r=r.filter(([,d])=>cmp(d&&d[f],op,v));if(q.o){const [f,dir]=q.o;r.sort((a,b)=>{const x=a[1][f]??0,y=b[1][f]??0;return (x>y?1:x<y?-1:0)*(dir==='desc'?-1:1)})}if(q.l)r=r.slice(0,q.l);return r}
-  const MD={fromCache:false,hasPendingWrites:false};const dsnap=p=>({metadata:MD,id:p.split('/').pop(),exists:Object.prototype.hasOwnProperty.call(D,p),data:()=>clone(D[p]),ref:{path:p,id:p.split('/').pop()}});
-  function doc(p){return {id:p.split('/').pop(),path:p,
-    get:async()=>dsnap(p),set:async(d,o)=>{D[p]=o&&o.merge?Object.assign({},D[p]||{},clone(d)):clone(d);mark(p);persist();notify()},
-    update:async d=>{D[p]=Object.assign({},D[p]||{},clone(d));mark(p,d);persist();notify()},delete:async()=>{delete D[p];mark(p);persist();notify()},
-    collection:n=>col(p+'/'+n),
-    onSnapshot(cb,err){let last='~';const f=()=>{const k=JSON.stringify(D[p]??null);if(k===last)return;last=k;cb(dsnap(p))};subs.add(f);setTimeout(f,0);return ()=>subs.delete(f)}}}
-  function col(p,q){q=q||{w:[],o:null,l:0};return {id:p.split('/').pop(),path:p,
-    where:(f,op,v)=>col(p,Object.assign({},q,{w:q.w.concat([[f,op,v]])})),orderBy:(f,d)=>col(p,Object.assign({},q,{o:[f,d||'asc']})),limit:n=>col(p,Object.assign({},q,{l:n})),
-    doc:i=>doc(p+'/'+(i||id_())),add:async d=>{const i=id_();D[p+'/'+i]=clone(d);mark(p+'/'+i);persist();notify();return doc(p+'/'+i)},
-    get:async()=>{const r=run(p,q);const docs=r.map(([k])=>dsnap(k));return {metadata:MD,docs,empty:!docs.length,size:docs.length,forEach:fn=>docs.forEach(fn)}},
-    onSnapshot(cb,err){let prev=null;const f=()=>{const r=run(p,q);const cur=new Map(r.map(([k,d])=>[k,JSON.stringify(d)]));const key=[...cur].map(x=>x.join('=')).join('|');if(prev&&key===prev.key)return;
-        const ch=[];const pm=prev?prev.m:new Map();for(const [k,v] of cur){if(!pm.has(k))ch.push({type:'added',k});else if(pm.get(k)!==v)ch.push({type:'modified',k})}for(const [k,v] of pm)if(!cur.has(k))ch.push({type:'removed',k,old:JSON.parse(v)});
-        prev={key,m:cur};const docs=r.map(([k])=>dsnap(k));cb({metadata:MD,docs,empty:!docs.length,size:docs.length,forEach:fn=>docs.forEach(fn),docChanges:()=>ch.map(c=>({type:c.type,doc:c.type==='removed'?{id:c.k.split('/').pop(),exists:false,data:()=>c.old}:dsnap(c.k)}))})};
-      subs.add(f);setTimeout(f,0);return ()=>subs.delete(f)}}}
-  hydrate();
-  // the demo relay (in the app script) takes local changes from here and hands in changes from other devices
-  const own=k=>Object.prototype.hasOwnProperty.call(D,k);
-  window.__demoTake=()=>{const q=outQ;outQ={};return Object.keys(q).map(k=>q[k]!==1&&own(k)?[k,q[k],TS[k]||Date.now(),1]:[k,own(k)?D[k]:null,TS[k]||Date.now()])};
-  window.__demoRequeue=ks=>{(ks||[]).forEach(k=>{outQ[k]=1})};
-  window.__demoIn=ops=>{let n=0;for(const o of ops||[]){if(!Array.isArray(o))continue;const [k,v,t,pt]=o;if(typeof k!=='string'||LOCAL_ONLY.test(k)||!(t>(TS[k]||0)))continue;TS[k]=t;if(v==null)delete D[k];else D[k]=pt?Object.assign({},D[k]||{},clone(v)):clone(v);n++}if(n){persist();saveTS();notify()}return n};
-  window.__demoSnap=since=>Object.entries(TS).filter(([k,t])=>t>since&&!LOCAL_ONLY.test(k)).map(([k,t])=>[k,own(k)?D[k]:null,t]);
-  window.__demoBulk=E=>{let n=0;for(const [k,v] of Object.entries(E||{}))if(!Object.prototype.hasOwnProperty.call(D,k)){D[k]=clone(v);n++}if(n){persist();notify()}return n};
-  window.claude={use:async n=>{if(n==='db')return {doc,collection:col};throw {code:'unavailable'}}};
-})()}
+// v3.7: Demo mode removed. Clear anything an earlier version left on this device.
+window.__JP_DEMO=false;window.__JP_DEMO_SIDE='';
+try{['jp:demo','jp:demoOk','jp:demoRole','jp:demoSide','jp-demo-db','jp-demo-state','jp-demo-member','jp-demo-ver','jp-demo-ts','jp-demo-rl'].forEach(k=>localStorage.removeItem(k));['jp:demoSide','jp:demoGo','jp:demoLink'].forEach(k=>sessionStorage.removeItem(k));
+  if(window.indexedDB)['jp-photos-demo','jp-demo-blobs','jp-media-demo'].forEach(n=>{try{indexedDB.deleteDatabase(n)}catch(e){}})}catch(e){}
 </script>
 
 <script>
@@ -4235,9 +4236,7 @@ function showApp(tab){
 }
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function route(){
-  // v3.4: demo links (?demo=1, or the demo gym / coach ids) open Demo mode on the member side
-  if(/[?&]demo=1\b/.test(location.search)||(!window.__JP_DEMO&&isDemoLink(location.hash))){const full=location.href;try{history.replaceState(null,'',location.pathname+(window.__JP_DEMO?location.hash:'#home'))}catch(e){}
-    if(!window.__JP_DEMO){if(S.onboarded)showApp('home');else showLanding();setTimeout(()=>demoLinkGate(full),350);return}}
+  if(/[?&]demo=1\b/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
   const h=decodeURIComponent(location.hash.slice(1));
   const iv=h.match(/^\/invite\/([A-Za-z0-9_-]{20,24})\.([a-z0-9]{6,20})$/)||h.match(/^ref-([a-z0-9]{6,20})$/);
   if(iv){const fs=iv.length>2?iv[1]:'',pid=iv.length>2?iv[2]:iv[1];showApp('home');try{history.replaceState(null,'','#home')}catch(e){}setTimeout(()=>openInviteLink(pid,fs),300);return}
@@ -5250,7 +5249,7 @@ ACT.compare=b=>{const f=S.friends.find(x=>x.id===b.dataset.id);if(!f||!f.snap)re
 // ---------- QR codes ----------
 function b64u(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
-function appLink(h){let base=APP_URL.startsWith('http')?APP_URL:location.href.split('#')[0];if(window.__JP_DEMO){base=base.split('?')[0]+'?demo=1'}return base+'#'+h}
+function appLink(h){let base=APP_URL.startsWith('http')?APP_URL:location.href.split('#')[0];base=base.split('?')[0];return base+'#'+h}
 function liveLinksWork(){return online()&&APP_URL.startsWith('http')||(!window.claude&&location.protocol.startsWith('http'))&&false}
 function snapshotCode(){return snapCode2()}
 function snapshotCodeOld(){const c=publicCard();const s={n:c.name,i:S.profile.id,x:c.xp,k:c.streak,g:c.gymRate,b:c.badges.slice(-4),w:c.week,a:c.all,m:c.month,t:c.t,at:Date.now(),r:c.recent.slice(0,1).map(r=>({t:r.t,m:r.m,d:r.d,rt:r.rt.filter((p,i)=>i%2===0)}))};return 'JP1.'+b64u(JSON.stringify(s))}
@@ -5306,7 +5305,6 @@ setTimeout(()=>{if(!window.jsQR)loadJsQR()},20000);
 const gymCode=gid=>'GYM-'+String(gid||'').toUpperCase().replace(/(.{4})(?=.)/g,'$1-');
 const parseGymCode=t=>{const m=String(t||'').trim().match(/^GYM[\s-]*([A-Za-z0-9][A-Za-z0-9\s-]{1,40})$/i);return m?m[1].replace(/[\s-]/g,'').toLowerCase():''};
 function handleScan(txt){txt=String(txt).trim();if(SCAN_HOOK){const h=SCAN_HOOK;SCAN_HOOK=null;h.fn(txt);return}
-  if(!window.__JP_DEMO&&isDemoLink(txt)){demoLinkGate(txt);return}
   const gc=parseGymCode(txt);if(gc){openGymLink(gc);return}
   if(relayScan(txt))return;
   {const ch=txt.match(/#ch-([a-z0-9]{8,20})/);if(ch){openChannelById(ch[1]);return}const rf=txt.match(/#ref-([a-z0-9]{6,20})/);if(rf){openInviteLink(rf[1],'');return}}
@@ -5723,7 +5721,7 @@ async function makeInvite(m){if(!needOnline('Creating invites'))return;const iid
    ${m.phone?`<a class="btn wa block" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(String(m.phone).replace(/[^\d]/g,''))}?text=${encodeURIComponent(msg)}">${ICON.wa} Send on WhatsApp</a><div class="muted" style="font-size:12.5px">WhatsApp number: <span style="user-select:all">${esc(m.phone)}</span></div>`:''}`,el=>{makeQR($('#iqr',el),link);$('#iCopy',el).onclick=()=>copyText(link);$('#iMsg',el).onclick=()=>copyText(msg)})}
 
 // ---------- member side: gym QR, invites ----------
-async function openGymLink(gid,o){const qr=!o||o.qr!==false;if(!window.__JP_DEMO&&gid===DEMO_GID){demoLinkGate('#g-'+gid);return}if(!NET.db){openPubGym(gid,{qr});return}let g=null;try{const s=await demoFind('gyms/'+gid);if(s&&s.exists)g=s.data()}catch(e){dbErr(e)}
+async function openGymLink(gid,o){const qr=!o||o.qr!==false;if(!NET.db){openPubGym(gid,{qr});return}let g=null;try{const s=await demoFind('gyms/'+gid);if(s&&s.exists)g=s.data()}catch(e){dbErr(e)}
   if(!g){toast('That gym code is not valid or the gym was removed');return}
   const mine=S.gyms.find(x=>x.gid===gid);let mem=null;try{const s=await NET.db.doc(`gyms/${gid}/members/u-${S.profile.id}`).get();if(s.exists)mem=Object.assign({_id:s.id},s.data())}catch(e){}
   if(!mem&&mine&&mine.mid){try{const s=await NET.db.doc(`gyms/${gid}/members/${mine.mid}`).get();if(s.exists)mem=Object.assign({_id:s.id},s.data())}catch(e){}}
@@ -5857,14 +5855,14 @@ ACT.useCoachPlan=b=>{const c=CPLANS.find(x=>x.coachId===b.dataset.c);if(!c)retur
   S.plan={t:Date.now(),goal:S.plan?.goal||'recomp',kcal:p.kcal||S.plan?.kcal||0,protein:p.protein||S.plan?.protein||0,tdee:S.plan?.tdee||p.kcal||0,weeks:0,rate:0,rest:p.rest||'60 to 90 s',f:p.days.length,level:S.profile.level,
     days:p.days.map(d=>({name:d.name,ex:d.ex.map(x=>({id:x.id,n:x.n,sets:x.sets,reps:x.reps,note:x.note}))})),runs:{n:0,txt:''},coach:{id:c.coachId,name:c.coach,ts:c.ts,title:p.title,note:p.note}};
   save('plan');RENDER.jungle();toast('Plan from '+c.coach+' is now your plan')};
-async function openCoachLink(cid){if(!window.__JP_DEMO&&cid===DEMO_CID){demoLinkGate('#c-'+cid);return}if(!NET.db){toast('Coach links need a connection');return}if(cid===S.profile.id){toast('That is your own coach link');return}
+async function openCoachLink(cid){if(!NET.db){toast('Coach links need a connection');return}if(cid===S.profile.id){toast('That is your own coach link');return}
   if((S.myCoaches||[]).includes(cid)){toast('You already train with this coach');return}if((S.coachReqs||[]).includes(cid)){toast('Your request is waiting for the coach');return}
   let p=null;try{const s=await NET.db.doc('pub/'+cid).get();if(s.exists)p=s.data();if(!p){const q=await demoFind('pros/'+cid);if(q&&q.exists)p=q.data()}}catch(e){}requestSheet(cid,(p&&p.name)||'your coach')}
 function bizCard(){const ok=bizAllowed();return `<div class="card biz-cta"><div class="watch-h"><span class="watch-ico">${GYMSVG}</span><div><h3>For gyms &amp; coaches</h3><small class="muted">${ok?'Your business dashboard is unlocked':'Apply to list your gym or coaching. Dashboards open after approval.'}</small></div></div>
   ${ok?`<button class="btn" data-tab="biz">${GYMSVG} Open business dashboard</button>`:''}
   ${appStatusCard('gym')}${appStatusCard('coach')}
   <div class="grid2">${(S.myGyms||[]).length||(APPS.mine&&APPS.mine.gym&&APPS.mine.gym.status!=='declined')?'':`<button class="btn ${ok?'soft':''}" data-act="newGym">${GYMSVG} Register gym</button>`}${S.coachMode||(APPS.mine&&APPS.mine.coach&&APPS.mine.coach.status!=='declined')?'':`<button class="btn soft" data-act="proForm">${USERSVG} Join as coach</button>`}</div>
-  <div class="key-row"><button class="link key-link" data-act="enterKey">${ICON.lock}<span>Enter access key</span></button><button class="link key-link demo-link" data-act="demoMode">${ICON.play}<span>${window.__JP_DEMO?'Open demo':'Demo mode'}</span></button></div></div>`}
+  <div class="key-row"><button class="link key-link" data-act="enterKey">${ICON.lock}<span>Enter access key</span></button></div></div>`}
 ACT.openBizGym=()=>{BIZ.tab='gym';go('biz')};
 ACT.openBizCoach=()=>{BIZ.tab='coach';go('biz')};
 
@@ -5922,7 +5920,7 @@ function jGyms(el){loadGyms();const mine=myGymIds();mine.forEach(watchCourses);i
    ${hasT?`<div class="chips bt-chips" id="jgBt">${[['all','All'],['gym','Gyms'],['studio','Studios'],['runclub','Run clubs']].map(([k,l])=>`<button class="chip ${(JG.bt||'all')===k?'on':''}" data-bt="${k}">${l}</button>`).join('')}</div>`:''}
    ${L0==null||(CRS.gState==='loading'&&!near.length)?`<div class="card"><div class="empty"><span class="spinner"></span><span>Loading gyms in ${esc(city)}…</span></div></div>`
      :near.length?shown.map(gymCard).join('')+pagerHtml('gyms',JG.pg,pages,near.length,JG.pg*per+1,Math.min(near.length,JG.pg*per+per),'gyms')
-     :`<div class="card"><div class="empty">${GYMSVG}<span>${!NET.db&&!pubFileFor(city)?`No gyms listed for ${esc(city)} yet. Pick another city above, or try Demo mode.`:CRS.gState==='err'?'Gyms could not load. Check your connection.':`No ${mine.length?'other ':''}gyms in ${esc(city)} yet. Pick another city above.`}</span>${!NET.db?`<button class="btn soft sm" data-act="demoMode">${ICON.play} Demo mode</button>`:`<button class="btn soft sm" data-act="scan">${ICON.scan} Scan or type a gym code</button>`}</div></div>`}
+     :`<div class="card"><div class="empty">${GYMSVG}<span>${!NET.db&&!pubFileFor(city)?`No gyms listed for ${esc(city)} yet. Pick another city above.`:CRS.gState==='err'?'Gyms could not load. Check your connection.':`No ${mine.length?'other ':''}gyms in ${esc(city)} yet. Pick another city above.`}</span>${!NET.db?`<button class="btn soft sm" data-act="demoMode">${ICON.play} Demo mode</button>`:`<button class="btn soft sm" data-act="scan">${ICON.scan} Scan or type a gym code</button>`}</div></div>`}
    ${myMembershipsCard()}${myBookingsCard()}
    ${mine.length?`<div class="sec-t sec-t-l">My gyms <span class="sec-n num">${mine.length}</span></div>${mine.map(id=>gymCard(CRS.gyms.find(g=>g.id===id)||{id,name:gName(id),city:''})).join('')}`:''}
    ${myReqsCard()}
@@ -7319,7 +7317,7 @@ ACT.gymShortcut=()=>{const live=!!S.live;const g=S.gyms.find(x=>x.gid)||S.gyms[0
       else if(k==='workout')ACT.startWorkout();else if(k==='gyms'){jTab='gyms';go('jungle')}else if(k==='biz')go('biz')}})};
 
 // ================= APPLICATIONS · APPROVAL · ACCESS KEYS =================
-const ADMIN_EMAIL='abbeldawit@gmail.com'; // where new applications are emailed (installable copy) and shown in the mail fallback
+const ADMIN_EMAIL='Thejunglestudio@gmail.com'; // where new applications are emailed (installable copy) and shown in the mail fallback
 const CC=[['+251','Ethiopia'],['+254','Kenya'],['+253','Djibouti'],['+252','Somalia'],['+249','Sudan'],['+211','South Sudan'],['+291','Eritrea'],['+256','Uganda'],['+255','Tanzania'],['+250','Rwanda'],['+20','Egypt'],['+234','Nigeria'],['+233','Ghana'],['+27','South Africa'],['+971','UAE'],['+966','Saudi Arabia'],['+974','Qatar'],['+965','Kuwait'],['+90','Turkey'],['+44','United Kingdom'],['+1','USA / Canada'],['+49','Germany'],['+33','France'],['+39','Italy'],['+46','Sweden'],['+31','Netherlands'],['+61','Australia'],['+91','India'],['+86','China'],['+81','Japan'],['+972','Israel']];
 const ccSelect=(id,val='+251')=>`<select class="inp cc-sel" id="${id}" aria-label="Country code">${CC.map(([c,n])=>`<option value="${c}" ${c===val?'selected':''}>${n} ${c}</option>`).join('')}</select>`;
 function phoneField(id,label,val){const m=String(val||'').match(/^(\+\d{1,3})\s*(.*)$/);const cc=m&&CC.some(x=>x[0]===m[1])?m[1]:'+251';const num=m?m[2]:String(val||'').replace(/^0/,'');
@@ -7462,10 +7460,10 @@ ACT.newGym=()=>{if(!canApply())return;const prev=(APPS.mine&&APPS.mine.gym)||{};
      btn.disabled=true;btn.textContent='Sending…';try{await submitApp('gym',d);closeSheet();go('me');toast('Application sent. You will get your gym QR and access key once approved.')}catch(err){dbErr(err);toast(err&&err.msg||'Could not send right now');btn.disabled=false;btn.innerHTML=ICON.check+' Send for approval'}}})};
 // ---------- access keys ----------
 // demo access keys work in every copy of the app: they open Demo mode in that role, with sample data
-const DEMO_KEYS={'JPDEMOTRNR2026':'trainer','JPDEMONUTR2026':'nutritionist','JPDEMOGYMS2026':'gym'};
+const DEMO_KEYS={}; // v3.7: demo access keys removed
 function demoKeyRole(key){return DEMO_KEYS[String(key||'').toUpperCase().replace(/[^A-Z0-9]/g,'')]||''}
 function startDemoAs(role){try{localStorage.setItem('jp:demo','1');localStorage.setItem('jp:demoRole',role);localStorage.setItem('jp:demoOk','1');localStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoGo','1')}catch(e){}toast('Opening the demo…');setTimeout(()=>{location.hash='#biz';location.reload()},300)}
-async function unlockKey(key,auto){const dr=demoKeyRole(key);if(dr){if(auto)return;if(window.__JP_DEMO){try{if(localStorage.getItem('jp:demoRole')===dr){go('biz');return {type:'demo'}}}catch(e){}}startDemoAs(dr);return {type:'demo'}}
+async function unlockKey(key,auto){
   try{if(!NET.db)throw {msg:'Real access keys are checked against JUNGLE PARK\'s online database, which this installed copy can\'t reach. Use the key in the claude.ai version, or use a demo key here.'};const h=await keyHash(key);const s=await NET.db.doc('keys/'+h).get();if(!s.exists)throw {msg:'That access key is not valid'};const k=s.data();
   if(k.revoked)throw {msg:'That access key was turned off'};
   if(k.type==='admin'){if(auto)return;admUnlock(h);return k}
@@ -9923,17 +9921,8 @@ function parseSnap2(txt){const a=String(txt).trim().split('.');if(a[0]!=='JP2'||
   s.t=v[j]*864e5;s.at=v[j+1]*6e4;const pp=a.find((x,k)=>k>2&&/^P[A-Za-z0-9_-]{40,}$/.test(x));if(pp){const b=pp.slice(1).replace(/-/g,'+').replace(/_/g,'/');s.p='data:image/jpeg;base64,'+b+'='.repeat((4-b.length%4)%4)}return /^[a-z0-9]{6,20}$/.test(s.i)?s:null}
 
 
-// ================= DEMO MODE: enter / exit =================
-const DEMO_PW='09876543210';
-ACT.demoMode=()=>{if(window.__JP_DEMO){go('biz');return}openSheet('Demo mode',`<p class="muted">Test JUNGLE PARK from both sides with one demo gym and one demo coach. The business side has the gym and coach dashboards with every Pro feature; the member side joins the gym, books classes and asks the coach. Demo mode runs on this device with its own profiles; your real account is not touched.</p>
-  <div class="field"><label for="dmPw">Demo password</label><input class="inp mono" id="dmPw" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter the demo password"></div>
-  <div class="grid2"><button class="btn soft" id="dmMem">${USERSVG} Member side</button><button class="btn" id="dmGo">${ICON.play} Business side</button></div>`,el=>{const i=$('#dmPw',el);setTimeout(()=>i.focus(),250);
-   const go_=()=>{const dr=demoKeyRole(i.value);if(dr){startDemoAs(dr);return}if(i.value.trim()!==DEMO_PW){toast('That demo password is not right');i.select();return}try{localStorage.setItem('jp:demoRole','both');localStorage.setItem('jp:demo','1');localStorage.setItem('jp:demoOk','1');localStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoGo','1')}catch(e){}toast('Opening demo…');setTimeout(()=>{location.hash='#biz';location.reload()},300)};
-   $('#dmGo',el).onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()};$('#dmMem',el).onclick=()=>{if(i.value.trim()!==DEMO_PW&&!demoKeyRole(i.value)){toast('That demo password is not right');i.select();return}demoOpen('member','gyms')}})};
-ACT.demoExit=()=>openSheet('Leave demo mode?',`<p class="muted">You go back to your own profile. The sample data stays here in case you open the demo again. Choose Reset to start the next demo fresh.</p><div class="grid2"><button class="btn soft" id="dxReset">Leave and reset</button><button class="btn" id="dxGo">Leave demo</button></div>`,el=>{
-  const leave=reset=>{try{localStorage.removeItem('jp:demo');localStorage.removeItem('jp:demoRole');if(reset){localStorage.removeItem('jp-demo-state');localStorage.removeItem('jp-demo-db');try{indexedDB.deleteDatabase('jp-photos-demo')}catch(e){}}}catch(e){}location.hash='#home';location.reload()};
-  $('#dxGo',el).onclick=()=>leave(false);$('#dxReset',el).onclick=()=>leave(true)});
-if(window.__JP_DEMO){const b=document.createElement('button');b.className='demo-band';b.type='button';b.innerHTML='<i></i><span>Demo</span><b>Exit</b>';b.setAttribute('aria-label','Demo mode. Tap to switch sides or leave.');b.onclick=()=>ACT.demoExit();document.body.appendChild(b);document.body.classList.add('is-demo');try{const dg=sessionStorage.getItem('jp:demoGo');if(dg){sessionStorage.removeItem('jp:demoGo');if(dg==='m:link'){}else if(dg.startsWith('m:')){setTimeout(()=>{jTab=dg.slice(2)==='coach'?'coach':'gyms';go('jungle');setTimeout(()=>toast('Demo, member side: find Jungle Demo Gym and Demo Coach here. Tap Demo below to switch to the business side.'),600)},1200)}else setTimeout(()=>{BIZ.tab='gym';go('biz');setTimeout(()=>toast('Demo, business side: your demo gym and coach dashboards. Tap Demo below to switch to the member side.'),600)},1200)}}catch(e){}}
+// v3.7: Demo mode removed.
+const DEMO_PW='';ACT.demoMode=()=>{};ACT.demoExit=()=>{};
 
 // ================= PUBLIC LIST OF GYMS AND COACHES (directory/ folder, edited by hand on GitHub) =================
 // Until the app has its own database, gyms and coaches come from directory/index.json and one file per city in directory/cities/.
@@ -11191,7 +11180,7 @@ function hrBtns(extra){return `<div class="hr-two"${extra?` style="${extra}"`:''
 // ================= v3.3 =================
 // The demo gym and demo coach show up in the normal member lists too. Tapping one opens Demo mode on the member side,
 // where every member flow runs against the demo gym's real business dashboard. Set to false to hide them before launch.
-const SHOW_DEMO_LISTINGS=true;
+const SHOW_DEMO_LISTINGS=false; // v3.7: no demo gym or coach
 // the old sample gyms and coaches may still be cached on phones: clear that cache once
 try{if(localStorage.getItem('jp:pubv')!=='33'){Object.keys(localStorage).filter(k=>/^jp:pub(:|idx$)/.test(k)||k==='jp:gyms'||k==='jp:pros').forEach(k=>localStorage.removeItem(k));localStorage.setItem('jp:pubv','33');PUB.data={};PUB.idx=null;PUB.coaches=[]}}catch(e){}
 function demoListingOn(){return SHOW_DEMO_LISTINGS&&!window.__JP_DEMO}
@@ -11254,33 +11243,8 @@ function natGate(){if(!S.onboarded||S.profile.nat||$('#onb')||$('#natGate'))retu
   document.body.appendChild(o);$('#ngGo',o).onclick=()=>{const v=$('#ngNat',o).value;if(!v){toast('Choose your nationality');$('#ngNat',o).focus();return}S.profile.nat=v;save('profile');scheduleSync();o.classList.add('out');setTimeout(()=>o.remove(),350);toast('Saved');rerender()}}
 setTimeout(natGate,2600);setInterval(natGate,4000);
 
-// ---------- Find a coach: the demo coach, for testing ----------
-const DEMO_PRO={id:'__demo_coach',demo:1,name:'Demo Coach',city:'Addis Ababa',nat:'Ethiopian',certified:true,type:'both',types:['trainer','nutritionist'],tags:['Strength','Weight loss','Meal plans'],photo:''};
-ACT.demoTry=b=>{const k=(b&&b.dataset&&b.dataset.k)||'gym';let ok=false;try{ok=localStorage.getItem('jp:demoOk')==='1'}catch(e){}
-  openSheet(k==='coach'?'Demo Coach':'Jungle Demo Gym',`<div class="demo-try"><span class="dt-ico">${k==='coach'?USERSVG:GYMSVG}</span><p class="muted">${k==='coach'
-      ?'This is the demo coach, for testing. Open it as a member to send a coach request, fill in your intake, book the assessment and message the coach. Then switch to the business side to accept you, reply and plan your sessions.'
-      :'This is the demo gym, for testing. Open it as a member to request to join, take your face photo, upload a payment receipt, check in and book classes. Then switch to the business side to approve you, verify the receipt and manage members and bookings.'}</p>
-    <p class="muted" style="font-size:13px">Demo mode runs on this device with its own profile, so your real account is not touched. The Demo button at the bottom switches between the member and business sides.</p></div>
-    ${ok?'':`<div class="field"><label for="dtPw">Demo password</label><input class="inp mono" id="dtPw" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter the demo password"></div>`}
-    <button class="btn block" id="dtGo">${ICON.play} Open as a member</button>`,el=>{const go_=()=>{if(!ok){const v=$('#dtPw',el).value;if(v.trim()!==DEMO_PW&&!demoKeyRole(v)){toast('That demo password is not right');$('#dtPw',el).select();return}}demoOpen('member',k==='coach'?'coach':'gyms')};
-    $('#dtGo',el).onclick=go_;$('#dtPw',el)?.addEventListener('keydown',e=>{if(e.key==='Enter')go_()});setTimeout(()=>$('#dtPw',el)?.focus(),250)})};
-function demoOpen(side,tab){try{localStorage.setItem('jp:demo','1');localStorage.setItem('jp:demoOk','1');if(side==='member'||!localStorage.getItem('jp:demoRole'))localStorage.setItem('jp:demoRole','both');
-  localStorage.setItem('jp:demoSide',side);sessionStorage.setItem('jp:demoSide',side);sessionStorage.setItem('jp:demoGo',side==='member'?'m:'+(tab||'gyms'):'1')}catch(e){}
-  toast(side==='member'?'Opening the demo as a member…':'Opening the demo business side…');setTimeout(()=>{const h=tab==='link'?'#home':side==='member'?'#jungle':'#biz';try{history.replaceState(null,'',location.pathname+h)}catch(e){location.hash=h}location.reload()},300)}
-ACT.demoMenu=()=>{const s=demoSide();openSheet('Demo mode',`<p class="muted">The member and business sides share one demo gym and one demo coach on this device. Send a request as the member, then switch sides to approve it. You can also open the two sides in two browser tabs: changes show up in both.</p>
-   <div class="demo-sides"><button class="demo-side ${s==='member'?'on':''}" data-side="member"><span>${USERSVG}</span><b>Member side</b><small>Join the gym, book classes, ask the coach</small>${s==='member'?'<i>Current</i>':''}</button>
-    <button class="demo-side ${s==='biz'?'on':''}" data-side="biz"><span>${GYMSVG}</span><b>Business side</b><small>Gym dashboard and coach dashboard</small>${s==='biz'?'<i>Current</i>':''}</button></div>
-   <div class="grid2" style="margin-top:6px"><button class="btn soft" id="dmLeave">Leave demo</button><button class="btn soft danger-tx" id="dmReset">Leave and reset</button></div>`,el=>{
-    $('.demo-sides',el).onclick=e=>{const b=e.target.closest('[data-side]');if(!b)return;if(b.dataset.side===s){closeSheet();return}demoOpen(b.dataset.side)};
-    const leave=reset=>{try{localStorage.removeItem('jp:demo');localStorage.removeItem('jp:demoRole');localStorage.removeItem('jp:demoSide');sessionStorage.removeItem('jp:demoSide');if(reset){['jp-demo-state','jp-demo-member','jp-demo-db','jp-demo-ver','jp-demo-ts','jp-demo-rl'].forEach(k=>localStorage.removeItem(k));try{['jp-photos-demo','jp-demo-blobs','jp-media-demo'].forEach(n=>indexedDB.deleteDatabase(n))}catch(e){}}}catch(e){}location.hash='#home';location.reload()};
-    $('#dmLeave',el).onclick=()=>leave(false);const r=$('#dmReset',el);r.onclick=()=>{if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent='Tap again to reset';return}leave(true)}})};
-ACT.demoExit=ACT.demoMenu;
-if(window.__JP_DEMO){const b=$('.demo-band');if(b){b.innerHTML=`<i></i><span>Demo · ${demoSide()==='member'?'Member':'Business'}</span><b>Switch</b>`;b.setAttribute('aria-label',`Demo mode, ${demoSide()==='member'?'member':'business'} side. Tap to switch sides or leave.`);b.onclick=()=>ACT.demoMenu()}}
-
-// ---------- Gyms near you: a Gyms tab and a Classes tab ----------
-JG.tab=JG.tab||'gyms';JG.cmore=JG.cmore||0;
-function demoGymCard(){return `<div class="card gym-card demo-l"><div class="bg-top" role="button" tabindex="0" data-act="demoTry" data-k="gym" aria-label="Open the demo gym"><span class="bh-ico">${GYMSVG}</span><div style="min-width:0"><h3>Jungle Demo Gym <span class="pill demo-pill">Demo</span></h3><small class="muted">Addis Ababa · for testing</small></div></div>
-   <p class="gym-desc">Try every member feature with a real gym dashboard on the other side: join request, face photo, receipt, check in and class booking.</p><button class="btn block" data-act="demoTry" data-k="gym">${ICON.play} Try as a member</button></div>`}
+// v3.7: demo coach and demo gym listings removed
+const DEMO_PRO=null;ACT.demoTry=()=>{};ACT.demoMenu=()=>{};function demoGymCard(){return ''}
 function jGyms(el){loadGyms();const mine=myGymIds();mine.forEach(watchCourses);if(JG.city==null||!etCity(JG.city))JG.city=pubCityName();const city=JG.city;
   const L0=jgGyms(city);const loading=L0==null||(CRS.gState==='loading'&&!(L0||[]).length);const others=(L0||[]).filter(g=>!mine.includes(g.id));
   const hasT=others.some(g=>isOpenBiz(g));const near=others.filter(g=>!hasT||!JG.bt||JG.bt==='all'||(g.btype||'gym')===JG.bt);
@@ -11398,64 +11362,13 @@ runSplash();
 applyTheme();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 // ================= v3.4 =================
-// ---------- Demo mode on several devices ----------
-// The demo gym (dgjungledemo) and demo coach (demojungleco) have the same ids on every device. Every change to the demo
-// database is sent, end-to-end encrypted, to one demo topic on the sync relay, and every demo device applies it (newest
-// change wins). So the gym's QR code on one phone can be scanned by another, requests reach the business side, and
-// channels, check-ins, coach requests and messages show up on every device in Demo mode.
-const DEMO_GID='dgjungledemo',DEMO_CID='demojungleco';
-const DRL={topic:'',key:null,es:null,seen:new Set(),parts:{},retry:[],t:0,busy:false,fails:0,lastT:0,snapAt:0,ready:null,readyOk:false};
-function drlOn(){return !!(window.__JP_DEMO&&window.__demoTake&&window.crypto&&crypto.subtle&&typeof fetch==='function'&&/^https?:$/.test(location.protocol))}
-function drlSave(){try{localStorage.setItem('jp-demo-rl',JSON.stringify({u:relayURL(),t:DRL.lastT,s:[...DRL.seen].slice(-400),snap:DRL.snapAt}))}catch(e){}}
-function drlLoad(){try{const o=JSON.parse(localStorage.getItem('jp-demo-rl')||'null');if(o&&o.u===relayURL()){DRL.lastT=o.t||0;(o.s||[]).forEach(i=>DRL.seen.add(i));DRL.snapAt=o.snap||0}}catch(e){}}
-async function drlInit(){if(!drlOn()||DRL.topic)return;let done;DRL.ready=new Promise(r=>done=r);
-  try{DRL.topic=await rTopic('demo-db:',DEMO_PW+':v4');DRL.key=await rKey('demo-key:',DEMO_PW+':v4')}catch(e){done();return}
-  drlLoad();window.__demoOut=drlSoon;
-  const t=setTimeout(done,7000);await drlPoll(DRL.lastT?Math.max(0,DRL.lastT-600):'all');clearTimeout(t);DRL.readyOk=true;done();
-  drlListen();drlSoon();setTimeout(drlSnap,12000);setInterval(drlSnap,30*60e3);setInterval(()=>{if(!DRL.es||DRL.es.readyState===2)drlListen();drlPoll()},60e3)}
-function drlListen(){if(!DRL.topic||!navigator.onLine)return;try{DRL.es&&DRL.es.close()}catch(e){}
-  try{const es=new EventSource(relayURL()+'/'+DRL.topic+'/sse');es.onmessage=e=>{try{drlQ(JSON.parse(e.data))}catch(x){}};es.onerror=()=>{if(es.readyState===2)setTimeout(drlListen,8000)};DRL.es=es}catch(e){}}
-async function drlPoll(since){if(!DRL.topic||!navigator.onLine)return;since=since||(DRL.lastT?Math.max(0,DRL.lastT-120):'all');
-  try{const r=await fetch(relayURL()+'/'+DRL.topic+'/json?poll=1&since='+since,{cache:'no-store'});if(!r.ok)return;for(const l of (await r.text()).split('\n')){if(!l.trim())continue;try{drlQ(JSON.parse(l))}catch(e){}}await DRL.q}catch(e){}
-  // messages whose attachment could not be downloaded last time
-  const R=DRL.retry.splice(0);for(const m of R)drlQ(m,1);await DRL.q}
-DRL.q=Promise.resolve();function drlQ(m,again){DRL.q=DRL.q.then(()=>drlHandle(m,again)).catch(()=>{});return DRL.q}
-async function drlHandle(m,again){if(!m||m.event!=='message'||!m.id)return;if(DRL.seen.has(m.id)&&!again)return;DRL.seen.add(m.id);if(m.time>DRL.lastT)DRL.lastT=m.time;
-  let txt=await rMsgText(m);if(!txt){if(m.attachment&&(m.attachment.expires||0)*1000>Date.now()&&(m._tries=(m._tries||0)+1)<6)DRL.retry.push(m);return}
-  const pm=/^JPP:([^:]+):(\d+):(\d+):/.exec(txt);
-  if(pm){const g=DRL.parts[pm[1]]=DRL.parts[pm[1]]||{n:+pm[3],p:{}};g.p[pm[2]]=txt.slice(pm[0].length);if(Object.keys(g.p).length<g.n)return;txt=Array.from({length:g.n},(_,i)=>g.p[i]).join('');delete DRL.parts[pm[1]]}
-  const o=await rUnseal(DRL.key,txt);drlSave();if(!o||o.dev===DEV_ID)return;
-  if((o.t==='ops'||o.t==='snap')&&Array.isArray(o.ops)){if(o.t==='snap')DRL.snapAt=Math.max(DRL.snapAt,o.at||0);window.__demoIn(o.ops)}}
-// local changes go out in small batches
-function drlSoon(){clearTimeout(DRL.t);DRL.t=setTimeout(drlFlush,DRL.fails?Math.min(60e3,4000*DRL.fails):900)}
-async function drlSend(t,ops){const B=[];let cur=[],size=0;for(const o of ops){const n=JSON.stringify(o).length;if(cur.length&&size+n>1200000){B.push(cur);cur=[];size=0}cur.push(o);size+=n}if(cur.length)B.push(cur);
-  for(const b of B)await rPost(DRL.topic,DRL.key,{t,dev:DEV_ID,at:Date.now(),ops:b})}
-async function drlFlush(){if(!DRL.topic){return}if(DRL.busy){drlSoon();return}const ops=window.__demoTake();if(!ops.length)return;
-  if(!navigator.onLine){window.__demoRequeue(ops.map(o=>o[0]));return}
-  DRL.busy=true;try{await drlSend('ops',ops);DRL.fails=0}catch(e){DRL.fails++;window.__demoRequeue(ops.map(o=>o[0]));drlSoon()}DRL.busy=false}
-// the relay forgets messages after 12 hours: an open demo device re-sends the last 3 days of changes every few hours
-async function drlSnap(){if(!DRL.topic||!navigator.onLine||Date.now()-DRL.snapAt<3.5*3600e3)return;const ops=window.__demoSnap(Date.now()-3*864e5);DRL.snapAt=Date.now();drlSave();if(!ops.length)return;try{await drlSend('snap',ops)}catch(e){DRL.snapAt=0}}
-addEventListener('online',()=>{if(DRL.topic){drlListen();drlPoll();drlSoon()}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&DRL.topic){if(!DRL.es||DRL.es.readyState===2)drlListen();drlPoll()}});
-async function drlWait(){if(DRL.ready)await Promise.race([DRL.ready,new Promise(r=>setTimeout(r,7000))])}
-if(window.__JP_DEMO)setTimeout(()=>{drlInit().catch(()=>{})},300);
-
-// ---------- Demo links: a demo QR or link opened outside Demo mode opens the demo on the member side ----------
-// Links made in Demo mode carry ?demo=1. The demo gym code (GYM-DGJU-NGLE-DEMO) and coach link are recognised too.
-function isDemoLink(t){t=String(t||'');return /[?&]demo=1\b/.test(t)||t.includes(DEMO_GID)||t.includes(DEMO_CID)||parseGymCode(t)===DEMO_GID}
-function demoOk(){try{return localStorage.getItem('jp:demoOk')==='1'}catch(e){return false}}
-function demoLinkGate(t){const go_=()=>{try{sessionStorage.setItem('jp:demoLink',String(t))}catch(e){}demoOpen('member','link')};
-  if(demoOk()){toast('This is a Demo mode code. Opening the demo…');setTimeout(go_,500);return}
-  openSheet('Open Demo mode?',`<p class="muted">This QR code or link belongs to the JUNGLE PARK demo gym or demo coach. Open it in Demo mode on the member side to join, check in, follow channels and send requests. Your real account is not touched.</p>
-   <div class="field"><label for="dlPw">Demo password</label><input class="inp mono" id="dlPw" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter the demo password"></div>
-   <div class="grid2"><button class="btn soft" data-act="closeSheet">Cancel</button><button class="btn" id="dlGo">${ICON.play} Open demo</button></div>`,el=>{const i=$('#dlPw',el);setTimeout(()=>i.focus(),250);
-    const f=()=>{if(i.value.trim()!==DEMO_PW&&!demoKeyRole(i.value)){toast('That demo password is not right');i.select();return}closeSheet();go_()};$('#dlGo',el).onclick=f;i.onkeydown=e=>{if(e.key==='Enter')f()}})}
-// in Demo mode: open the link that started it, once the demo database is ready
-function demoPendingLink(){if(!window.__JP_DEMO)return;let l='';try{l=sessionStorage.getItem('jp:demoLink')||'';sessionStorage.removeItem('jp:demoLink')}catch(e){}if(!l)return;
-  setTimeout(async()=>{await drlWait();try{handleScan(l)}catch(e){}},900)}
-// a demo link should never land on "not found" in Demo mode: wait for the first relay sync, then look again
-async function demoFind(path){if(!NET.db)return null;let s=await NET.db.doc(path).get();if(s.exists||!window.__JP_DEMO)return s;await drlWait();s=await NET.db.doc(path).get();if(s.exists)return s;await drlPoll();return NET.db.doc(path).get()}
-
+// v3.7: Demo mode removed (no demo gym, coach, relay or demo links).
+const DEMO_GID='',DEMO_CID='';
+function isDemoLink(){return false}
+function demoLinkGate(){}
+function demoPendingLink(){}
+function drlWait(){return Promise.resolve()}
+async function demoFind(path){if(!NET.db)return null;return NET.db.doc(path).get()}
 
 // ---------- Recent check-ins: full-screen monitor for the front desk ----------
 // The expand button on the Recent check-ins card opens a full-screen live view (browser full screen where the phone or
@@ -11939,7 +11852,7 @@ function schedNotify(){try{const now=Date.now();const ws=monStart(now);const i=(
 setTimeout(schedNotify,7000);setInterval(schedNotify,5*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(schedNotify,2500)});
 
 // ---------- Jungle tab icon for "My coach": a whistle instead of the magnifying glass ----------
-ICON.coach='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 14.2A6.2 6.2 0 0 0 15 16l6-1.6V9.6H9A6.2 6.2 0 0 0 2.8 14.2z"/><circle cx="9" cy="15.2" r="1.6"/><path d="M13 9.6V6.5"/></svg>';
+ICON.coach='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 16.1v-1c0-.9-.6-1.6-1.2-2.2a5.2 5.2 0 1 1 6.6 0c-.6.6-1.2 1.3-1.2 2.2v1z"/><path d="M10.4 16.1v.5a1.6 1.6 0 0 0 3.2 0v-.5"/><path d="M12 15.6v-4.2M10.3 9.8 12 11.4l1.7-1.6"/><path d="M9.6 17.1H7.6a4.2 4.2 0 0 0-4.2 4.2v1h17.2v-1a4.2 4.2 0 0 0-4.2-4.2h-2"/><path d="M12 .9v1.3M7.4 2l.6 1.1M16.6 2 16 3.1M3.9 5.1l1.1.6M20.1 5.1 19 5.7"/></svg>';
 
 // ---------- Crew: channels as a row of round pictures ----------
 function chRowHtml(){try{loadChannels()}catch(e){}const F=chFollows().map(id=>CHN.by[id]).filter(Boolean);
@@ -11983,7 +11896,7 @@ function renderBoard(){const box=$('#boardCard');if(!box)return;const cut=+S.boa
 
 // ================= v3.6 =================
 // ---------- Coach icon (from the supplied artwork): a coach with a cap and a whistle ----------
-ICON.coach='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.4C7.5 4.3 9.5 1.6 12 1.6s4.5 2.7 4.5 5.8v1.8c0 2.4-2 4.1-4.5 4.1s-4.5-1.7-4.5-4.1z"/><path d="M7.6 4.9h8.8l-1.2 2H8.8z"/><path d="M2 22.4l1.1-4.9a3.2 3.2 0 0 1 2.4-2.4l3.4-.9M15.1 14.2l3.4.9a3.2 3.2 0 0 1 2.4 2.4l1.1 4.9zM2 22.4h20"/><path d="M8.9 14.2 12 17.4l3.1-3.2"/><circle cx="12" cy="19.2" r="1.6"/><path d="M6.2 18.3v4.1M17.8 18.3v4.1"/></svg>';
+ICON.coach='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 16.1v-1c0-.9-.6-1.6-1.2-2.2a5.2 5.2 0 1 1 6.6 0c-.6.6-1.2 1.3-1.2 2.2v1z"/><path d="M10.4 16.1v.5a1.6 1.6 0 0 0 3.2 0v-.5"/><path d="M12 15.6v-4.2M10.3 9.8 12 11.4l1.7-1.6"/><path d="M9.6 17.1H7.6a4.2 4.2 0 0 0-4.2 4.2v1h17.2v-1a4.2 4.2 0 0 0-4.2-4.2h-2"/><path d="M12 .9v1.3M7.4 2l.6 1.1M16.6 2 16 3.1M3.9 5.1l1.1.6M20.1 5.1 19 5.7"/></svg>';
 try{document.querySelectorAll('#jSeg button[data-j="coach"] .ico').forEach(i=>i.outerHTML=ICON.coach)}catch(e){}
 
 // ---------- Heart rate removed ----------
@@ -12063,6 +11976,43 @@ renderBoard=function(){_renderBoard35();const box=$('#boardCard');if(!box)return
     f.querySelector('#postIn').placeholder='Add a caption (optional)';f.querySelector('#postPhX2').onclick=()=>{BOARDIMG=null;renderBoard()}}};
 
 //__V36_END__
+
+// ================= v3.7 =================
+// ---------- Crew: buddies and the buddy board outside cards; leaderboard, invites, medals and quests as a game ----------
+function budStat(f){const s=f.snap||{};return f.mode==='offline'?'Snapshot':s.week?`${(s.week.km*1000/U()).toFixed(1)} ${uName()} · ${s.week.gym} gym`:'Waiting'}
+function buddyDockHtml(){const F=S.friends||[];const live=f=>{try{return !!String(liveTag(f)||'').trim()}catch(e){return false}};
+  const sorted=F.slice().sort((a,b)=>(S.buddies.includes(b.id)-S.buddies.includes(a.id))||(live(b)-live(a)));
+  return `<section class="bud-dock" aria-label="Buddies"><div class="bd-h"><b>Buddies</b><span class="bd-slots" aria-label="${S.buddies.length} of 5 live buddies">${Array.from({length:5},(_,i)=>`<i class="${i<S.buddies.length?'on':''}"></i>`).join('')}</span><span class="bd-n num">${S.buddies.length}/5</span><button class="link" data-act="myQR">+ Add</button></div>
+   <div class="bd-list" role="list">${sorted.map(f=>{const b=S.buddies.includes(f.id),l=live(f);return `<button class="bd-it ${b?'star':''} ${l?'live':''} ${f.mode==='offline'?'snap':''}" role="listitem" data-bud="${esc(f.id)}" aria-label="${esc(f.name)}${b?', buddy':''}${l?', training now':''}"><span class="bd-av">${avatar(f.name,f.id)}${b?`<span class="bd-star">${ICON.starF}</span>`:''}${l?'<span class="bd-live">LIVE</span>':''}</span><b>${esc(String(f.name||'Friend').split(' ')[0])}</b><small>${esc(budStat(f))}</small></button>`}).join('')}
+    <button class="bd-it add" data-act="myQR" aria-label="Add a friend"><span class="bd-av">${ICON.plus}</span><b>Add</b><small>Scan or share</small></button></div>
+   ${F.length?'':'<p class="bd-empty">Add friends with your code. Star up to 5 to see them live while they train.</p>'}</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;const f=(S.friends||[]).find(x=>x.id===b.dataset.bud);if(!f)return;const isB=S.buddies.includes(f.id);const s=f.snap||{};const L=levelOf(s.xp||0);
+  openSheet(f.name,`<div class="bd-sheet"><div class="bd-sh">${avatar(f.name,f.id,'lg')}<div><b>${esc(f.name)}</b><small class="muted">LV ${L.lvl} · ${(s.xp||0).toLocaleString()} XP · ${esc(budStat(f))}</small></div></div>
+   <div class="list"><button class="li course-li" data-act="compare" data-id="${esc(f.id)}"><span class="badge">${ICON.bolt}</span><span class="t"><b>Battle</b><small>Compare your week side by side</small></span></button>
+   ${f.mode==='live'?`<button class="li course-li" data-act="buddy" data-id="${esc(f.id)}"><span class="badge">${isB?ICON.starF:ICON.star}</span><span class="t"><b>${isB?'Remove from buddies':'Make a buddy'}</b><small>${isB?'They stay your friend':'See them live while they train (up to 5)'}</small></span></button>`:''}
+   <button class="li course-li" data-act="rmFriend" data-id="${esc(f.id)}"><span class="badge">${ICON.x}</span><span class="t"><b>Remove friend</b><small>You can add them again with their code</small></span></button></div></div>`,el=>{el.addEventListener('click',ev=>{if(ev.target.closest('[data-act]'))setTimeout(()=>{if(document.querySelector('.bd-sheet'))closeSheet()},30)})})});
+// the weekly chest: opens when every quest is done
+function chestHtml(done,total){const ok=done>=total&&total>0;const opened=S.chestWk===startOfWeek();
+  return `<button class="q-chest ${ok?'ready':''} ${opened?'opened':''}" data-act="openChest" ${ok?'':'aria-disabled="true"'}><span class="qc-box">${opened?'🏆':ok?'🎁':'🔒'}</span><span class="t"><b>${opened?'Chest opened':'Weekly chest'}</b><small>${opened?'All quests done this week. Legend!':ok?'All quests done. Tap to open!':`Finish all ${total} quests to open it · ${total-done} to go`}</small></span></button>`}
+ACT.openChest=b=>{const quests=questsFor(startOfWeek(),S.runs,S.sessions,S.profile.freq);if(quests.some(q=>!q.done)){toast('Finish every quest this week to open the chest');return}
+  const first=S.chestWk!==startOfWeek();S.chestWk=startOfWeek();save('chestWk');celebrate([{type:'medal',title:'Weekly chest',big:'Quest champion',sub:'Every quest done this week'}]);if(first)setTimeout(()=>RENDER.crew(),400)};
+const _renderCrew36=RENDER.crew;
+RENDER.crew=()=>{_renderCrew36();const v=$('#v-crew');if(!v)return;v.classList.add('crew-game');
+  // buddies: a row of faces, not a card
+  const bh=v.querySelector('.bud-h');const bc=bh&&bh.closest('.card');if(bc)bc.outerHTML=buddyDockHtml();
+  // buddy board: an open chat section, not a card
+  const bb=v.querySelector('#boardCard');if(bb){bb.className='crew-chat bchat';renderBoard()}
+  // leaderboard: a level badge strip
+  const ar=v.querySelector('.arena');if(ar&&!ar.querySelector('.ar-badges')){const card=meEntry().snap||{};const st=card.streak||0;const L=levelOf(card.xp||0);
+    ar.querySelector('.ar-top')?.insertAdjacentHTML('beforeend',`<div class="ar-badges"><span class="ab-fire" title="Week streak">🔥<b class="num">${st}</b></span><span class="ab-lv" title="Level">⚡<b class="num">${L.lvl}</b></span></div>`)}
+  // quests: the weekly chest
+  const qc=v.querySelector('.quest-card .quests');if(qc&&!v.querySelector('.q-chest')){const q=questsFor(startOfWeek(),S.runs,S.sessions,S.profile.freq);qc.insertAdjacentHTML('afterend',chestHtml(q.filter(x=>x.done).length,q.length))}
+  // invites: a reward road
+  const inv=v.querySelector('.inv-card');if(inv){inv.classList.add('inv-road');const n=refCount();const steps=REF_GOALS.length;const pct=Math.min(100,REF_GOALS.filter(g=>n>=g[0]).length/steps*100);const p=inv.querySelector('.inv-prog');if(p)p.style.setProperty('--road',pct+'%')}
+  // medals: shine on unlocked
+  v.querySelectorAll('.medal:not(.locked),.medal-hero:not(.locked)').forEach((m,i)=>m.style.setProperty('--d',(i*.35%3).toFixed(2)+'s'))};
+
+//__V37_END__
 route();
 initCloud();
 if(S.onboarded)setTimeout(resumeLive,600);

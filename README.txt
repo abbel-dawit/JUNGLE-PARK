@@ -7,24 +7,23 @@ Sync without accounts or a server of your own:
 - ntfy.sh is a free public service with rate limits. Heavy use (many devices or friends) may hit them; a self-hosted ntfy server removes the limits.
 - The buddy board also works over the relay (posts are end-to-end encrypted; buddies see them).
 - The coach directory works here too, over the same relay. A coach's listing goes live as soon as they send the Join as coach form (the application is still emailed for review). Listings are signed on the coach's device so nobody else can change or remove them, every app keeps the listings it has seen for 30 days, and the coach's app republishes the listing every few hours while it is open (the relay forgets messages after 12 hours). The Certified badge is only given in the claude.ai version, where the admin approves coaches. A listing can be edited or removed only from the device that created it.
-- Gym memberships, invites, stories and coaching still need the live sync of the claude.ai version, or use Demo mode.
+- Gym memberships (join requests, approvals, the gym dashboard and check-ins), coach clients (assigned workouts, weekly calendar, check-ins, messages) and channels need a shared database. The claude.ai version has one; this installed copy does not yet (see NEW IN 3.7).
 
-Demo mode: My Profile > For gyms & coaches > Demo mode (password 09876543210). Opens a sample gym business and coach (personal trainer & nutritionist) profile with Pro, running on a sandbox database on the device that stays in sync with every other device in Demo mode (over the sync relay, see NEW IN 3.4). Your real profile is untouched; tap Demo > Exit to leave.
 
 Progress photos are saved on the device first (IndexedDB) and upload when a connection is back: to your coach in the claude.ai version, and to your linked devices over the relay here.
 QR codes are drawn by a built-in encoder when the CDN library cannot load, so they also work offline.
 Map tiles are cached by the service worker (sw.js, cache "jp-tiles-v1", about 600 tiles) so the run map loads instantly after the first visit.
-Coach and gym applications from this copy are emailed to abbeldawit@gmail.com through FormSubmit (formsubmit.co). The first application triggers a one-time confirmation email: click Activate in it, and every later application arrives in your inbox.
+Coach and gym applications from this copy are emailed to Thejunglestudio@gmail.com through FormSubmit (formsubmit.co). The first application triggers a one-time confirmation email: click Activate in it, and every later application arrives in your inbox.
 
 PUBLIC LIST OF GYMS AND COACHES (until the app has its own database)
 - Gyms and coaches come from the "directory" folder: directory/index.json says which region file each city is in, and directory/regions/ holds 7 region files: ethiopia, africa, middle-east, south-asia, asia-pacific, europe and americas. The whole app is 20 files (whoop-worker.js included), under GitHub's 100-files-per-upload limit, and every file is far under the 25 MB limit.
-- Inside a region file, each city is on its own line: "City name":{"currency":...,"gyms":[...],"coaches":[...]}. Each city starts with 10 sample gyms, 10 sample personal trainers and 10 sample nutritionists. Samples have "sample": true and show a Sample badge in the app.
+- Inside a region file, each city is on its own line: "City name":{"currency":...,"gyms":[...],"coaches":[...]}. Every city starts with empty "gyms" and "coaches" lists: add your real ones.
 - To add a real gym or coach: open the region file on GitHub, press the pencil (Edit), find the city line (Ctrl+F / Cmd+F), copy one entry, change it, set "sample" to false (or delete samples you don't want), and Commit changes. Apps pick up the change within about 30 minutes, or the next time they open.
 - Gym fields: id (letters and numbers only, unique, e.g. "pgbolefit01"), name, type (gym, studio or runclub), address, phones (up to 3), hours, desc (description shown on the gym card and gym page), photos (up to 6 image URLs, shown in a scrolling gallery above the prices), plans (n, m = months, price), classes (title, desc, price, cap, memberFree, and either days + time, or sched: {win:[{d:0-6 (0 = Sunday), s:"06:00", e:"08:00"}], len (minutes), every (minutes), cap (spots per class), ahead (days), lead (hours notice)}).
 - Coach fields: id (letters and numbers only, unique), type ("trainer", "nutritionist" or "both"), name, bio, tags, years, price, wa (WhatsApp number), tg (Telegram username).
 - Keep the files valid JSON (commas between entries, double quotes). GitHub shows an error preview if something is wrong.
 - Phones download only their region file and keep just their own city, so the list works offline after the first load.
-- In this installed copy, joining a listed gym saves it on the phone so members can check in and log visits. In Demo mode the listed gyms and coaches go into the demo database, so joining, approval, check-in and coach requests all work end to end.
+- In this installed copy, joining a listed gym saves it on the phone so members can check in and log visits.
 
 UPDATES
 - The app updates itself, also when it was added to the home screen. It checks for a new version when it opens, whenever it comes back to the front, when the connection returns, and every 5 minutes, then reloads on its own (changed in 3.4).
@@ -38,7 +37,6 @@ NEW IN 2.8
 - Invites (Crew page and My Profile): share your invite link or QR. When someone who has never used JUNGLE PARK opens it and creates an account, they join your crew and you get credit (1, 3 and 5 new members). People who already had the app become friends but do not count. Over the relay here, or the live store in the claude.ai version.
 - Find a coach: 4 coaches at a time on phones (2 x 2), 12 on wide screens (4 columns), with page arrows.
 - Find a gym: Gyms near you is at the top with a city picker, 5 gyms at a time, and descriptions instead of prices. Gyms add a description and up to 6 photos in their sign-up form and Gym settings.
-- Joining a gym is a request: the member picks a plan (the selected plan gets a theme-colour border) and follows its progress live (Sent, Seen, Approved, Active). The gym's Business dashboard has a Join requests card: Approve or Decline, then "Paid, activate check-in" once the member has paid at the front desk. Only then can the member check in, in the app or with the gym QR code. This needs the live store, so it runs end to end in the claude.ai version and in Demo mode (where listed gyms you do not own play the gym's part automatically). In this installed copy without a live store, the request is sent to the gym's WhatsApp number and tracked on the phone.
 - Heart rate: measured with the phone's rear camera and flashlight (photoplethysmography). Cover both with a fingertip for about 15 seconds. Readings during a run or workout are saved with it. Apple Watch, MyZone, Bluetooth straps and the pairing link were removed. Needs HTTPS and camera permission. Not a medical device.
 - WHOOP: connect through WHOOP's official API (recovery, HRV, resting HR, SpO2, skin temperature, sleep stages, strain, workouts; synced every hour while the app is open). WHOOP requires a client secret, which cannot live in a web page, so deploy whoop-worker.js once as a free Cloudflare Worker (steps at the top of that file) and paste its address under Health > Connect WHOOP. The WHOOP data export (zip/CSV) import still works without it.
 
@@ -54,7 +52,7 @@ NEW IN 2.9
 - Channels: gyms and coaches create Telegram-style channels (Business dashboard; coaches in this copy from My Profile) with posts, photos and 24-hour stories. People follow them from Crew → Channels → Discover or a shared link; channel stories appear in the story bar.
 - Fees: JUNGLE PARK charges gyms 5% of memberships activated from in-app join requests and of paid class bookings (Payments → App fee details; the admin bills from these records). Members a gym adds itself and its own invoices are free. Coaches are never charged (Coach Pro is free for everyone).
 - Redesign: dark charcoal with a violet accent, bold geometric type, colour stat cards. People who had the default theme switch to it once; Settings still offers light mode and other accent colours.
-- Needs the live store (claude.ai version or Demo mode): join requests and receipts, class reservations management, face photos for the gym, fees and gym channels. In this installed copy, gym and class bookings go to the business by WhatsApp and are tracked on the phone.
+- Needs the live store (claude.ai version): join requests and receipts, class reservations management, face photos for the gym, fees and gym channels. In this installed copy, gym and class bookings go to the business by WhatsApp and are tracked on the phone.
 
 NEW IN 2.9.1
 - The swipe card decks are gone: Park and Jungle → Train are normal scrolling pages again, and Jungle tabs change from the tab bar only.
@@ -79,9 +77,6 @@ NEW IN 3.2
 
 NEW IN 3.3
 - Sample data removed. The public directory (directory/regions/*.json) keeps every city but has empty "gyms" and "coaches" lists, ready for real listings. Old cached sample gyms and coaches are cleared from phones once.
-- Demo mode has just one demo gym (Jungle Demo Gym, with plans and two bookable classes) and one demo coach (Demo Coach). The sample members, check-ins, clients and other gyms are gone, and anything from an older demo is wiped once.
-- Demo mode now has two sides that share the same demo gym and coach: the Business side (gym and coach dashboards) and the Member side (its own profile, copied from your real name and body stats). Tap the Demo button at the bottom to switch sides. You can also open one side in each of two browser tabs, and changes show up in both. The gym and coach no longer approve requests by themselves; you do it from the business side.
-- The demo gym and demo coach show up in the normal Find gym and Find a coach lists with a Demo tag. Tapping one asks for the demo password (once per device) and opens the member side. To hide them before launch, set SHOW_DEMO_LISTINGS to false in index.html.
 - Stories: once you have a story, the extra Add bubble is gone from the Crew row. Add more from the + button in your own story viewer.
 - Nationality is required. New users choose it when signing up, and existing users are asked once. Change it in My Profile. Coaches must add it to their listing. Find a coach has a Nationality filter next to City, and coach cards and profiles show it. Gyms see it on join requests, and coaches see it on client requests.
 - Gyms near you has two tabs, Gyms and Classes (tap or swipe). Gyms: your gyms, membership and requests, then other gyms in the chosen city. Classes: your bookings, classes at your gyms, then other classes in the city.
@@ -97,9 +92,6 @@ NEW IN 3.3.1
 - To make sure your phone has this version: close the app completely and open it again. When an update is waiting, the app switches to it.
 
 NEW IN 3.4
-- Demo mode works between devices. The demo gym and demo coach have the same ids on every device, and every change in Demo mode (join requests, approvals, check-ins, channels, follows, posts, coach requests, messages, stories) is sent end-to-end encrypted over the sync relay to every other device in Demo mode. Newest change wins. The relay keeps messages 12 hours, so an open demo device re-sends the last 3 days of changes every few hours. Old demo data is cleared once.
-- Note: the demo relay key comes from the demo password, so everyone who knows the password shares the same demo. Use test photos (not real faces or receipts) in Demo mode.
-- Demo QR codes and links: links made in Demo mode end in ?demo=1. Scanning the demo gym QR (or a demo coach or channel QR) with a phone camera, or opening the link on a phone that is not in Demo mode, asks for the demo password once and opens the member side with that gym, coach or channel. The typed gym code GYM-DGJU-NGLE-DEMO works too. Before, a phone camera scan opened the normal app, which could not find the demo gym.
 - Cities: the gym and coach city pickers, and city suggestions, list only cities in Ethiopia. The coach City filter is now a list instead of a text box.
 - Nationality is shown as the country's flag (for example on coach cards, coach details, gym join requests and coach requests). Phones that cannot draw flag emoji (such as Windows) show the 3-letter country code instead (ETH). The nationality lists show the flag next to each name.
 - Recent check-ins has a full-screen button for the front desk: a live view with a clock, counts (active, expiring, not active), the latest check-in large, and recent check-ins below. The screen stays on. Leave with Exit, Esc or the back gesture.
@@ -135,3 +127,14 @@ NEW IN 3.6
 - Coaches: a client's page has a new "Check-ins & records" section to add the client's weight and personal records (with a date and an optional note). The client gets a notification and sees them in their Jungle.
 - Home: the "Get your plan / Build my plan" notice is gone. New members see "Find a gym" (until they have a gym) and "Find a coach" (until they have a coach), next to the intake form step.
 - Notifications: each item's highlight has padding inside it, and the unread dot sits centred on the right.
+
+NEW IN 3.7
+- Ready to host: Demo mode is removed (the demo gym, demo coach, demo password, demo access keys, demo listings and the demo sync). Any demo data an earlier version left on a phone is deleted the first time 3.7 opens. The public list of gyms and coaches starts empty: add your real ones to directory/regions/ethiopia.json.
+- Coach and gym applications are emailed to Thejunglestudio@gmail.com (FormSubmit). The first application sends an "Activate" email to that address: click it once, then every application arrives.
+- New "My coach" icon (a person with a light bulb, from the supplied artwork).
+- Crew: Buddies is a row of faces (gold ring = buddy, green ring and LIVE = training now; tap a face to battle, star or remove). The buddy board is an open chat section instead of a card.
+- Crew, gamified: the leaderboard is a night-sky arena with streak and level badges, a shining XP bar, gold, silver and bronze podium and tier-striped ranks; Invite friends is a reward road with glowing medals; Medals is a trophy cabinet where unlocked medals shine; Weekly quests is a quest board with XP coins and a weekly chest that opens when every quest is done.
+
+WHAT WORKS IN THIS INSTALLED COPY (no server)
+- Works: running with GPS, the park map, gym check-ins and visit logs on the phone, workouts, the exercise library, XP, levels, medals and quests, friends and buddies, the buddy board, stories, leaderboards, signing in on another device, the coach directory, sending a coach request and messaging your coach (end-to-end encrypted over the relay), gym and coach listings from the directory folder, gym and class bookings by WhatsApp.
+- Needs a shared database (not in this copy yet): gym join requests and approvals, the gym business dashboard (members, receipts, live check-ins, payments), coach client management (assigned workouts, programs, the weekly calendar, check-ins and records), channels and gym fees. These work in the claude.ai version. To run them on your own hosting, the app needs a backend such as Firebase or Supabase connected to it.
