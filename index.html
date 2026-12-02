@@ -3537,6 +3537,108 @@ body.cif-on{overflow:hidden}
 /* crowded header (business + messages + bell + profile) on small phones */
 @media (max-width:430px){.appbar{gap:6px}.appbar .iconbtn{width:38px;height:38px}.appbar .status{padding:6px}.appbar .brand{font-size:15.5px}}
 @media (max-width:360px){.appbar .brand>span:last-child{display:none}}
+
+/* v3.8 help & support */
+.sup-list{margin-top:12px}.sup-list .li{width:100%;text-align:left}
+.sup-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.sup-st{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.sup-st.s-open{background:color-mix(in srgb,#F5B41E 20%,transparent);color:#9A6A00}.sup-st.s-answered{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+[data-theme=dark] .sup-st.s-open{color:#F5C86A}
+.sup-th{display:flex;flex-direction:column;gap:2px;margin:10px 0}.sup-th b{font-size:17px}
+.sup-msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:12px 10px;border-radius:18px;background:var(--surface-2);overscroll-behavior:contain}
+.sup-m{display:flex;max-width:86%}.sup-m.me{align-self:flex-end}.sup-m.them{align-self:flex-start}
+.sup-m .bc-b{border-radius:18px;background:var(--surface);color:var(--fg);border:1px solid var(--line)}.sup-m.them .bc-b{border-bottom-left-radius:6px}
+.sup-m.me .bc-b{background:var(--accent);color:var(--on-accent);border-color:transparent;border-bottom-right-radius:6px}
+.sup-m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.sup-m .bc-t{font-size:11px;opacity:.75;align-self:flex-end}
+.sup-m .bc-n{font-size:12px;color:var(--accent)}.sup-m .post-img{max-width:220px;border-radius:12px;margin:2px 0}
+.sup-in{margin-top:10px}
+.sup-att{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.sup-att:empty{display:none}.sup-att img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.sup-form .btn.soft.sm{margin-bottom:14px}
+
+/* v3.8 gyms list (photo first) */
+.gx{display:flex;flex-direction:column;gap:14px}
+.gx-loc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gx-loc>small{width:100%;margin-bottom:-10px;font-size:12px}
+.gx-city{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:17px;cursor:pointer;color:var(--fg)}.gx-city .ico{width:18px;height:18px;color:var(--accent)}.gx-city .chev{color:var(--muted)}
+.gx-city select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.gx-scan{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--fg)}
+.gx-sbar{display:flex;gap:10px}
+.gx-search{flex:1;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.gx-search .ico{width:20px;height:20px;color:var(--muted);flex:none}.gx-search input{border:0;background:none;outline:none;font:inherit;color:var(--fg);flex:1;min-width:0;height:100%}
+.gx-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.gx-filt{position:relative;width:52px;height:52px;border-radius:18px;border:0;background:#0B2E1F;color:#fff;display:grid;place-items:center;flex:none}
+[data-theme=dark] .gx-filt,.dark .gx-filt{background:var(--accent);color:var(--on-accent)}
+.gx-filt .ico{width:22px;height:22px}.gx-filt.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.gx-fn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+.gx-fpan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.gx-fpan .chips{margin:0}.gx-fl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gx-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}.gx-cats::-webkit-scrollbar{display:none}
+.gx-cat{flex:1 0 64px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;color:var(--fg)}
+.gx-cat>span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);transition:background .15s,transform .15s}
+.gx-cat>span .ico{width:26px;height:26px;color:var(--accent)}.gx-cat small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.gx-cat.on>span{background:#0B2E1F;border-color:#0B2E1F}.gx-cat.on>span .ico{color:#fff}.gx-cat.on small{color:var(--fg)}.gx-cat:active>span{transform:scale(.93)}
+[data-theme=dark] .gx-cat.on>span{background:var(--accent);border-color:var(--accent)}[data-theme=dark] .gx-cat.on>span .ico{color:var(--on-accent)}
+.gx-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 -4px}.gx-h h3{margin:0;font-size:18px}.gx-h h3 small{font-size:13px;font-weight:500}
+.gx-feats{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 calc(-1 * var(--gut-r,16px)) 0 -2px;scrollbar-width:none}.gx-feats::-webkit-scrollbar{display:none}
+.gx-feat{flex:0 0 min(78%,280px);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.gx-ph{position:relative;aspect-ratio:16/10;background:var(--surface-2)}.gx-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.gx-noph{display:grid;place-items:center;height:100%}.gx-noph .ico{width:40px;height:40px;color:var(--muted)}
+.gx-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#0B2E1F;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em}
+[data-theme=dark] .gx-tag{background:var(--accent);color:var(--on-accent)}
+.gx-ph .gx-tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#0B2E1F}
+.gx-tag.sm{font-size:9.5px;padding:2px 7px;align-self:flex-start}
+.gx-heart{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0B2E1F;padding:0;flex:none;cursor:pointer}
+.gx-heart .ico{width:19px;height:19px;transition:transform .15s}.gx-heart.on{color:#E5484D}.gx-heart.on .ico{fill:currentColor}.gx-heart:active .ico{transform:scale(.8)}
+.gx-ph .gx-heart{position:absolute;top:8px;right:8px}
+.gx-heart.sm{width:32px;height:32px;background:var(--surface-2);color:var(--muted)}.gx-heart.sm.on{color:#E5484D}
+.gx-cls{position:absolute;bottom:8px;left:10px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:700}.gx-cls .ico{width:13px;height:13px}
+.gx-fb{padding:10px 14px 14px;display:flex;flex-direction:column;gap:3px}.gx-fb>b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-ad{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:12.5px;min-width:0}.gx-ad .ico{width:14px;height:14px;flex:none}.gx-ad span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-pr{font-size:12.5px;color:var(--muted)}.gx-pr b{color:var(--accent);font-size:15px;margin-right:2px}
+.gx-list{display:flex;flex-direction:column;gap:10px}
+.gx-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.gx-row:active{transform:scale(.99)}
+.gx-th{width:84px;height:84px;border-radius:16px;overflow:hidden;flex:none;background:var(--surface-2);display:grid;place-items:center}.gx-th img{width:100%;height:100%;object-fit:cover}.gx-th .ico{width:30px;height:30px;color:var(--muted)}
+.gx-rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.gx-rb>b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-rs{display:flex;flex-direction:column;align-items:flex-end;gap:8px;align-self:stretch;justify-content:space-between}.gx-rs .pill{font-size:11px}
+.gx-back{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-weight:650;color:var(--fg)}.gx-back .ico{width:18px;height:18px}
+.jg-top:has(.gx-back){display:flex;align-items:center;gap:12px}.gx-ct{margin:0;font-size:20px}
+/* v3.8 gym page */
+.gd2-sheet{padding-top:0!important;gap:0!important}.gd2-sheet>.sheet-h{display:none}
+.gd2{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.gd2-hero{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;max-height:340px;background:var(--surface-2);width:100%}
+.gd2-hero>img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}.gd2-noph{display:grid;place-items:center;height:100%}.gd2-noph .ico{width:56px;height:56px;color:var(--muted)}
+.gd2-top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px}
+.gd2-btn{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#0B2E1F;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.gd2-btn .ico{width:20px;height:20px}.gd2-btn.gx-heart.on{color:#E5484D}
+.gd2-thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:center}
+.gd2-thumbs button{position:relative;width:54px;height:54px;border-radius:14px;overflow:hidden;padding:0;border:2px solid rgba(255,255,255,.7);background:#000;flex:none}
+.gd2-thumbs button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}.gd2-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.gd2-thumbs span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-weight:800}
+.gd2-head{display:flex;flex-direction:column;gap:6px}.gd2-head h2{margin:2px 0 0;font-size:24px;line-height:1.15}
+.gd2-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gd2-n{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);font-weight:600}.gd2-n .ico{width:15px;height:15px}
+.gd2-ad{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}.gd2-ad>span{flex:1;display:flex;gap:5px;align-items:flex-start}.gd2-ad .ico{width:16px;height:16px;flex:none;margin-top:2px}
+.gd2-dir{width:46px;height:46px;border-radius:50%;background:#0B2E1F;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(11,46,31,.3)}.gd2-dir .ico{width:21px;height:21px;color:#fff;margin:0}
+[data-theme=dark] .gd2-dir{background:var(--accent)}[data-theme=dark] .gd2-dir .ico{color:var(--on-accent)}
+.gd2-tabs{display:flex;border-bottom:1px solid var(--line);gap:4px;position:sticky;top:0;background:var(--bg);z-index:2;margin:0 calc(-1 * var(--gut-r,16px)) 0 calc(-1 * var(--gut-l,16px));padding:0 var(--gut-r,16px) 0 var(--gut-l,16px)}
+.gd2-tabs button{flex:1;border:0;background:none;padding:12px 4px;font-weight:650;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.gd2-tabs button.on{color:var(--fg);border-bottom-color:var(--accent)}
+.gd2-pane{display:flex;flex-direction:column;gap:12px;min-height:120px}.gd2-pane[hidden]{display:none}.gd2-pane .gd-desc{margin:0;line-height:1.55}
+.gd2-info{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface)}.gd2-info .ico{width:20px;height:20px;color:var(--accent)}.gd2-info span{display:flex;flex-direction:column}.gd2-info small{color:var(--muted);font-size:12px}
+.gd2-owner{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.gd2-oi{width:46px;height:46px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;flex:none}.gd2-oi .ico{width:22px;height:22px;color:var(--accent)}
+.gd2-ot{flex:1;min-width:0;display:flex;flex-direction:column}.gd2-ot small{color:var(--muted);font-size:12.5px}
+.gd2-cb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);flex:none}.gd2-cb .ico{width:20px;height:20px}
+.gd2-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.gd2-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}
+.gd2-bar{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;background:var(--bg);margin:6px calc(-1 * var(--gut-r,16px)) calc(-24px - env(safe-area-inset-bottom,0px)) calc(-1 * var(--gut-l,16px));padding:14px var(--gut-r,16px) calc(14px + env(safe-area-inset-bottom,0px)) var(--gut-l,16px);border-top:1px solid var(--line);z-index:3}
+.gd2-price{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;line-height:1.2}.gd2-price small{width:100%}.gd2-price small{color:var(--muted);font-size:12px}.gd2-price b{font-size:20px;color:var(--fg)}.gd2-price b.ask{font-size:16px}.gd2-price em{font-style:normal;font-size:12px;color:var(--muted)}
+.gd2-go{min-width:150px;border-radius:999px!important;height:52px;font-size:16px}
+
+/* v3.8 mask icons, fees */
+.mask-ico{display:inline-block;width:24px;height:24px;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;flex:none}
+.gx-cat>span .mask-ico{width:28px;height:28px;color:var(--accent)}.gx-cat.on>span .mask-ico{color:#fff}[data-theme=dark] .gx-cat.on>span .mask-ico{color:var(--on-accent)}
+.inv38{display:flex;flex-direction:column;gap:12px}.inv38-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.inv38-h>span:first-child{display:flex;flex-direction:column}.inv38-h b{font-size:26px}
+.inv38-kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:0;font-size:14px}.inv38-kv dt{color:var(--muted)}.inv38-kv dd{margin:0}
+.inv38-lines{border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:4px 14px}.inv38-lines>div b{white-space:nowrap}.inv38-lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.inv38-lines>div:last-child{border:0}.inv38-lines .tot{font-size:15.5px}.inv38-lines .tot b{color:var(--accent)}
+.inv38-pay{border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,transparent);padding:12px 14px}.inv38-pay p{margin:4px 0 0;white-space:pre-wrap;font-size:14px}
 /*__V35CSS_END__*/
 /* ===== v3.7: crew as a game ===== */
 .crew-game .arena,.crew-game .inv-card,.crew-game .medal-card,.crew-game .quest-card{--fg:#F6F2EA;--muted:#A8B0C6;--faint:#7c849a;--surface:#1a2136;--surface-2:#222a42;--line:#ffffff1f;--soft:#ffffff10;color:var(--fg);border:1px solid #ffffff14;position:relative;overflow:hidden;isolation:isolate}
@@ -7464,7 +7566,7 @@ const DEMO_KEYS={}; // v3.7: demo access keys removed
 function demoKeyRole(key){return DEMO_KEYS[String(key||'').toUpperCase().replace(/[^A-Z0-9]/g,'')]||''}
 function startDemoAs(role){try{localStorage.setItem('jp:demo','1');localStorage.setItem('jp:demoRole',role);localStorage.setItem('jp:demoOk','1');localStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoSide','biz');sessionStorage.setItem('jp:demoGo','1')}catch(e){}toast('Opening the demo…');setTimeout(()=>{location.hash='#biz';location.reload()},300)}
 async function unlockKey(key,auto){
-  try{if(!NET.db)throw {msg:'Real access keys are checked against JUNGLE PARK\'s online database, which this installed copy can\'t reach. Use the key in the claude.ai version, or use a demo key here.'};const h=await keyHash(key);const s=await NET.db.doc('keys/'+h).get();if(!s.exists)throw {msg:'That access key is not valid'};const k=s.data();
+  try{if(!NET.db)throw {msg:'That is an old-style key. Keys for this app start with JP1-: ask JUNGLE PARK support for one.'};const h=await keyHash(key);const s=await NET.db.doc('keys/'+h).get();if(!s.exists)throw {msg:'That access key is not valid'};const k=s.data();
   if(k.revoked)throw {msg:'That access key was turned off'};
   if(k.type==='admin'){if(auto)return;admUnlock(h);return k}
   if(k.type==='gym'){S.myGyms=[...new Set([...(S.myGyms||[]),k.gid])];save('myGyms');if(!S.gyms.some(x=>x.gid===k.gid)){S.gyms.push({id:k.gid,gid:k.gid,name:k.name,u:Date.now()});save('gyms')}BIZ.tab='gym';BIZ.gid=k.gid}
@@ -8161,6 +8263,7 @@ RENDER.me=()=>{
    ${accountCard()}
    ${typeof adminOn==='function'&&adminOn()?`<div class="card adm-cta"><div class="watch-h"><span class="watch-ico">${SHIELD}</span><div><h3>Admin console</h3><small class="muted">Approvals, payments, gyms, coaches and users</small></div></div><button class="btn" data-tab="admin">${SHIELD} Open admin console</button></div>`:''}
    ${bizCard()}
+   ${typeof supportCard==='function'?supportCard():''}
    ${myMembershipsCard()}
    ${coachInboxCard()}${S.coachBox&&!NET.db?chManageCard('coach',S.profile.id):''}
    ${inviteCard()}
@@ -12013,6 +12116,307 @@ RENDER.crew=()=>{_renderCrew36();const v=$('#v-crew');if(!v)return;v.classList.a
   v.querySelectorAll('.medal:not(.locked),.medal-hero:not(.locked)').forEach((m,i)=>m.style.setProperty('--d',(i*.35%3).toFixed(2)+'s'))};
 
 //__V37_END__
+
+// ================= v3.8: talking to the JUNGLE PARK admin (no email) =================
+// Applications (gym, coach, certification) and support requests go straight to the admin dashboard
+// (jungle-park-admin.html) over the sync relay, encrypted so only the admin can read them. The admin answers on a
+// private reply channel of this device: status updates, signed access keys and support replies arrive in the app.
+// · Access keys are signed by the admin (ECDSA P-256) and checked here with the admin's public key, so they work
+//   without a server. A key belongs to one JUNGLE PARK account. The admin can turn a key off (signed list on the relay).
+// · Nothing is lost when the admin is away: both sides keep re-sending until the other side confirms (the relay
+//   forgets messages after 12 hours).
+const ADMIN_PUB={s:{x:'9eSu0t4CdmUNA7a8XIt27Vk4TUfY7fkA5qEeuvOEPhY',y:'OzVr9q25iO4JXQwQcTQuAp8le3OQMFWPiLOP19TRWYg'},b:{x:'AF0EthIbKOGZKhHwO1BwjlC7qzFG2-QgsI03xImN5aA',y:'IZuiJ7ajQcVLiTtZmuKTcJPe9qLbGEK3oUZudCgbkh0'}};
+const APP_VERSION='3.8.2';
+const ADMQ={out:null,busy:false};
+function admOn(){return !NET.db&&relayOk()&&!!(window.crypto&&crypto.subtle)}
+function admOut(){if(!ADMQ.out){try{ADMQ.out=JSON.parse(localStorage.getItem('jp:admOut')||'[]')||[]}catch(e){ADMQ.out=[]}}return ADMQ.out}
+function admOutSave(){ADMQ.out=admOut().filter(x=>!x.acked||Date.now()-x.acked<14*864e5).slice(-60);try{localStorage.setItem('jp:admOut',JSON.stringify(ADMQ.out))}catch(e){
+  // too big for storage (photos): keep the text, drop pictures from items already sent once
+  try{localStorage.setItem('jp:admOut',JSON.stringify(ADMQ.out.map(x=>x.sentAt?Object.assign({},x,{inner:JSON.parse(JSON.stringify(x.inner,(k,v)=>typeof v==='string'&&v.length>4000&&v.startsWith('data:')?'':v))}):x)))}catch(x){}}}
+function admReplySecret(){if(!S.admReply||!S.admReply.rs){S.admReply={rs:newSecret()};save('admReply');setTimeout(rListenSoon,50)}return S.admReply.rs}
+const admInbox=async()=>({topic:await rTopic('jp-admin-inbox:',ADMIN_PUB.b.x),key:await rKey('jp-admin-inbox-key:',ADMIN_PUB.b.x)});
+async function admSend(kind,data,id){id=id||(Date.now().toString(36)+rid(6));const rs=admReplySecret();
+  const inner={v:1,id,kind,data,from:{pid:S.profile.id,name:S.profile.name||'',city:S.profile.city||'',phone:S.profile.phone||'',dev:DEV_ID,app:APP_VERSION},rs,ts:Date.now()};
+  const L=admOut();const it={id,kind,inner,sentAt:0,acked:0,tries:0};const ix=L.findIndex(x=>x.id===id);if(ix>=0)L[ix]=it;else L.push(it);admOutSave();
+  try{await admPost(it);return {id,sent:true}}catch(e){return {id,sent:false}}}
+async function admPost(it){const {topic,key}=await admInbox();const box=await ecSeal(ADMIN_PUB.b,it.inner);await rPost(topic,key,{t:'box',box});it.sentAt=Date.now();it.tries=(it.tries||0)+1;admOutSave()}
+// send what has not been confirmed: new items now, older ones again every 6 hours
+async function admFlush(){if(ADMQ.busy||!admOn()||!navigator.onLine)return;ADMQ.busy=true;try{for(const it of admOut()){if(it.acked)continue;if(it.sentAt&&Date.now()-it.sentAt<6*3600e3)continue;try{await admPost(it)}catch(e){break}}}finally{ADMQ.busy=false}}
+setTimeout(admFlush,9000);setInterval(admFlush,20*60e3);addEventListener('online',()=>setTimeout(admFlush,2000));
+// listen on this device's reply channel and on the admin's public channel (keys that were turned off)
+const _rRoutes37=rRoutes;
+rRoutes=async function(){await _rRoutes37();if(!relayOk())return Object.keys(RL.routes);
+  if(S.admReply&&S.admReply.rs){const rs=S.admReply.rs;RL.routes[await rTopic('jp-adm-reply:',rs)]={key:await rKey('jp-adm-reply-key:',rs),fn:onAdminReply}}
+  RL.routes[await rTopic('jp-admin-bc:',ADMIN_PUB.s.x)]={key:await rKey('jp-admin-bc-key:',ADMIN_PUB.s.x),fn:onAdminBroadcast};return Object.keys(RL.routes)};
+function admSeen(id){S.admSeen=S.admSeen||{};if(S.admSeen[id])return true;S.admSeen[id]=Date.now();const k=Object.keys(S.admSeen);if(k.length>300)k.sort((a,b)=>S.admSeen[a]-S.admSeen[b]).slice(0,k.length-300).forEach(x=>delete S.admSeen[x]);save('admSeen');return false}
+async function admAck(ids){try{const {topic,key}=await admInbox();const box=await ecSeal(ADMIN_PUB.b,{v:1,id:'ack'+rid(6),kind:'ack',data:{ids},from:{pid:S.profile.id,dev:DEV_ID},ts:Date.now()});await rPost(topic,key,{t:'box',box})}catch(e){}}
+async function onAdminReply(o){if(!o||o.dev!=='admin'||!o.id)return;
+  if(o.t==='ack'){let ch=false;(o.ids||[]).forEach(id=>{const it=admOut().find(x=>x.id===id);if(it&&!it.acked){it.acked=Date.now();ch=true;const T=(S.tickets||[]).find(t=>t.msgs.some(m=>m.id===id));if(T){T.msgs.forEach(m=>{if(m.id===id)m.got=1});save('tickets')}}});if(ch){admOutSave();admPaint()}return}
+  admAck([o.id]);if(admSeen(o.id))return;
+  if(o.t==='status'){const A=localApps();const a=A[o.kind]||{kind:o.kind,name:o.name||''};a.status=o.status;a.reason=o.note||'';a.decidedAt=o.ts||Date.now();if(o.key)a.key=o.key;if(o.gid)a.gid=o.gid;A[o.kind]=a;saveLocalApps(A);
+    addNotif({id:'adm:'+o.id,kind:'admin',title:o.status==='approved'?(o.kind==='certReq'?'You are now a certified coach':`Approved: your ${o.kind==='gym'?'gym':'coach'} application`):o.status==='declined'?'Your application was not approved':`Application update: ${o.status}`,body:o.note||'',go:'tab:me'});
+    if(o.key){try{await unlockKey(o.key,true)}catch(e){}}if(cur==='me'||cur==='biz')rerender();return}
+  if(o.t==='key'&&o.key){try{await unlockKey(o.key,true)}catch(e){}addNotif({id:'adm:'+o.id,kind:'admin',title:'Your access key arrived',body:o.note||'Your dashboard is unlocked.',go:'tab:me'});if(cur==='me'||cur==='biz')rerender();return}
+  if(o.t==='support'){const T=ticketById(o.tid)||newTicketObj(o.tid,o.subj||'Support',o.topic||'other');T.msgs.push({id:o.id,from:'admin',text:String(o.text||''),img:o.img||'',ts:o.ts||Date.now()});if(o.status)T.status=o.status;else T.status='answered';T.unread=(T.unread||0)+1;T.u=Date.now();saveTickets();
+    addNotif({id:'adm:'+o.id,kind:'admin',title:'JUNGLE PARK support replied',body:String(o.text||'').slice(0,120),go:'act:support'});admPaint();return}
+  if(o.t==='note'){addNotif({id:'adm:'+o.id,kind:'admin',title:o.title||'Message from JUNGLE PARK',body:o.text||'',go:'act:support'})}}
+async function onAdminBroadcast(o){if(!o||o.t!=='rev'||!o.p||!o.sig)return;try{const ok=await admVerify(o.p,o.sig);if(!ok)return;const d=JSON.parse(RTD.decode(rUnB64(o.p)));if((S.revAt||0)>=d.at)return;S.keysOff=d.ids||[];S.revAt=d.at;save('keysOff');save('revAt');enforceRevocations()}catch(e){}}
+// ---- signed keys ----
+let ADM_KEY=null;async function admPubKey(){return ADM_KEY||(ADM_KEY=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:ADMIN_PUB.s.x,y:ADMIN_PUB.s.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify']))}
+async function admVerify(p,sig){try{return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await admPubKey(),rUnB64(sig),RTE.encode(p))}catch(e){return false}}
+async function readSignedKey(str){const m=/^JP1-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(str||'').trim().replace(/\s+/g,''));if(!m)return null;if(!(await admVerify(m[1],m[2])))return {bad:true};try{return JSON.parse(RTD.decode(rUnB64(m[1])))}catch(e){return {bad:true}}}
+const keyRevoked=id=>Array.isArray(S.keysOff)&&S.keysOff.includes(id);
+function enforceRevocations(){const K=S.signedKeys||{};let lost=[];for(const [id,k] of Object.entries(K)){if(!keyRevoked(id))continue;
+    if(k.t==='coach'){S.coachMode=false;save('coachMode');lost.push('coaching dashboard')}if(k.t==='gym'&&k.g){S.myGyms=(S.myGyms||[]).filter(g=>g!==k.g);save('myGyms');lost.push(k.n||'gym dashboard')}if(k.t==='cert'){S.certKey='';save('certKey');try{const m=myRelayPro();if(m)pdirPublish(Object.assign({},m,{ts:Date.now()}))}catch(e){}lost.push('Certified badge')}delete K[id]}
+  if(lost.length){S.signedKeys=K;save('signedKeys');addNotif({id:'rev:'+S.revAt,kind:'admin',title:'An access key was turned off',body:`JUNGLE PARK turned off: ${lost.join(', ')}. Contact support if this is a mistake.`,go:'act:support'});renderAcct();if(cur==='biz'||cur==='me')rerender()}}
+const _unlockKey37=unlockKey;
+unlockKey=async function(key,auto){const raw=String(key||'').trim();if(!/^JP1-/i.test(raw))return _unlockKey37(key,auto);
+  try{const p=await readSignedKey(raw);if(!p||p.bad)throw {msg:'That access key is not valid. Copy the whole key, including the part after the dot.'};
+    if(keyRevoked(p.id))throw {msg:'That access key was turned off. Contact support.'};
+    if(p.u&&p.u!==S.profile.id)throw {msg:`This key was issued to another JUNGLE PARK account (${p.un||'another profile'}). Open it on that account, or ask support for a new key.`};
+    S.signedKeys=Object.assign({},S.signedKeys,{[p.id]:{t:p.t,g:p.g||'',n:p.n||'',key:raw,at:Date.now()}});save('signedKeys');
+    if(p.t==='coach'){S.coachMode=true;S.coachId=S.profile.id;save('coachMode');save('coachId');BIZ.tab='coach'}
+    else if(p.t==='gym'){S.myGyms=[...new Set([...(S.myGyms||[]),p.g])];save('myGyms');if(!S.gyms.some(x=>x.gid===p.g)){S.gyms.push({id:p.g,gid:p.g,name:p.n,u:Date.now()});save('gyms')}BIZ.tab='gym';BIZ.gid=p.g}
+    else if(p.t==='cert'){S.certKey=raw;save('certKey');try{const m=myRelayPro();if(m)await pdirPublish(Object.assign({},m,{ts:Date.now()}))}catch(e){}}
+    S.keysUsed=[...new Set([...(S.keysUsed||[]),raw])];save('keysUsed');renderAcct();if(cur==='biz')RENDER.biz();
+    toast(p.t==='cert'?'Certified badge added to your coach listing':p.t==='gym'?`${p.n||'Gym'} dashboard unlocked`:'Coaching dashboard unlocked');return {type:p.t,gid:p.g}}
+  catch(e){if(!auto)throw e}};
+// key links: …#key=JP1-…
+const _route37=route;
+route=function(){const m=/^#key=(JP1-[A-Za-z0-9_.-]+)/i.exec(location.hash);if(m){try{history.replaceState(null,'',location.pathname+'#me')}catch(e){}_route37();setTimeout(async()=>{try{const r=await unlockKey(decodeURIComponent(m[1]));if(r&&r.type!=='cert')go('biz')}catch(err){toast(err&&err.msg||'Could not use that key')}},700);return}return _route37()};
+// certified coaches: the listing carries the admin-signed certificate
+const _pdirApply37=pdirApply;
+pdirApply=async function(o){const r=await _pdirApply37(o);try{if(r&&o&&o.kind==='pro'&&o.doc&&o.doc.cert){const c=await readSignedKey(o.doc.cert);if(c&&!c.bad&&c.t==='cert'&&c.u===o.id&&!keyRevoked(c.id)){const x=PDIR.cache[o.id];if(x&&x.doc){x.doc.certified=true;x.doc.approved=true}}}}catch(e){}return r};
+const _pdirPost37=pdirPost;
+pdirPost=async function(body){if(body&&body.kind==='pro'&&body.doc&&S.certKey&&body.id===S.profile.id)body=Object.assign({},body,{doc:Object.assign({},body.doc,{cert:S.certKey})});return _pdirPost37(body)};
+// ---- applications ----
+function localApps(){try{return JSON.parse(localStorage.getItem('jp:apps')||'{}')||{}}catch(e){return {}}}
+function saveLocalApps(A){const lite=JSON.parse(JSON.stringify(A,(k,v)=>typeof v==='string'&&v.startsWith('data:')&&v.length>3000?'':v));try{localStorage.setItem('jp:apps',JSON.stringify(lite))}catch(e){}APPS.mine=Object.assign({},APPS.mine||{},A)}
+if(!window.claude){const A=localApps();if(Object.keys(A).length)APPS.mine=Object.assign({},APPS.mine||{},A)}
+emailApp=async function(kind,a){if(window.claude)return false;const gid=kind==='gym'?(a.gid||('g'+rid(11))):undefined;if(gid)a.gid=gid;
+  const app=Object.assign({},a,{status:'pending',ts:a.ts||Date.now()});const r=await admSend('app',{kind,app});const A=localApps();A[kind]=app;saveLocalApps(A);
+  toast(r.sent?'Sent to JUNGLE PARK for review':'Saved. It will be sent as soon as you are online.');return true};
+ACT.mailApp=b=>{const a=(APPS.mine||{})[b.dataset.k];if(!a)return;copyText(appText(b.dataset.k,a))};
+// ---- support ----
+function saveTickets(){S.tickets=(S.tickets||[]).slice(-40);save('tickets')}
+function ticketById(id){return (S.tickets||[]).find(t=>t.id===id)}
+function newTicketObj(id,subj,topic){const T={id,subj,topic,status:'open',ts:Date.now(),u:Date.now(),msgs:[],unread:0};S.tickets=[...(S.tickets||[]),T];return T}
+const SUP_TOPICS=[['account','Account & sign-in'],['gym','Gym or membership'],['coach','Coach or coaching'],['key','Access key'],['payment','Payments'],['bug','Something is not working'],['idea','Idea or feedback'],['other','Something else']];
+const supUnread=()=>(S.tickets||[]).reduce((a,t)=>a+(t.unread||0),0);
+function admPaint(){const n=supUnread();$$('[data-act="support"]').forEach(b=>{let s=b.querySelector('.ubadge');if(n){if(!s){s=document.createElement('span');s.className='ubadge';b.appendChild(s)}s.textContent=n}else if(s)s.remove()});const box=document.getElementById('supView');if(box&&box.dataset.tid){const T=ticketById(box.dataset.tid);if(T)paintTicket(box,T)}else if(box)paintTickets(box)}
+function supportCard(){const n=supUnread();const open=(S.tickets||[]).filter(t=>t.status!=='closed').length;return `<div class="card sup-card"><div class="watch-h"><span class="watch-ico">${ICON.chat}</span><div><h3>Help &amp; support</h3><small class="muted">${open?`${open} open request${open===1?'':'s'}${n?` · ${n} new repl${n===1?'y':'ies'}`:''}`:'Questions, problems or ideas: write to the JUNGLE PARK team'}</small></div></div><button class="btn soft block" data-act="support">${ICON.chat} ${open?'Open support':'Contact support'}${n?`<span class="ubadge">${n}</span>`:''}</button></div>`}
+ACT.support=()=>{const el=openSheet('Help & support',`<div id="supView"></div>`);paintTickets($('#supView',el))};
+function paintTickets(box){box.dataset.tid='';const L=(S.tickets||[]).slice().sort((a,b)=>b.u-a.u);
+  box.innerHTML=`<p class="muted" style="margin-top:0">Write to the JUNGLE PARK team. Replies arrive here and under the bell, usually within a day.</p>${admOn()?'':`<p class="muted" style="font-size:12.5px">${navigator.onLine?'Support needs the sync relay (My Profile → Devices & sync).':'You are offline. Requests are sent when you are back online.'}</p>`}
+   <button class="btn block" data-supnew>${ICON.plus} New request</button>
+   <div class="list sup-list">${L.map(t=>{const last=t.msgs[t.msgs.length-1]||{};return `<button class="li" data-supt="${esc(t.id)}"><span class="badge">${t.status==='closed'?ICON.check:ICON.chat}</span><span class="t"><b>${esc(t.subj)}</b><small>${esc((last.from==='admin'?'Support: ':'You: ')+String(last.text||'').slice(0,70))}</small></span><span class="sup-meta"><em class="sup-st s-${t.status}">${t.status==='answered'?'Replied':t.status==='closed'?'Closed':'Open'}</em>${t.unread?`<span class="ubadge">${t.unread}</span>`:''}</span></button>`}).join('')}</div>`;
+  box.onclick=e=>{if(e.target.closest('[data-supnew]')){paintNewTicket(box);return}const t=e.target.closest('[data-supt]');if(t){const T=ticketById(t.dataset.supt);if(T)paintTicket(box,T)}}}
+function paintNewTicket(box){box.dataset.tid='';let img='';
+  box.innerHTML=`<button class="link" data-back>← All requests</button><form class="form sup-form"><div class="field"><label for="supTp">What is it about?</label><select class="inp" id="supTp">${SUP_TOPICS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+   <div class="field"><label for="supSj">Subject</label><input class="inp" id="supSj" maxlength="80" placeholder="e.g. My access key does not work" required></div>
+   <div class="field"><label for="supTx">Message</label><textarea class="inp" id="supTx" rows="5" maxlength="2000" placeholder="Tell us what happened and what you expected." required></textarea></div>
+   <div class="field"><label for="supCt">Phone or Telegram <small class="muted">optional, if you prefer a call or chat</small></label><input class="inp" id="supCt" maxlength="60" value="${esc(S.profile.phone||'')}"></div>
+   <div class="sup-att" id="supAtt"></div><button type="button" class="btn soft sm" id="supPh">${ICON.cam} Add a screenshot</button>
+   <button class="btn block" type="submit">${ICON.share} Send to support</button></form>`;
+  box.querySelector('[data-back]').onclick=()=>paintTickets(box);
+  box.querySelector('#supPh').onclick=()=>pickImage(async f=>{try{img=await resizeImage(f,900);box.querySelector('#supAtt').innerHTML=`<img src="${img}" alt="Screenshot"><button type="button" class="iconbtn sm" id="supPhX" aria-label="Remove">${ICON.x}</button>`;box.querySelector('#supPhX').onclick=()=>{img='';box.querySelector('#supAtt').innerHTML=''}}catch(e){toast('Could not read that image')}});
+  box.querySelector('form').onsubmit=async e=>{e.preventDefault();const subj=box.querySelector('#supSj').value.trim(),text=box.querySelector('#supTx').value.trim();if(!subj||!text){toast('Add a subject and a message');return}
+    const topic=box.querySelector('#supTp').value,contact=box.querySelector('#supCt').value.trim();const tid='t'+Date.now().toString(36)+rid(4);const T=newTicketObj(tid,subj,topic);const mid=Date.now().toString(36)+rid(6);T.msgs.push({id:mid,from:'me',text,img,ts:Date.now()});saveTickets();
+    const r=await admSend('support',{tid,subj,topic,text,img,contact},mid);toast(r.sent?'Sent. We will reply here.':'Saved. It will be sent when you are online.');paintTicket(box,T)}}
+function paintTicket(box,T){box.dataset.tid=T.id;if(T.unread){T.unread=0;saveTickets()}
+  box.innerHTML=`<button class="link" data-back>← All requests</button><div class="sup-th"><b>${esc(T.subj)}</b><small class="muted">${esc((SUP_TOPICS.find(x=>x[0]===T.topic)||[0,'Support'])[1])} · ${esc(relDate(T.ts))}</small></div>
+   <div class="sup-msgs">${T.msgs.map(m=>`<div class="sup-m ${m.from==='admin'?'them':'me'}"><div class="bc-b">${m.from==='admin'?'<b class="bc-n">JUNGLE PARK support</b>':''}${m.img?`<img class="post-img" src="${m.img}" alt="Attached image" data-zoom>`:''}<p>${esc(m.text)}</p><span class="bc-t">${tfmt(m.ts)}${m.from==='me'?` · ${m.got?'Delivered':(admOut().find(x=>x.id===m.id)||{}).sentAt?'Sent':'Waiting to send'}`:''}</span></div></div>`).join('')}</div>
+   ${T.status==='closed'?`<p class="muted" style="text-align:center;font-size:13px">This request is closed. Start a new one if you need more help.</p>`:`<form class="bc-in sup-in"><input class="inp" id="supRe" maxlength="2000" placeholder="Write a reply" autocomplete="off"><button class="bc-send" type="submit" aria-label="Send"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/></svg></button></form>`}`;
+  box.querySelector('[data-back]').onclick=()=>paintTickets(box);const sc=box.querySelector('.sup-msgs');sc.scrollTop=sc.scrollHeight;
+  box.querySelector('.sup-msgs').onclick=e=>{const z=e.target.closest('[data-zoom]');if(z)zoomImage(z.src,z.alt)};
+  const f=box.querySelector('.sup-in');if(f)f.onsubmit=async e=>{e.preventDefault();const t=box.querySelector('#supRe').value.trim();if(!t)return;const mid=Date.now().toString(36)+rid(6);T.msgs.push({id:mid,from:'me',text:t,ts:Date.now()});T.status='open';T.u=Date.now();saveTickets();paintTicket(box,T);await admSend('support',{tid:T.id,subj:T.subj,topic:T.topic,text:t},mid);paintTicket(box,T)}}
+const _ntGo37=ntGo;
+ntGo=function(g){if(g&&g.startsWith('act:')){const a=g.slice(4);closeSheet();setTimeout(()=>{try{ACT[a]&&ACT[a]({dataset:{}})}catch(e){}},260);return}return _ntGo37(g)};
+// Enter access key: room for the long signed key
+const _enterKey37=ACT.enterKey;
+ACT.enterKey=()=>{_enterKey37();setTimeout(()=>{const el=document.querySelector('#sheets .sheet');if(!el)return;const i=$('#akK',el);if(i&&i.tagName==='INPUT'){const ta=document.createElement('textarea');ta.className=i.className;ta.id='akK';ta.rows=3;ta.placeholder='Paste the key you received (it starts with JP1-)';ta.setAttribute('autocomplete','off');ta.setAttribute('spellcheck','false');i.replaceWith(ta)}
+  el.querySelectorAll('p.muted').forEach(p=>{if(/demo key|Demo mode|claude\.ai version/i.test(p.textContent))p.textContent='Keys come from JUNGLE PARK when your gym or coach application is approved. They usually arrive in the app by themselves; you can also paste one here.'})},30)};
+
+
+// ================= v3.8: gyms list and gym page, photo-first =================
+// Find a gym: location, search with filters, round category buttons, featured photo cards, then every gym in the city.
+// Gym page: big photo with thumbnails, type tag, address with directions, About / Classes / Gallery / Plans tabs and a
+// price bar with Join now at the bottom.
+const GX={q:'',sort:'',cat:'all',filt:false};
+const GYM_CATS=[['all','All','<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>'],
+  ['gym','Gyms','<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>'],
+  ['studio','Studios','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2"/><path d="M12 7.5v6M5 10.5c2.3 1.4 4.6 2 7 2s4.7-.6 7-2M8 21l4-7.5 4 7.5"/></svg>'],
+  ['runclub','Run clubs','<svg class="ico" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="m6 21 3.5-6 3 2.5V22M9.5 15 11 9l-3 1.5L6.5 13M11 9l3.5 1 2 3 3 .5"/></svg>'],
+  ['classes','Classes',COURSEI]];
+const favGyms=()=>Array.isArray(S.favGyms)?S.favGyms:[];
+function toggleFavGym(id){const L=favGyms();S.favGyms=L.includes(id)?L.filter(x=>x!==id):[...L,id];save('favGyms');return S.favGyms.includes(id)}
+function gymFrom(g){const P=(g.plans||[]).filter(p=>p&&p.price);let best=null;for(const p of P){const pp=parsePrice(p.price);const v=+pp.amount;if(!v)continue;const m=Math.max(1,+p.m||1);const per=v/m;if(!best||per<best.per)best={per,cur:pp.cur||'ETB',m,raw:p.price,v}}
+  return best?{txt:`${best.cur} ${Math.round(best.per).toLocaleString()}`,per:'/month',n:best.per}:null}
+const gymPhoto=g=>g.photo||(g.photos||[]).find(Boolean)||g.logo||'';
+const gymTag=g=>(BTYPES[g.btype||'gym']||'Gym').toUpperCase();
+function heartBtn(id,cls){const on=favGyms().includes(id);return `<button type="button" class="gx-heart ${cls||''} ${on?'on':''}" data-fav="${esc(id)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Save to'} favourites">${ICON.heart}</button>`}
+function gxFeat(g){const ph=gymPhoto(g);const f=gymFrom(g);const n=(CRS.bygym[g.id]||[]).length;
+  return `<div class="gx-feat" role="button" tabindex="0" data-act="joinGym" data-g="${esc(g.id)}" aria-label="Open ${esc(g.name)}"><div class="gx-ph">${ph?`<img src="${esc(photoUrl(ph))}" alt="" loading="lazy" decoding="async">`:`<span class="gx-noph">${GYMSVG}</span>`}<span class="gx-tag">${gymTag(g)}</span>${heartBtn(g.id)}${n?`<span class="gx-cls">${COURSEI}${n}</span>`:''}</div>
+   <div class="gx-fb"><b>${esc(g.name)}</b><small class="gx-ad">${ICON.pin}<span>${esc(g.address||g.city||'Address not added yet')}</span></small>${f?`<span class="gx-pr"><b>${esc(f.txt)}</b>${f.per}</span>`:`<span class="gx-pr muted">Ask for prices</span>`}</div></div>`}
+function gxRow(g){const ph=gymPhoto(g);const f=gymFrom(g);const mem=isMember(g.id);const rq=gymReq(g.id);const st=mem?'Your gym':rq&&rq.status!=='declined'?(rq.status==='active'?'Member':rq.status==='approved'?'Approved · pay':'Requested'):'';
+  return `<div class="gx-row" role="button" tabindex="0" data-act="joinGym" data-g="${esc(g.id)}" aria-label="Open ${esc(g.name)}"><span class="gx-th">${ph?`<img src="${esc(photoUrl(ph))}" alt="" loading="lazy" decoding="async">`:GYMSVG}</span>
+   <span class="gx-rb"><span class="gx-tag sm">${gymTag(g)}</span><b>${esc(g.name)}</b><small class="gx-ad">${ICON.pin}<span>${esc(g.address||g.city||'Address not added yet')}</span></small>${f?`<span class="gx-pr"><b>${esc(f.txt)}</b>${f.per}</span>`:''}</span>
+   <span class="gx-rs">${heartBtn(g.id,'sm')}${st?`<span class="pill ${mem||st==='Member'?'g':''}">${st}</span>`:''}</span></div>`}
+function gxMatch(g){const q=GX.q.trim().toLowerCase();if(GX.cat!=='all'&&GX.cat!=='classes'&&(g.btype||'gym')!==GX.cat)return false;if(GX.fav&&!favGyms().includes(g.id))return false;if(GX.photos&&!gymPhoto(g))return false;
+  return !q||[g.name,g.address,g.desc,g.city].some(x=>String(x||'').toLowerCase().includes(q))}
+function gxSort(L){if(GX.sort==='price')return L.slice().sort((a,b)=>((gymFrom(a)||{}).n||1e12)-((gymFrom(b)||{}).n||1e12));if(GX.sort==='name')return L.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  return L.slice().sort((a,b)=>(gymPhoto(b)?1:0)-(gymPhoto(a)?1:0)||(favGyms().includes(b.id)?1:0)-(favGyms().includes(a.id)?1:0))}
+const _jGyms37=jGyms;
+jGyms=function(el){JG.cmore=JG.cmore||0;if(JG.tab==='classes'){_jGyms37(el);gxClassesHead(el);return}
+  loadGyms();const mine=myGymIds();mine.forEach(watchCourses);if(JG.city==null||!etCity(JG.city))JG.city=pubCityName();const city=JG.city;
+  const L0=jgGyms(city);const loading=L0==null||(CRS.gState==='loading'&&!(L0||[]).length);const others=(L0||[]).filter(g=>!mine.includes(g.id));others.slice(0,24).forEach(g=>watchCourses(g.id));
+  const gName=id=>(CRS.gyms.find(g=>g.id===id)||S.gyms.find(g=>g.gid===id)||{}).name||'Gym';
+  const list=gxSort(others.filter(gxMatch));const feat=list.filter(g=>gymPhoto(g)).slice(0,8);const rest=list;
+  const per=8,pages=Math.max(1,Math.ceil(rest.length/per));JG.pg=Math.max(0,Math.min(JG.pg,pages-1));const shown=rest.slice(JG.pg*per,JG.pg*per+per);
+  const nf=(GX.sort?1:0)+(GX.fav?1:0)+(GX.photos?1:0);const searching=!!GX.q.trim()||GX.cat!=='all'||nf;
+  el.innerHTML=`<div class="gx">
+   <div class="gx-loc"><small class="muted">Location</small><label class="gx-city" title="Change city">${ICON.pin}<b>${esc(city)}</b>${CHEV}<select id="jgCity" aria-label="Show gyms in">${jgCities().map(c=>`<option value="${esc(c)}" ${sameCity(c,city)?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    <button class="gx-scan" data-act="scan" aria-label="Scan a gym QR code">${ICON.scan}</button></div>
+   <div class="gx-sbar"><label class="gx-search">${ICON.search}<input id="gxQ" type="search" placeholder="Search gyms, studios, areas" value="${esc(GX.q)}" autocomplete="off" enterkeyhint="search"></label><button class="gx-filt ${nf?'on':''}" id="gxF" aria-label="Filters" aria-expanded="${GX.filt}">${ICON.filter}${nf?`<span class="gx-fn">${nf}</span>`:''}</button></div>
+   ${GX.filt?`<div class="gx-fpan"><div class="gx-fl">Sort</div><div class="chips">${[['','Recommended'],['price','Lowest price'],['name','Name A–Z']].map(([k,l])=>`<button class="chip ${GX.sort===k?'on':''}" data-gxs="${k}">${l}</button>`).join('')}</div>
+     <div class="gx-fl">Show</div><div class="chips"><button class="chip ${GX.fav?'on':''}" data-gxt="fav">${ICON.heart} Favourites</button><button class="chip ${GX.photos?'on':''}" data-gxt="photos">${ICON.cam} With photos</button></div></div>`:''}
+   <div class="gx-cats" role="tablist" aria-label="Categories">${GYM_CATS.map(([k,l,ic])=>`<button role="tab" class="gx-cat ${GX.cat===k?'on':''}" data-gxc="${k}" aria-selected="${GX.cat===k}"><span>${ic}</span><small>${l}</small></button>`).join('')}</div>
+   ${myReqsCard()}
+   ${mine.length?`<div class="gx-h"><h3>My gyms</h3><span class="sec-n num">${mine.length}</span></div><div class="gx-list">${mine.map(id=>gxRow(CRS.gyms.find(g=>g.id===id)||(x=>x&&Object.assign({},x,{id}))(S.gyms.find(g=>g.gid===id))||{id,name:gName(id),city:''})).join('')}</div>${myMembershipsCard()}`:''}
+   ${loading?`<div class="card"><div class="empty"><span class="spinner"></span><span>Loading gyms in ${esc(city)}…</span></div></div>`
+    :!others.length?`<div class="card"><div class="empty">${GYMSVG}<span>${CRS.gState==='err'?'Gyms could not load. Check your connection.':`No ${mine.length?'other ':''}gyms listed in ${esc(city)} yet. Pick another city above, or scan a gym's QR code.`}</span><button class="btn soft sm" data-act="scan">${ICON.scan} Scan or type a gym code</button></div></div>`
+    :`${feat.length&&!searching?`<div class="gx-h"><h3>Featured</h3><span class="muted" style="font-size:13px">${feat.length}</span></div><div class="gx-feats" tabindex="0" aria-label="Featured gyms">${feat.map(gxFeat).join('')}</div>`:''}
+     <div class="gx-h"><h3>${searching?'Results':mine.length?'Other gyms':'All gyms'} <small class="muted">in ${esc(city)}</small></h3><span class="sec-n num">${rest.length}</span></div>
+     ${rest.length?`<div class="gx-list">${shown.map(gxRow).join('')}</div>${pagerHtml('gyms',JG.pg,pages,rest.length,JG.pg*per+1,Math.min(rest.length,JG.pg*per+per),'gyms')}`
+       :`<div class="card"><div class="empty">${ICON.search}<span>Nothing matches. Try another word or clear the filters.</span><button class="btn soft sm" id="gxClr">Clear search and filters</button></div></div>`}`}
+  </div>`;
+  const q=$('#gxQ',el);let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{GX.q=q.value;JG.pg=0;const p=q.selectionStart;RENDER.jungle();const n=$('#gxQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}},220)});
+  const root=$('.gx',el);root.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();e.preventDefault();const on=toggleFavGym(f.dataset.fav);$$(`[data-fav="${CSS.escape(f.dataset.fav)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});toast(on?'Saved to favourites':'Removed from favourites');return}
+    const c=e.target.closest('[data-gxc]');if(c){const k=c.dataset.gxc;if(k==='classes'){JG.tab='classes';JG.anim='from-r';RENDER.jungle();return}GX.cat=k;JG.pg=0;RENDER.jungle();return}
+    const s=e.target.closest('[data-gxs]');if(s){GX.sort=s.dataset.gxs;JG.pg=0;RENDER.jungle();return}const t=e.target.closest('[data-gxt]');if(t){GX[t.dataset.gxt]=!GX[t.dataset.gxt];JG.pg=0;RENDER.jungle();return}
+    if(e.target.closest('#gxF')){GX.filt=!GX.filt;RENDER.jungle();return}if(e.target.closest('#gxClr')){GX.q='';GX.cat='all';GX.sort='';GX.fav=false;GX.photos=false;RENDER.jungle()}},true);
+  root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.gx-row,.gx-feat')){e.preventDefault();e.target.click()}});
+  $('#jgCity',el).addEventListener('change',e=>{JG.city=e.target.value;JG.pg=0;JG.cmore=0;RENDER.jungle()});watchMyMemberships();watchMyBookings();
+  pagerWire(el,'gyms',d=>{JG.pg+=d;RENDER.jungle();const h=$$('#jBody .gx-h').pop();if(h&&h.getBoundingClientRect().top<70)h.scrollIntoView({block:'start',behavior:'smooth'})})};
+// classes keep their own page, with a way back to the gyms list
+function gxClassesHead(el){const top=$('.jg-top',el);if(!top)return;top.innerHTML=`<button class="gx-back" id="gxBack">${CHEVR.replace('m9 6 6 6-6 6','m15 6-6 6 6 6')} Gyms</button><h3 class="gx-ct">Classes</h3>`;$('#gxBack',el).onclick=()=>{JG.tab='gyms';JG.anim='from-l';GX.cat='all';RENDER.jungle()}}
+
+// ---- the gym page ----
+const _gymDetail37=gymDetailSheet;
+gymDetailSheet=function(g,o){const gid=g.id;const plans=(g.plans||[]).filter(p=>p&&(p.n||p.price));const r=gymReq(gid);const mem=o.mem;const ok=canCheckIn(gid,mem);
+  if(r&&r.status!=='declined'&&r.status!=='active'&&!ok){openReqSheet(gid);return}
+  let sel=-1;if(r&&r.plan){const i=plans.findIndex(p=>p.n===r.plan.n);if(i>=0)sel=i}else if(mem&&mem.plan){const i=plans.findIndex(p=>p.n===mem.plan);if(i>=0)sel=i}
+  const expired=mem&&!ok&&memberStatus(mem)[0]==='Expired';const open=isOpenBiz(g);watchCourses(gid);
+  const photos=[...new Set([g.photo,...(g.photos||[]),g.logo].filter(Boolean))];const f=gymFrom(g);const ph=gymPhones(g);let tab='about';
+  const tabs=[['about','About'],['classes','Classes'],['gallery','Gallery'],['plans','Plans']];
+  const classesHtml=()=>{const L=CRS.bygym[gid]||[];return L.length?`<div class="list">${L.map(c=>courseRow(c)).join('')}</div>`:`<div class="empty">${COURSEI}<span>No classes posted yet.</span></div>`};
+  const el=openSheet(g.name,`<div class="gd2">
+   <div class="gd2-hero">${photos.length?`<img id="gd2Img" src="${esc(photoUrl(photos[0]))}" alt="Photo of ${esc(g.name)}" data-zoomsrc>`:`<span class="gd2-noph">${GYMSVG}</span>`}
+    <div class="gd2-top"><button class="gd2-btn" data-act="closeSheet" aria-label="Back">${CHEVR.replace('m9 6 6 6-6 6','m15 6-6 6 6 6')}</button><span style="flex:1"></span><button class="gd2-btn" id="gd2Share" aria-label="Share">${ICON.share}</button>${heartBtn(gid,'gd2-btn')}</div>
+    ${photos.length>1?`<div class="gd2-thumbs">${photos.slice(0,5).map((p,i)=>`<button class="${i?'':'on'}" data-ph="${i}" aria-label="Photo ${i+1}"><img src="${esc(photoUrl(p))}" alt="" loading="lazy">${i===4&&photos.length>5?`<span>+${photos.length-5}</span>`:''}</button>`).join('')}</div>`:''}</div>
+   <div class="gd2-head"><div class="gd2-meta"><span class="gx-tag">${gymTag(g)}</span>${(CRS.bygym[gid]||[]).length?`<span class="gd2-n">${COURSEI} ${(CRS.bygym[gid]||[]).length} classes</span>`:''}${ok?`<span class="pill g">${ICON.check} Member</span>`:''}</div>
+    <h2>${esc(g.name)}</h2><div class="gd2-ad"><span>${ICON.pin} ${esc([g.address,g.city].filter(Boolean).join(', ')||'Address not added yet')}</span>${g.address||g.city||g.lat?`<a class="gd2-dir" href="${esc(mapsLink(g))}" target="_blank" rel="noopener noreferrer" aria-label="Directions">${ICON.map}</a>`:''}</div></div>
+   <div class="gd2-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-gt="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>
+   <div class="gd2-pane" data-p="about"><p class="gd-desc">${esc(gymDescOf(g))}</p>
+    ${g.hours?`<div class="gd2-info">${ICON.clock}<span><small>Opening hours</small><b>${esc(g.hours)}</b></span></div>`:''}
+    ${ph.length?`<div class="gd2-owner"><span class="gd2-oi">${GYMSVG}</span><span class="gd2-ot"><b>${esc(g.name)}</b><small>Front desk${ph.length>1?' · '+ph.length+' numbers':''}</small></span>${ph[0]?`<a class="gd2-cb" href="https://wa.me/${esc(ph[0].replace(/\D/g,''))}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.chat}</a><a class="gd2-cb" href="tel:${esc(ph[0].replace(/[^\d+]/g,''))}" aria-label="Call">${PHONEI}</a>`:''}</div>`:''}
+    ${ok?`<div class="lock-note ok" style="border-style:solid">${ICON.check}<span>Your membership is active${mem&&mem.end?' until '+fmtDate(mem.end):''}. Check in any time, or scan the gym QR at the front desk.</span></div>`:''}</div>
+   <div class="gd2-pane" data-p="classes" hidden>${classesHtml()}</div>
+   <div class="gd2-pane" data-p="gallery" hidden>${photos.length?`<div class="gd2-gal">${photos.map((p,i)=>`<img src="${esc(photoUrl(p))}" alt="Photo ${i+1} of ${esc(g.name)}" loading="lazy" data-zoomsrc>`).join('')}</div>`:`<div class="empty">${ICON.cam}<span>No photos yet.</span></div>`}</div>
+   <div class="gd2-pane" data-p="plans" hidden>${planPickHtml(plans,sel)}
+    ${ok||open?'':`${expired?'<div class="lock-note">Your membership has expired. Pick a plan to ask the gym to renew it.</div>':r&&r.status==='declined'?'<div class="lock-note">The gym did not accept your last request. You can send a new one.</div>':''}${faceTileHtml()}
+    <small class="muted" style="display:block;text-align:center;font-size:12px;margin-top:8px">The gym reviews your request. Once approved, pay by transfer (upload the receipt) or at the desk, and they switch on your check-in.</small>`}</div>
+   <div class="gd2-bar"><span class="gd2-price"><small>${f?'From':'Price'}</small>${f?`<b>${esc(f.txt)}</b><em>${f.per}</em>`:`<b class="ask">Ask the gym</b>`}</span><button class="btn gd2-go" id="gdGo"></button></div></div>`,el=>{
+    el.classList.add('gd2-sheet');const btn=$('#gdGo',el);
+    const setTab=t=>{tab=t;$$('[data-gt]',el).forEach(b=>{const on=b.dataset.gt===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$$('.gd2-pane',el).forEach(p=>p.hidden=p.dataset.p!==t);if(t==='classes')$('.gd2-pane[data-p=classes]',el).innerHTML=classesHtml();upd()};
+    const upd=()=>{if(ok){btn.disabled=false;btn.innerHTML=`${ICON.pin} Check in`;return}if(open){btn.disabled=false;btn.innerHTML=`${COURSEI} Book a class`;return}
+      const np=plans.length&&sel<0;btn.disabled=false;btn.innerHTML=tab!=='plans'?`Join now`:np?`Pick a plan`:!S.face?`${ICON.cam} Add your photo`:`Send request`;
+      $('.gd2-price',el).innerHTML=sel>=0&&plans[sel]?`<small>${esc(plans[sel].n||'Plan')}</small><b>${esc(String(plans[sel].price||''))}</b>`:`<small>${f?'From':'Price'}</small>${f?`<b>${esc(f.txt)}</b><em>${f.per}</em>`:`<b class="ask">Ask the gym</b>`}`};
+    $('.gd2-tabs',el).onclick=e=>{const b=e.target.closest('[data-gt]');if(b)setTab(b.dataset.gt)};
+    $$('[data-ph]',el).forEach(b=>b.onclick=()=>{$('#gd2Img',el).src=photoUrl(photos[+b.dataset.ph]);$$('[data-ph]',el).forEach(x=>x.classList.toggle('on',x===b));if(+b.dataset.ph===4&&photos.length>5)setTab('gallery')});
+    el.addEventListener('click',e=>{const z=e.target.closest('[data-zoomsrc]');if(z){zoomImage(z.src,z.alt);return}const fv=e.target.closest('[data-fav]');if(fv){e.stopPropagation();const on=toggleFavGym(gid);fv.classList.toggle('on',on);fv.setAttribute('aria-pressed',on);toast(on?'Saved to favourites':'Removed from favourites');if(cur==='jungle')setTimeout(()=>{$$(`#jBody [data-fav="${CSS.escape(gid)}"]`).forEach(b=>b.classList.toggle('on',on))},0)}});
+    $('#gd2Share',el).onclick=async()=>{const url=typeof appLink==='function'?appLink('g-'+gid):location.href;const text=`${g.name} on JUNGLE PARK`;try{if(navigator.share){await navigator.share({title:g.name,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}copyText(url)};
+    wireFaceTile(el,upd);wirePlanPick(el,i=>{sel=i;upd()});upd();
+    btn.onclick=async()=>{if(ok){o.checkIn();return}if(open){closeSheet();setTimeout(()=>ACT.gymCourses&&ACT.gymCourses({dataset:{g:gid}}),260);return}
+      if(tab!=='plans'){setTab('plans');return}if(plans.length&&sel<0){toast('Pick a plan first');$('.plan-pick',el)?.scrollIntoView({block:'center',behavior:'smooth'});return}
+      if(!S.face){toast('Add your check-in photo first');$('.face-tile,[data-face],.ft',el)?.scrollIntoView({block:'center',behavior:'smooth'});return}
+      btn.disabled=true;btn.textContent='Sending…';try{await o.send(sel>=0?plans[sel]:null)}catch(e){toast(e&&e.msg||'Could not send your request right now');btn.disabled=false;upd()}}});
+  return el};
+
+
+// ================= v3.8: fresh start, approved coaches only, JUNGLE PARK fees =================
+// · Once, on the first start of this version: every gym and coach record kept on the phone from earlier versions is
+//   removed (joined gyms, requests, dashboards, keys, cached listings), so all applications start fresh in the admin dashboard.
+// · Find a coach only shows coaches the admin approved: a listing carries the coach's signed key, and listings without one stay hidden.
+// · Invoices from JUNGLE PARK (fees owed by gyms) arrive in the app; the business can report a payment with a receipt.
+(function fresh38(){try{if(localStorage.getItem('jp:fresh38'))return;
+  S.coachMode=false;S.coachId='';S.myGyms=[];S.gyms=[];S.gymReqs={};S.signedKeys={};S.keysUsed=[];S.certKey='';S.keysOff=[];S.revAt=0;
+  S.rclients={};S.rcoaches={};S.myCoaches=[];S.coachReqs=[];S.bookings=[];S.courseRegs={};S.favGyms=[];S.jpInv={};
+  ['coachMode','coachId','myGyms','gyms','gymReqs','signedKeys','keysUsed','certKey','keysOff','revAt','rclients','rcoaches','myCoaches','coachReqs','bookings','courseRegs','favGyms','jpInv'].forEach(k=>{try{save(k)}catch(e){}});
+  if(S.live&&S.live.gymId){S.live=null;save('live')}
+  const rm=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(/^jp:pub/.test(k)||['jp:apps','jp:mypro','jp:prosdir','jp:prosdirPins','jp:pros','jp:gyms','jp:visits','jp:admOut'].includes(k)))rm.push(k)}rm.forEach(k=>localStorage.removeItem(k));
+  try{if(typeof APPS==='object'){APPS.mine=null}if(typeof PDIR==='object'){PDIR.cache=null;PDIR.pins=null}if(typeof PUB==='object'&&PUB.data){for(const k of Object.keys(PUB.data))delete PUB.data[k];PUB.idx=null}if(typeof ADMQ==='object')ADMQ.out=[];if(typeof CRS==='object'){CRS.gyms=[];CRS.bygym={}}if(typeof PROS==='object')PROS.list=[]}catch(e){}
+  localStorage.setItem('jp:fresh38',String(Date.now()))}catch(e){}})();
+
+// ---- coach listings need the admin's approval ----
+const myCoachKey=()=>{const K=S.signedKeys||{};const e=Object.values(K).find(k=>k&&k.t==='coach'&&k.key);return e?e.key:''};
+const _pdirApply38=pdirApply;
+pdirApply=async function(o){const r=await _pdirApply38(o);try{if(o&&o.kind==='pro'&&o.id&&PDIR.cache&&PDIR.cache[o.id]){const x=PDIR.cache[o.id];let ok=false;
+    if(o.doc&&o.doc.ak){const c=await readSignedKey(o.doc.ak);ok=!!(c&&!c.bad&&c.t==='coach'&&c.u===o.id&&!keyRevoked(c.id))}
+    x.doc.hidden=ok?0:1;if(ok)x.doc.approved=true}}catch(e){}return r};
+const _pdirPost38=pdirPost;
+pdirPost=async function(body){const ak=myCoachKey();if(body&&body.kind==='pro'&&body.doc&&ak&&body.id===S.profile.id)body=Object.assign({},body,{doc:Object.assign({},body.doc,{ak})});return _pdirPost38(body)};
+// when the coach key arrives, put the listing live straight away
+const _unlockKey38=unlockKey;
+unlockKey=async function(key,auto){const r=await _unlockKey38(key,auto);try{if(r&&r.type==='coach'){const m=myRelayPro();if(m&&m.name)await pdirPublish(Object.assign({},m,{ts:Date.now()}))}}catch(e){}return r};
+
+// ---- category icons from the artwork ----
+const MASKI=u=>`<span class="ico mask-ico" style="-webkit-mask-image:url(${u});mask-image:url(${u})" aria-hidden="true"></span>`;
+const ICO38={cal:MASKI('data:image/png;base64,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'),run:MASKI('data:image/png;base64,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'),studio:MASKI('data:image/png;base64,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')};
+GYM_CATS.forEach(c=>{if(c[0]==='studio')c[2]=ICO38.studio;if(c[0]==='runclub')c[2]=ICO38.run;if(c[0]==='classes')c[2]=ICO38.cal});
+
+// ---- JUNGLE PARK fees: invoices and payments ----
+const jpInvList=()=>Object.values(S.jpInv||{}).filter(i=>i&&i.id&&i.status!=='void').sort((a,b)=>(b.issued||0)-(a.issued||0));
+const invBal=i=>Math.max(0,Math.round(((+i.total||0)-(+i.paid||0))*100)/100);
+const jpMoney=(n,c)=>`${c||'ETB'} ${(+n||0).toLocaleString(undefined,{maximumFractionDigits:2})}`;
+const invStatus=i=>{if(i.status==='void')return ['Cancelled','n'];const b=invBal(i);if(b<=0)return ['Paid','g'];if(i.reported&&!(i.reportedDone))return ['Payment sent','w'];if(i.due&&Date.now()>i.due+864e5)return ['Overdue','bad'];if(+i.paid>0)return ['Part paid','w'];return ['Due','w']};
+function feesCard(){const L=jpInvList();if(!L.length)return '';const due=L.reduce((a,i)=>a+invBal(i),0);const cur=(L[0]||{}).cur||'ETB';const od=L.filter(i=>invStatus(i)[0]==='Overdue').length;
+  return `<div class="card fee38-card" data-cc-open="${due>0?1:0}"><div class="watch-h"><span class="watch-ico">${ICON.bolt}</span><div><h3>JUNGLE PARK fees</h3><small class="muted">${due>0?`${jpMoney(due,cur)} to pay${od?` · ${od} overdue`:''}`:'All paid. Thank you!'}</small></div></div>
+   <div class="list">${L.slice(0,3).map(i=>{const [st,c]=invStatus(i);return `<button class="li" data-act="jpInv" data-i="${esc(i.id)}"><span class="badge">${ICON.book}</span><span class="t"><b>${esc(i.no||'Invoice')} · ${esc(i.period||'')}</b><small>${jpMoney(i.total,i.cur)}${i.due?` · due ${fmtDate(i.due)}`:''}</small></span><span class="pill ${c}">${st}</span></button>`}).join('')}</div>
+   ${L.length>3?`<button class="btn soft block" data-act="jpInvAll">All invoices <span class="cnt">${L.length}</span></button>`:''}</div>`}
+const _supportCard38=supportCard;supportCard=function(){return feesCard()+_supportCard38()};
+ACT.jpInvAll=()=>{openSheet('JUNGLE PARK fees',`<div class="list">${jpInvList().map(i=>{const [st,c]=invStatus(i);return `<button class="li" data-act="jpInv" data-i="${esc(i.id)}"><span class="badge">${ICON.book}</span><span class="t"><b>${esc(i.no||'Invoice')} · ${esc(i.period||'')}</b><small>${jpMoney(i.total,i.cur)} · ${esc(i.name||'')}</small></span><span class="pill ${c}">${st}</span></button>`}).join('')}</div>`)};
+ACT.jpInv=b=>{const i=(S.jpInv||{})[b.dataset.i];if(!i)return;const [st,c]=invStatus(i);const bal=invBal(i);
+  const el=openSheet(`Invoice ${i.no||''}`,`<div class="inv38"><div class="inv38-h"><span><small class="muted">${esc(i.name||'')}</small><b>${jpMoney(i.total,i.cur)}</b></span><span class="pill ${c}">${st}</span></div>
+   <dl class="inv38-kv"><dt>Period</dt><dd>${esc(i.period||'')}</dd><dt>Issued</dt><dd>${fmtDate(i.issued)}</dd>${i.due?`<dt>Due</dt><dd>${fmtDate(i.due)}</dd>`:''}</dl>
+   <div class="inv38-lines">${(i.lines||[]).map(l=>`<div><span>${esc(l.d)}</span><b>${jpMoney(l.amt,i.cur)}</b></div>`).join('')}<div class="tot"><span>Total</span><b>${jpMoney(i.total,i.cur)}</b></div>${+i.paid?`<div><span>Paid</span><b>− ${jpMoney(i.paid,i.cur)}</b></div><div class="tot"><span>To pay</span><b>${jpMoney(bal,i.cur)}</b></div>`:''}</div>
+   ${i.note?`<p class="muted" style="white-space:pre-wrap">${esc(i.note)}</p>`:''}
+   ${bal>0&&i.instr?`<div class="inv38-pay"><b>How to pay</b><p>${esc(i.instr)}</p></div>`:''}
+   ${i.reported&&!i.reportedDone?`<div class="lock-note">${ICON.clock}<span>You reported a payment of ${jpMoney(i.reported.amount,i.cur)} on ${fmtDate(i.reported.ts)}. JUNGLE PARK will confirm it.</span></div>`:''}
+   ${bal>0?`<button class="btn block" id="invPaid">${ICON.check} I have paid</button>`:''}
+   <button class="btn soft block" data-act="support">${ICON.chat} Question about this invoice</button></div>`,el=>{
+    const p=$('#invPaid',el);if(!p)return;p.onclick=()=>{let img='';const box=el.querySelector('.inv38');
+      box.innerHTML=`<form class="form" id="invF"><div class="field"><label for="ipA">Amount paid (${esc(i.cur||'ETB')})</label><input class="inp" id="ipA" inputmode="decimal" value="${bal}" required></div>
+       <div class="field"><label for="ipM">How</label><select class="inp" id="ipM"><option>Bank transfer</option><option>Telebirr</option><option>CBE Birr</option><option>Cash</option><option>Other</option></select></div>
+       <div class="field"><label for="ipR">Reference or transaction number</label><input class="inp" id="ipR" maxlength="80"></div>
+       <div class="sup-att" id="ipAtt"></div><button type="button" class="btn soft sm" id="ipPh">${ICON.cam} Add the receipt</button>
+       <button class="btn block" type="submit">${ICON.share} Send to JUNGLE PARK</button></form>`;
+      $('#ipPh',box).onclick=()=>pickImage(async f=>{try{img=await resizeImage(f,1000);$('#ipAtt',box).innerHTML=`<img src="${img}" alt="Receipt">`}catch(e){toast('Could not read that image')}});
+      $('#invF',box).onsubmit=async e=>{e.preventDefault();const amount=parseFloat(String($('#ipA',box).value).replace(/[^\d.]/g,''));if(!(amount>0)){toast('Add the amount');return}
+        const d={inv:i.id,no:i.no,amount,cur:i.cur,method:$('#ipM',box).value,ref:$('#ipR',box).value.trim(),img,biz:i.name||''};const r=await admSend('payment',d);
+        i.reported={amount,ts:Date.now()};i.reportedDone=false;save('jpInv');closeSheet();toast(r.sent?'Sent. JUNGLE PARK will confirm your payment.':'Saved. It will be sent when you are online.');if(cur==='me')rerender()}}});
+};
+// invoices and payment confirmations from the admin
+const _onAdminReply38=onAdminReply;
+onAdminReply=async function(o){if(o&&o.dev==='admin'&&o.id&&o.t==='invoice'&&o.inv&&o.inv.id){admAck([o.id]);if(admSeen(o.id))return;const old=(S.jpInv||{})[o.inv.id];const inv=Object.assign({},o.inv);
+    if(old&&old.reported&&!((+inv.paid||0)>(+old.paid||0))&&inv.status!=='void'){inv.reported=old.reported;inv.reportedDone=!!o.rejected}
+    S.jpInv=Object.assign({},S.jpInv,{[inv.id]:inv});save('jpInv');
+    const paidMore=old&&(+inv.paid||0)>(+old.paid||0);
+    addNotif({id:'adm:'+o.id,kind:'admin',title:inv.status==='void'?`Invoice ${inv.no} cancelled`:paidMore?`Payment received: ${jpMoney((+inv.paid||0)-(+old.paid||0),inv.cur)}`:o.rejected?`Payment for ${inv.no} not confirmed`:old?`Invoice ${inv.no} updated`:`New invoice from JUNGLE PARK: ${jpMoney(inv.total,inv.cur)}`,body:o.text||(inv.due&&invBal(inv)>0?`Due ${fmtDate(inv.due)}`:''),go:'act:jpInvAll'});
+    if(cur==='me')rerender();return}
+  return _onAdminReply38(o)};
+
+//__V38_END__
 route();
 initCloud();
 if(S.onboarded)setTimeout(resumeLive,600);

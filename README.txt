@@ -6,14 +6,14 @@ Sync without accounts or a server of your own:
 - "Show sign-in code" gives an 8-character code (valid 15 minutes) and a QR code. Friend codes are 8 characters too; they work while the owner has opened the app within the last 12 hours (the relay keeps messages for 12 hours). The friend QR code always works.
 - ntfy.sh is a free public service with rate limits. Heavy use (many devices or friends) may hit them; a self-hosted ntfy server removes the limits.
 - The buddy board also works over the relay (posts are end-to-end encrypted; buddies see them).
-- The coach directory works here too, over the same relay. A coach's listing goes live as soon as they send the Join as coach form (the application is still emailed for review). Listings are signed on the coach's device so nobody else can change or remove them, every app keeps the listings it has seen for 30 days, and the coach's app republishes the listing every few hours while it is open (the relay forgets messages after 12 hours). The Certified badge is only given in the claude.ai version, where the admin approves coaches. A listing can be edited or removed only from the device that created it.
+- The coach directory works here too, over the same relay. A coach's listing goes live as soon as they send the Join as coach form (the application also goes to the admin dashboard for review). Listings are signed on the coach's device so nobody else can change or remove them, every app keeps the listings it has seen for 30 days, and the coach's app republishes the listing every few hours while it is open (the relay forgets messages after 12 hours). The Certified badge is given from the admin dashboard (jungle-park-admin.html): it signs a certificate that every app checks. A listing can be edited or removed only from the device that created it.
 - Gym memberships (join requests, approvals, the gym dashboard and check-ins), coach clients (assigned workouts, weekly calendar, check-ins, messages) and channels need a shared database. The claude.ai version has one; this installed copy does not yet (see NEW IN 3.7).
 
 
 Progress photos are saved on the device first (IndexedDB) and upload when a connection is back: to your coach in the claude.ai version, and to your linked devices over the relay here.
 QR codes are drawn by a built-in encoder when the CDN library cannot load, so they also work offline.
 Map tiles are cached by the service worker (sw.js, cache "jp-tiles-v1", about 600 tiles) so the run map loads instantly after the first visit.
-Coach and gym applications from this copy are emailed to Thejunglestudio@gmail.com through FormSubmit (formsubmit.co). The first application triggers a one-time confirmation email: click Activate in it, and every later application arrives in your inbox.
+Coach and gym applications and support requests from this copy go to the JUNGLE PARK admin dashboard (jungle-park-admin.html, see NEW IN 3.8), not to email.
 
 PUBLIC LIST OF GYMS AND COACHES (until the app has its own database)
 - Gyms and coaches come from the "directory" folder: directory/index.json says which region file each city is in, and directory/regions/ holds 7 region files: ethiopia, africa, middle-east, south-asia, asia-pacific, europe and americas. The whole app is 20 files (whoop-worker.js included), under GitHub's 100-files-per-upload limit, and every file is far under the 25 MB limit.
@@ -138,3 +138,40 @@ NEW IN 3.7
 WHAT WORKS IN THIS INSTALLED COPY (no server)
 - Works: running with GPS, the park map, gym check-ins and visit logs on the phone, workouts, the exercise library, XP, levels, medals and quests, friends and buddies, the buddy board, stories, leaderboards, signing in on another device, the coach directory, sending a coach request and messaging your coach (end-to-end encrypted over the relay), gym and coach listings from the directory folder, gym and class bookings by WhatsApp.
 - Needs a shared database (not in this copy yet): gym join requests and approvals, the gym business dashboard (members, receipts, live check-ins, payments), coach client management (assigned workouts, programs, the weekly calendar, check-ins and records), channels and gym fees. These work in the claude.ai version. To run them on your own hosting, the app needs a backend such as Firebase or Supabase connected to it.
+
+NEW IN 3.8
+ADMIN DASHBOARD (jungle-park-admin.html, delivered next to this folder)
+- One HTML file you open in Chrome, Edge or Safari on your computer (double-click it, or host it privately). It replaces the application emails: gym and coach applications, certification reviews and support requests arrive there, and you answer from there.
+- First time: choose "I have the key file", pick jungle-park-signing-key.json and set a password. The key stays in that browser, locked with the password. Keep the key file somewhere safe and private (a USB stick or a password manager): anyone with it can issue access keys. Do NOT upload it to GitHub.
+- Requests: open an application, check the details and photos, then Approve & send key or Decline (with a reason the applicant sees). Approving signs an access key for that person's JUNGLE PARK account and sends it to their app, which unlocks the gym dashboard, the coaching dashboard or the Certified badge by itself the next time it is open.
+- Support: people write from My Profile → Help & support (text and a screenshot). You reply with text or a picture, use quick replies, close or reopen. Replies arrive in the app with a bell notification.
+- Access keys: every key, who it belongs to and whether it was delivered. Copy, share as a link (set the app address in Settings), QR code, WhatsApp or Telegram, send to the app again, or Turn off (the app removes that access when it is next online) and Turn back on.
+- People: everyone who has written, with their applications, keys and requests. New key makes a key for any profile id.
+- Directory entry (approved gyms): the JSON to paste into directory/regions/ethiopia.json and the photos to put in directory/photos/, so the gym shows in Find a gym for everyone.
+- Settings: relay (must match the app; default https://ntfy.sh), app address, desktop alerts, light/dark, password, key file download, data backup and restore.
+- How it works: messages go over the same encrypted relay as sync. Applications and support requests are encrypted to the admin key, so only the dashboard can read them. Keys are signed (ECDSA P-256) and checked in the app without a server. Both sides re-send until the other side confirms, so nothing is lost while the dashboard is closed (the relay keeps messages for 12 hours; the app re-sends every 6 hours until the admin has it). Open the dashboard at least once a day.
+- Data (applications, tickets, keys) is stored in that browser on your computer. Use Settings → Back up data before changing computers or clearing the browser.
+- Lost the key file? Make a new key in the dashboard, paste the ADMIN_PUB line it shows over the one in index.html and upload the app again. Keys issued with the old key stop working.
+- Access keys now start with JP1-. The old JP-XXXX keys are no longer accepted.
+
+GYMS LIST AND GYM PAGE
+- Find a gym is photo first: your location with a city picker, a search bar with a filter button (sort by lowest price or name, favourites, with photos), round category buttons (All, Gyms, Studios, Run clubs, Classes), Featured photo cards and then every gym in the city with photo, type, address and the lowest monthly price.
+- Tap the heart to save a gym to your favourites.
+- Gym page: big photo with thumbnails, back, share and favourite buttons, type tag and number of classes, address with a directions button, tabs About (description, hours, call or WhatsApp the front desk), Classes, Gallery and Plans, and a bar at the bottom with the price and Join now.
+- Fixed: Other classes in the city showed a count but an empty list.
+
+NEW IN 3.8.1
+- Fresh start: the first time 3.8.1 opens, every gym and coach record kept on the phone from earlier versions is removed (joined gyms and requests, gym and coaching dashboards, old access keys, applications, cached gym and coach listings, saved favourites). Workouts, runs, friends and the rest stay. New applications go to the admin dashboard.
+- Find a coach only shows coaches you approved in the admin dashboard. A coach's listing carries their signed coach key; listings without one stay hidden. When you approve a coach, their listing goes live by itself. Turning their key off hides it again.
+- New category icons for Studios, Run clubs and Classes.
+- Finance (admin dashboard → Finance): manage the fees businesses owe JUNGLE PARK.
+  · Fees & payment details: fee rate (5% by default), currency, invoice number prefix, payment days, and how to pay (bank account, Telebirr). These are printed on every invoice.
+  · New invoice: pick the business (approved gyms and coaches are listed, or add another), the period and due date. The fee calculator turns membership sales and paid class bookings into 5% fee lines; add any other line (for example a featured listing). Save as a draft or send it.
+  · The business sees the invoice in the app (My Profile → JUNGLE PARK fees, plus a notification) with the amount, due date and how to pay. They tap "I have paid", enter the amount and reference and add the receipt photo.
+  · Payments to confirm: check the receipt, then Confirm (the app shows the invoice as paid) or Not received (with a reason).
+  · Record payment yourself for transfers or cash that did not come through the app.
+  · Overdue invoices show on the Overview. Send a reminder, print or save as PDF, copy or send on WhatsApp, edit, or cancel an invoice.
+  · Businesses tab: what each business owes, has been billed and last paid. Export invoices or payments as CSV for your accountant.
+
+NEW IN 3.8.2
+- New Studios (lotus) and Run clubs (runner) icons on the gyms page.
