@@ -3639,6 +3639,46 @@ body.cif-on{overflow:hidden}
 .inv38-kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:0;font-size:14px}.inv38-kv dt{color:var(--muted)}.inv38-kv dd{margin:0}
 .inv38-lines{border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:4px 14px}.inv38-lines>div b{white-space:nowrap}.inv38-lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.inv38-lines>div:last-child{border:0}.inv38-lines .tot{font-size:15.5px}.inv38-lines .tot b{color:var(--accent)}
 .inv38-pay{border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,transparent);padding:12px 14px}.inv38-pay p{margin:4px 0 0;white-space:pre-wrap;font-size:14px}
+
+/* v3.8.3 buddies: rounded pills in one scrolling row, no ring */
+.bud-dock .bd-list{gap:10px;padding:6px 2px 10px;scroll-snap-type:x proximity}
+.bud-dock .bd-it{flex-direction:row;align-items:center;gap:10px;width:auto;max-width:220px;padding:6px 14px 6px 6px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.bud-dock .bd-it>b,.bud-dock .bd-it>small{display:none}
+.bud-dock .bd-it .bd-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}.bd-it .bd-txt b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd-it .bd-txt small{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bud-dock .bd-av,.bud-dock .bd-it.star .bd-av,.bud-dock .bd-it.live .bd-av{width:42px;height:42px;padding:0;border-radius:13px;background:none;animation:none;flex:none}
+.bud-dock .bd-av .avatar{border:0!important;border-radius:13px!important;font-size:15px}
+.bud-dock .bd-it.star{border-color:color-mix(in srgb,#FFD66B 55%,var(--line))}
+.bud-dock .bd-it.live{border-color:#2FD27A;background:color-mix(in srgb,#2FD27A 10%,var(--surface))}
+.bud-dock .bd-star{width:18px;height:18px;right:-5px;top:-5px;border-width:2px;border-color:var(--surface)}.bd-star .ico{width:10px;height:10px}
+.bud-dock .bd-live{bottom:-6px;font-size:8px;padding:0 4px;border-width:2px;border-color:var(--surface)}
+.bud-dock .bd-it.add{border-style:dashed;background:none;box-shadow:none}.bd-it.add .bd-av{border:0;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.bud-dock .bd-it.add .bd-av .ico{width:20px;height:20px}
+/* v3.8.3 buddy board: framed, glass messages */
+.crew-chat.bchat{position:relative;border:1px solid var(--line);border-radius:26px;padding:14px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),radial-gradient(90% 60% at 100% 100%,color-mix(in srgb,#FFD66B 16%,transparent),transparent 65%),var(--surface-2)}
+.crew-chat.bchat::before{content:"";position:absolute;width:180px;height:180px;right:-40px;top:30%;border-radius:50%;background:color-mix(in srgb,var(--accent) 30%,transparent);filter:blur(40px);z-index:-1}
+.crew-chat .bc-msgs{background:color-mix(in srgb,var(--surface) 28%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);margin:0}
+.crew-chat .bc-in{background:color-mix(in srgb,var(--surface) 35%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+.crew-chat .bc-in input,.crew-chat .bc-in textarea,.crew-chat .bc-in .inp{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* v3.8.3 home: Open Crew button */
+.crew-fd .btn[data-tab=crew]{position:relative;overflow:hidden;isolation:isolate;border:0;height:54px;border-radius:16px;font-weight:800;font-size:16px;letter-spacing:.02em;color:#1d1300;
+  background:linear-gradient(115deg,#FFE3A1 0%,#FFC94A 22%,color-mix(in srgb,var(--accent) 85%,#fff) 50%,#FFC94A 78%,#FFE3A1 100%);background-size:260% 100%;animation:crewFlow 6s ease-in-out infinite;
+  box-shadow:0 10px 26px color-mix(in srgb,#FFC94A 35%,transparent),0 0 0 1px rgba(255,255,255,.25) inset,0 -3px 0 rgba(0,0,0,.12) inset}
+.crew-fd .btn[data-tab=crew] .ico{width:20px;height:20px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.crew-fd .btn[data-tab=crew]::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 82% 65%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 30% 78%,rgba(255,255,255,.7) 0 1px,transparent 2px);animation:crewTw 2.4s ease-in-out infinite alternate}
+.crew-fd .btn[data-tab=crew]::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:crewShine 3.2s ease-in-out infinite}
+.crew-fd .btn[data-tab=crew]:active{transform:scale(.98)}
+@keyframes crewFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes crewShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes crewTw{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.crew-fd .btn[data-tab=crew],.crew-fd .btn[data-tab=crew]::before,.crew-fd .btn[data-tab=crew]::after{animation:none}}
+/* v3.8.3 add a friend */
+.addf-scan{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:20px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0B2E1F,color-mix(in srgb,var(--accent) 70%,#0B2E1F));box-shadow:0 10px 24px rgba(11,46,31,.3);font:inherit}
+.addf-scan .t{flex:1;min-width:0;display:flex;flex-direction:column}.addf-scan small{color:rgba(255,255,255,.75);font-size:12.5px}.addf-scan .todo-go{color:#fff}
+.addf-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}.addf-ico .ico{width:24px;height:24px;color:#fff}
+.addf-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:4px 0}.addf-or::before,.addf-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.biz-share{margin-top:8px}
+.addf-btn{height:52px;font-size:16px}.addf-btn .ico{width:20px;height:20px}
+.biz-cta .key-btn{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;margin-top:8px}.biz-cta .key-btn .ico{color:var(--accent)}
 /*__V35CSS_END__*/
 /* ===== v3.7: crew as a game ===== */
 .crew-game .arena,.crew-game .inv-card,.crew-game .medal-card,.crew-game .quest-card{--fg:#F6F2EA;--muted:#A8B0C6;--faint:#7c849a;--surface:#1a2136;--surface-2:#222a42;--line:#ffffff1f;--soft:#ffffff10;color:var(--fg);border:1px solid #ffffff14;position:relative;overflow:hidden;isolation:isolate}
@@ -12086,8 +12126,8 @@ function budStat(f){const s=f.snap||{};return f.mode==='offline'?'Snapshot':s.we
 function buddyDockHtml(){const F=S.friends||[];const live=f=>{try{return !!String(liveTag(f)||'').trim()}catch(e){return false}};
   const sorted=F.slice().sort((a,b)=>(S.buddies.includes(b.id)-S.buddies.includes(a.id))||(live(b)-live(a)));
   return `<section class="bud-dock" aria-label="Buddies"><div class="bd-h"><b>Buddies</b><span class="bd-slots" aria-label="${S.buddies.length} of 5 live buddies">${Array.from({length:5},(_,i)=>`<i class="${i<S.buddies.length?'on':''}"></i>`).join('')}</span><span class="bd-n num">${S.buddies.length}/5</span><button class="link" data-act="myQR">+ Add</button></div>
-   <div class="bd-list" role="list">${sorted.map(f=>{const b=S.buddies.includes(f.id),l=live(f);return `<button class="bd-it ${b?'star':''} ${l?'live':''} ${f.mode==='offline'?'snap':''}" role="listitem" data-bud="${esc(f.id)}" aria-label="${esc(f.name)}${b?', buddy':''}${l?', training now':''}"><span class="bd-av">${avatar(f.name,f.id)}${b?`<span class="bd-star">${ICON.starF}</span>`:''}${l?'<span class="bd-live">LIVE</span>':''}</span><b>${esc(String(f.name||'Friend').split(' ')[0])}</b><small>${esc(budStat(f))}</small></button>`}).join('')}
-    <button class="bd-it add" data-act="myQR" aria-label="Add a friend"><span class="bd-av">${ICON.plus}</span><b>Add</b><small>Scan or share</small></button></div>
+   <div class="bd-list" role="list">${sorted.map(f=>{const b=S.buddies.includes(f.id),l=live(f);return `<button class="bd-it ${b?'star':''} ${l?'live':''} ${f.mode==='offline'?'snap':''}" role="listitem" data-bud="${esc(f.id)}" aria-label="${esc(f.name)}${b?', buddy':''}${l?', training now':''}"><span class="bd-av">${avatar(f.name,f.id)}${b?`<span class="bd-star">${ICON.starF}</span>`:''}${l?'<span class="bd-live">LIVE</span>':''}</span><span class="bd-txt"><b>${esc(String(f.name||'Friend').split(' ')[0])}</b><small>${esc(budStat(f))}</small></span></button>`}).join('')}
+    <button class="bd-it add" data-act="myQR" aria-label="Add a friend"><span class="bd-av">${ICON.plus}</span><span class="bd-txt"><b>Add</b><small>Scan or share</small></span></button></div>
    ${F.length?'':'<p class="bd-empty">Add friends with your code. Star up to 5 to see them live while they train.</p>'}</section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;const f=(S.friends||[]).find(x=>x.id===b.dataset.bud);if(!f)return;const isB=S.buddies.includes(f.id);const s=f.snap||{};const L=levelOf(s.xp||0);
   openSheet(f.name,`<div class="bd-sheet"><div class="bd-sh">${avatar(f.name,f.id,'lg')}<div><b>${esc(f.name)}</b><small class="muted">LV ${L.lvl} · ${(s.xp||0).toLocaleString()} XP · ${esc(budStat(f))}</small></div></div>
@@ -12126,7 +12166,7 @@ RENDER.crew=()=>{_renderCrew36();const v=$('#v-crew');if(!v)return;v.classList.a
 // · Nothing is lost when the admin is away: both sides keep re-sending until the other side confirms (the relay
 //   forgets messages after 12 hours).
 const ADMIN_PUB={s:{x:'9eSu0t4CdmUNA7a8XIt27Vk4TUfY7fkA5qEeuvOEPhY',y:'OzVr9q25iO4JXQwQcTQuAp8le3OQMFWPiLOP19TRWYg'},b:{x:'AF0EthIbKOGZKhHwO1BwjlC7qzFG2-QgsI03xImN5aA',y:'IZuiJ7ajQcVLiTtZmuKTcJPe9qLbGEK3oUZudCgbkh0'}};
-const APP_VERSION='3.8.2';
+const APP_VERSION='3.8.4';
 const ADMQ={out:null,busy:false};
 function admOn(){return !NET.db&&relayOk()&&!!(window.crypto&&crypto.subtle)}
 function admOut(){if(!ADMQ.out){try{ADMQ.out=JSON.parse(localStorage.getItem('jp:admOut')||'[]')||[]}catch(e){ADMQ.out=[]}}return ADMQ.out}
@@ -12415,6 +12455,31 @@ onAdminReply=async function(o){if(o&&o.dev==='admin'&&o.id&&o.t==='invoice'&&o.i
     addNotif({id:'adm:'+o.id,kind:'admin',title:inv.status==='void'?`Invoice ${inv.no} cancelled`:paidMore?`Payment received: ${jpMoney((+inv.paid||0)-(+old.paid||0),inv.cur)}`:o.rejected?`Payment for ${inv.no} not confirmed`:old?`Invoice ${inv.no} updated`:`New invoice from JUNGLE PARK: ${jpMoney(inv.total,inv.cur)}`,body:o.text||(inv.due&&invBal(inv)>0?`Due ${fmtDate(inv.due)}`:''),go:'act:jpInvAll'});
     if(cur==='me')rerender();return}
   return _onAdminReply38(o)};
+
+
+// ================= v3.8.3 =================
+// Home: the getting-started notices (intake form, find a gym, find a coach) are gone.
+noteCarousel=function(){return ''};
+// Add a friend: scan their code right from the sheet, or show yours
+const _myQR383=ACT.myQR;
+ACT.myQR=b=>{_myQR383(b);const sh=[...document.querySelectorAll('.sheet')].pop();const seg=sh&&sh.querySelector('#qrMode');if(!seg||sh.querySelector('#qrScanF'))return;
+  const t=sh.querySelector('.sheet-h h2,.sheet-h h3,.sheet-h b');if(t)t.textContent='Add a friend';
+  seg.insertAdjacentHTML('beforebegin',`<button type="button" class="btn block addf-btn" id="qrScanF">${ICON.scan} Scan a friend's code</button><div class="addf-or"><span>or let them scan yours</span></div>`);
+  sh.querySelector('#qrScanF').onclick=()=>{closeSheet();setTimeout(()=>ACT.scan(),300)}};
+// For gyms & coaches: share a link that opens the application
+const _bizCard383=bizCard;
+bizCard=function(){return _bizCard383().replace(/<div class="key-row">[\s\S]*?<\/div>/,`<button class="btn soft block biz-share" data-act="shareJoin">${ICON.share} Share the join link</button><button class="btn block key-btn" data-act="enterKey">${ICON.lock} Enter access key</button>`)};
+ACT.shareJoin=async()=>{const url=appLink('join');const text='Coaches and gyms: join JUNGLE PARK. Open this link to apply.';try{if(navigator.share){await navigator.share({title:'Join JUNGLE PARK',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}copyText(text+' '+url)};
+ACT.joinPick=()=>openSheet('Join JUNGLE PARK',`<p class="muted" style="margin-top:0">List your gym or your coaching on JUNGLE PARK. Every application is reviewed, usually within a day.</p>
+  <div class="list"><button class="li course-li" data-act="newGym"><span class="badge">${GYMSVG}</span><span class="t"><b>Register a gym</b><small>Gyms, studios and run clubs</small></span></button><button class="li course-li" data-act="proForm"><span class="badge">${USERSVG}</span><span class="t"><b>Join as coach</b><small>Personal trainers and nutritionists</small></span></button></div>`);
+const _route383=route;
+route=function(){const h=location.hash||'';const m=/^#join(-coach|-gym)?$/i.exec(h);if(m){try{history.replaceState(null,'',location.pathname+'#me')}catch(e){}const r=_route383();setTimeout(()=>{if(!S.profile||!S.profile.name)return;(m[1]==='-coach'?ACT.proForm:m[1]==='-gym'?ACT.newGym:ACT.joinPick)()},600);return r}return _route383()};
+addEventListener('hashchange',()=>{if(/^#(join|key=)/i.test(location.hash||''))route()});
+// Help & support: a call icon
+const _supportCard383=supportCard;
+supportCard=function(){return _supportCard383().split(`<span class="watch-ico">${ICON.chat}</span><div><h3>Help`).join(`<span class="watch-ico">${PHONEI}</span><div><h3>Help`).split(`data-act="support">${ICON.chat}`).join(`data-act="support">${PHONEI}`)};
+// Devices & sync: a link icon
+CC_ICO['Devices & sync']='link';
 
 //__V38_END__
 route();

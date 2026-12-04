@@ -175,3 +175,16 @@ NEW IN 3.8.1
 
 NEW IN 3.8.2
 - New Studios (lotus) and Run clubs (runner) icons on the gyms page.
+
+NEW IN 3.8.3
+- Buddies are rounded pills in one row (photo, name and this week's stats) that scroll sideways. No more story-style rings. Starred buddies have a gold edge and a star, and anyone training now has a green edge and a LIVE tag.
+- Buddy board: framed section with a soft glow, and frosted-glass messages and message bar.
+- Home: the Open Crew button has an animated gold background with a shine.
+- Add a friend: a big "Scan a friend's code" button at the top (camera, photo or type the code), with your own QR code below.
+- For gyms & coaches: "Share the join link" sends a link (your app address + #join) that opens the app with Register a gym and Join as coach. #join-coach and #join-gym open the form directly.
+- Help & support uses a call icon. Devices & sync uses a link icon.
+- The Getting started notices on Today (finish your intake form, find a gym, find a coach) are removed.
+
+NEW IN 3.8.4
+- Add a friend: "Scan a friend's code" is now a plain full-width button.
+- For gyms & coaches: "Enter access key" is a full-width button with green text and a green border.
