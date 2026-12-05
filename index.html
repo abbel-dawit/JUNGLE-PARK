@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="disabled-adaptations" content="watch"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" href="icon180.png?v=2"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="disabled-adaptations" content="watch"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><meta name="color-scheme" content="dark light"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="JUNGLE PARK"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" href="icon180.png?v=2"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}</style></head><body>
 <title>JUNGLE PARK</title>
 
 
@@ -3679,6 +3679,16 @@ body.cif-on{overflow:hidden}
 .biz-share{margin-top:8px}
 .addf-btn{height:52px;font-size:16px}.addf-btn .ico{width:20px;height:20px}
 .biz-cta .key-btn{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;margin-top:8px}.biz-cta .key-btn .ico{color:var(--accent)}
+
+/* v3.8.5 Android & Samsung fit */
+.gx-sbar{min-width:0}.gx-search{min-width:0;width:auto;flex:1 1 0}.gx-search input{width:100%;min-width:0;padding:0;height:100%}
+.topbar .hello{flex:1 1 auto;min-width:0}.topbar .hello>div{min-width:0}.topbar .hello b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar>.iconbtn{flex:none}
+.rh-stats>div:nth-child(1),.rh-stats>div:nth-child(2){display:none}
+.sv-card{max-height:100dvh;width:min(100vw,calc(100dvh * 9 / 16))}
+#qrMode button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:340px){#qrMode button{font-size:13px;padding-left:6px;padding-right:6px}.gx-cat{flex-basis:58px}.gx-cat>span{width:52px;height:52px}.gx-feat{flex-basis:86%}.gd2-go{min-width:120px}.gd2-price b{font-size:17px}h1,.ph-title{word-break:break-word}}
+@media (max-width:300px){.topbar .hello small{display:none}.topbar .hello b{font-size:20px}.gx-th{width:68px;height:68px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /*__V35CSS_END__*/
 /* ===== v3.7: crew as a game ===== */
 .crew-game .arena,.crew-game .inv-card,.crew-game .medal-card,.crew-game .quest-card{--fg:#F6F2EA;--muted:#A8B0C6;--faint:#7c849a;--surface:#1a2136;--surface-2:#222a42;--line:#ffffff1f;--soft:#ffffff10;color:var(--fg);border:1px solid #ffffff14;position:relative;overflow:hidden;isolation:isolate}
@@ -12166,7 +12176,7 @@ RENDER.crew=()=>{_renderCrew36();const v=$('#v-crew');if(!v)return;v.classList.a
 // · Nothing is lost when the admin is away: both sides keep re-sending until the other side confirms (the relay
 //   forgets messages after 12 hours).
 const ADMIN_PUB={s:{x:'9eSu0t4CdmUNA7a8XIt27Vk4TUfY7fkA5qEeuvOEPhY',y:'OzVr9q25iO4JXQwQcTQuAp8le3OQMFWPiLOP19TRWYg'},b:{x:'AF0EthIbKOGZKhHwO1BwjlC7qzFG2-QgsI03xImN5aA',y:'IZuiJ7ajQcVLiTtZmuKTcJPe9qLbGEK3oUZudCgbkh0'}};
-const APP_VERSION='3.8.4';
+const APP_VERSION='3.8.5';
 const ADMQ={out:null,busy:false};
 function admOn(){return !NET.db&&relayOk()&&!!(window.crypto&&crypto.subtle)}
 function admOut(){if(!ADMQ.out){try{ADMQ.out=JSON.parse(localStorage.getItem('jp:admOut')||'[]')||[]}catch(e){ADMQ.out=[]}}return ADMQ.out}

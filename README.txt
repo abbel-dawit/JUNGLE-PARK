@@ -188,3 +188,15 @@ NEW IN 3.8.3
 NEW IN 3.8.4
 - Add a friend: "Scan a friend's code" is now a plain full-width button.
 - For gyms & coaches: "Enter access key" is a full-width button with green text and a green border.
+
+NEW IN 3.8.5 (Android & Samsung)
+- Checked at Android phone widths from 280 px (Galaxy Z Fold cover screen) to 412 px, which also covers Samsung's larger text sizes.
+- Fixed: on Find a gym the search bar pushed the filter button off the screen on most Android phones.
+- Fixed: a long name on Today no longer runs into the scan and QR buttons.
+- Fixed: the Live friend code / Offline snapshot switch no longer gets cut off on small screens.
+- Removed the leftover heart rate readings from the live workout card (heart rate was removed in 3.6).
+- Keyboard: on Android the page now shrinks above the keyboard (interactive-widget=resizes-content), so sheets and message bars stay visible while typing. The tab bar still hides while typing.
+- Samsung Internet's dark mode no longer recolours the app (color-scheme meta). The app keeps its own light and dark themes.
+- Install: the manifest now uses JUNGLE PARK green for the title bar and splash screen, locks the app to portrait, and has proper maskable icons so the tree is not cut off by Samsung and Pixel icon shapes. It also adds a monochrome icon for Android themed icons, and long-press shortcuts for Check in, Crew and My profile.
+- New files: icon-maskable-192.png, icon-maskable-512.png, icon-mono-512.png. Upload them with the rest.
+- If you installed the app before: Android refreshes the home-screen icon and name by itself within a day or so of the update. Removing and re-installing makes it immediate.
