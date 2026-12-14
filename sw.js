@@ -1,4 +1,4 @@
-const C='jp-v99';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];
+const C='jp-v100';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];
 // install: fetch fresh copies (never from the browser's HTTP cache), then take over right away.
 // (v3.4: index.html is fetched once; "./" is served from the same saved copy instead of downloading the page twice)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -29,6 +29,7 @@ self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||req
   if(req.mode==='navigate'||(url.origin===location.origin&&/\/(index\.html)?$/.test(url.pathname))){e.respondWith(appPage(req,e));return}
   // the public list of gyms and coaches: network first so edits on GitHub show up, the cache is the offline fallback
   if(url.pathname.includes('/directory/')){e.respondWith(netFirst(req));return}
+  if(url.pathname.endsWith('firebase-config.json')){e.respondWith(netFirst(req));return}
   // the sync relay and other servers: never cached here
   if(url.origin!==location.origin&&!/fonts\.(googleapis|gstatic)\.com|www\.gstatic\.com|cdnjs|unpkg|jsdelivr/.test(url.hostname))return;
   e.respondWith(caches.match(req).then(r=>{const f=fetch(req).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(req,cp))}return res}).catch(()=>r);return r||f}))});

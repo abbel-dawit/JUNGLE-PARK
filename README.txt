@@ -277,3 +277,8 @@ NEW IN 3.10.2: run tracking with music and in the background
 - Music: the background keep-alive no longer stops Spotify, YouTube Music, MP3s or videos, and the app is not paused by them. It now mixes with other audio. It also no longer takes over the headphone and lock-screen play/pause buttons, which could pause your run when you meant to pause your music.
 - Tip: play music from a music app, not from another browser tab. A browser stops giving GPS to a page that is not on screen, so a run in a background tab is filled from pace until you come back.
 - Checked with simulated runs (old → new): 2-minute background gap: time 249 → 360 s of 360, distance 1073 of 1080 m. 60-second tunnel: distance 1089 → 903 m of 900, time 249 → 300 s of 300. Rough GPS for 60 s: time 269 → 291 s of 300.
+
+NEW IN 3.10.3
+- firebase-config.json is now read even if it holds the code Firebase shows (const firebaseConfig = { apiKey: "…", … };) instead of plain JSON. The file is always fetched fresh from the site, not from a phone's saved copy.
+- Setup check: open https://thejunglepark.com/#setup-check to see whether accounts are connected: config file found, readable, project id, Firebase loaded, https. Each failed line says how to fix it.
+- The install guide now opens as a pop-up over the sign-up screen, with the page blurred behind it. The red ✕, tapping outside or Escape closes it, and "Install the app first? Show me how" opens it again.
