@@ -200,3 +200,80 @@ NEW IN 3.8.5 (Android & Samsung)
 - Install: the manifest now uses JUNGLE PARK green for the title bar and splash screen, locks the app to portrait, and has proper maskable icons so the tree is not cut off by Samsung and Pixel icon shapes. It also adds a monochrome icon for Android themed icons, and long-press shortcuts for Check in, Crew and My profile.
 - New files: icon-maskable-192.png, icon-maskable-512.png, icon-mono-512.png. Upload them with the rest.
 - If you installed the app before: Android refreshes the home-screen icon and name by itself within a day or so of the update. Removing and re-installing makes it immediate.
+
+NEW IN 3.8.6
+- Coach invite links now work in this installed app. Coaches: My Profile → Coaching inbox → "Invite clients: link & QR" (also "Client invite QR" in the business dashboard). Share by WhatsApp, Telegram, the share menu, copy, or show the QR code.
+- Opening a coach link (your address + #c-<coach profile id>) opens that coach's page with "Ask to train". The coach accepts in Coaching inbox, then they can message each other.
+- The link only works once the coach is approved in the admin dashboard and their listing is live.
+
+NEW IN 3.8.7
+- Browser tab icon: the tree icon is now built into index.html, so the tab shows it even if the favicon files are missing or cached badly. favicon.ico is still included for browsers that ask for it.
+- The page title is now in the right place in the page header.
+
+NEW IN 3.9.0: thejunglepark.com
+- The app's address is now https://thejunglepark.com/. Every link the app makes uses it: coach invite links, gym links, the join link, channel and friend invites, shared runs, and key links from the admin dashboard.
+- The CNAME file (containing thejunglepark.com) is included. Keep it in the repository. GitHub Pages needs it to serve the site on your domain, and uploading a folder without it would switch the custom domain off.
+- Admin dashboard 1.1: key links default to https://thejunglepark.com/ (an old github.io address saved in Settings is replaced automatically).
+- Moving from the old github.io address: phones keep app data separately for each address, and GitHub forwards the old address to the new one. A phone that opened the old address keeps running its saved copy there, with its data, but no longer gets updates. To move: open the old app → My Profile → Account → Sign in on another device and show the code. Then open https://thejunglepark.com, install it, and enter that code under My Profile → Account (or scan the QR). Profile, workouts, friends and the rest come across. Then remove the old home-screen icon.
+- Faster: index.html is now minified (about 150 KB smaller, about 10% less to download over mobile data). Background timers pause while the app is in the background, which saves battery. Checked: scrolling stays at 60 frames per second on every tab with the CPU slowed to a budget-phone level.
+
+NEW IN 3.9.1: fits Android phones when installed
+- Fixed: on some Android phones (especially Samsung) the installed app was drawn behind the status bar and the navigation bar, cutting off the top bar and the tab bar. The app now asks to be drawn under the system bars only on iPhone and iPad, where it is told how much room to leave. On Android it always sits between the status bar and the navigation bar.
+- The page now scrolls as a normal web page instead of inside a full-screen box. On Android this gives the usual scrolling feel and keeps the top bar and tab bar in place.
+- Phones that already have the app installed get this with the normal automatic update. If the old layout still shows after the app has been opened twice, close it from recent apps and open it again.
+
+NEW IN 3.9.2: install first, animated install guide, older phones
+- The install guide is now on the sign-up page, before an account exists. People install first and sign up inside the installed app, so they only do it once. (On iPhone the home-screen app keeps its own data, separate from Safari.)
+- An animated demo of their own browser plays first: iPhone Safari, Chrome on Android, Samsung Internet, or a computer. A finger taps through each step with a caption. Swipe sideways, or tap Steps / Watch, to switch between the demo and the written steps. Tap the phone to skip ahead. The demo is built from HTML and CSS (no video to download) and pauses when it is off screen.
+- Where the browser supports it (Chrome, Edge, Samsung Internet), an "Install JUNGLE PARK now" button installs in one tap.
+- "Sign up in the browser instead" hides the guide and leaves a small "Install the app first? Show me how" link.
+- No install pop-ups after sign-up any more. My Profile → Install still shows the guide, and that card is hidden when the app is already installed.
+- iPhone 7 (iOS 15) and Android 7 phones with an older browser: the app's colour mixing (color-mix) is not understood there. A small fallback now works the colours out for the current theme, so backgrounds, borders and tints show correctly. Checked: the fallback matches the normal rendering on every tab in light and dark. The code is also compiled for Safari 15 and Chrome 87 and newer. Android 7 runs Chrome up to version 119, which supports everything the app uses.
+
+NEW IN 3.9.3
+- Install guide: a red ✕ button at the bottom right skips it (sign up in the browser instead). The guide in My Profile → Install has the same ✕ to close it.
+- One account, not two: on iPhone the installed app cannot see what was saved in Safari. When the installed app opens for the first time, the sign-up page now starts with "Signed up in the browser already? Bring my account here". It takes the sign-in code from the browser (My Profile → Account → Show sign-in code), so the same account moves into the app instead of a new one being made. The Install guide in My Profile also explains this, with a Show sign-in code button. On Android the installed app shares the browser's data, so the account carries over by itself.
+- Sign-up and the intake form ask for First name and Last name (both required). The full name is still shown everywhere as before.
+- Sign-up has a clear "Upload profile photo" button under the photo (still optional).
+- Faster first load: 15 large images moved out of the page into the img folder and load only when shown (about 50 KB less to download, about 10% of the compressed page). The relay connection is opened early.
+- New folder: img/ (upload it with the rest).
+
+NEW IN 3.10.0: accounts (sign up / sign in) and the Messages button
+ACCOUNTS
+- Once firebase-config.json is on the site (see SET UP FIREBASE), nobody can use the app without an account. The first screen is Sign up / Sign in with email and password, or Continue with Google (Google is hidden in the installed iPhone app, where Google's sign-in pop-up does not work well; email works everywhere). There is also Forgot password? and the install guide for phones.
+- New people: Sign up, then the usual profile step (first and last name, city, nationality, photo).
+- People who already used the app before accounts: the first screen says "Save your progress". Signing up saves everything already on their phone to the new account.
+- Signing in on another phone, browser or computer brings everything back: profile, settings, gyms, coaches, workouts, runs, friends. One account everywhere, so no duplicate accounts from different browsers or the installed app.
+- Changes are saved to the account a few seconds after they happen (and when the app goes to the background). When the app opens, it picks up changes made on other devices.
+- My Profile → Account shows the email and has Change password (sends a reset email), Sign out (saves first, then clears the phone) and Delete my account (type DELETE; removes the account and its data).
+- Without firebase-config.json the app works exactly as before (no sign-in screen).
+
+SET UP FIREBASE (free, about 10 minutes)
+1. Go to https://console.firebase.google.com → Add project → name it (for example jungle-park). Google Analytics can be off.
+2. Build → Authentication → Get started → Sign-in method: turn on Email/Password, and Google (choose a support email).
+3. Authentication → Settings → Authorized domains → Add domain → thejunglepark.com (also www.thejunglepark.com if you use it).
+4. Build → Firestore Database → Create database → choose a location (for example europe-west or the closest to Ethiopia) → Start in production mode.
+5. Firestore → Rules: replace everything with the contents of firestore.rules (in this folder) → Publish. This makes each person's data readable and writable only by them.
+6. Project settings (gear) → General → Your apps → Web (</>) → register the app (no hosting needed). Copy the firebaseConfig values.
+7. In your GitHub repository: Add file → Create new file → name it firebase-config.json → paste the values in the same format as firebase-config.example.json → Commit. (Or send the values to Claude to add.)
+8. Open thejunglepark.com: the sign-up screen appears. These config values are not secret: Firebase web keys are meant to be public; the rules in step 5 are what protect the data.
+Free limits (Spark plan): 50,000 reads and 20,000 writes a day, and 1 GB stored. That covers many thousands of active members. The app saves at most every 20 seconds per person.
+
+MESSAGES BUTTON
+- The chat button in the header (next to the bell) is now always there. It shows chats with your coach, your gym (with a WhatsApp button for the front desk) and, for coaches, their clients. Unread chats show a count.
+- No coach yet or no gym yet: the Messages screen shows Find a coach and Find a gym, which open those tabs.
+
+NEW IN 3.10.1
+- My Profile is ordered by importance: Your profile, Account, Invite friends, Goals & intake form, Messages, then the rest (gyms & coaches, help, appearance, running, devices, install).
+- Account: Sign out is red (red border and text, light red background), like Reset device.
+- Accounts only: the old way of signing in is gone (8-character codes and QR codes to link devices, "Sign in from another device", "Bring my account here", device-link links). Your email or Google account is the only way in, and it keeps every device in sync. Old links and buttons now lead to the sign-in screen.
+- Devices & sync now has only the backup file and the message server address (used for coach chats and support).
+- Your profile asks for First name and Last name, like sign-up.
+
+NEW IN 3.10.2: run tracking with music and in the background
+- Fixed: after the app was in the background or the screen was off, the gap was counted as a stop. The run time dropped by about the length of the gap, so pace looked too fast. A 2-minute gap took about 1 minute 50 off the time. The gap now stays active time; distance for the gap is still estimated from your steps or pace and corrected by GPS when it comes back.
+- Fixed: when GPS gave only rough fixes (common in the background, between tall buildings, or right after unlocking), the timer could freeze as if you had stopped. Auto-pause now only decides you stopped from good GPS fixes.
+- Fixed: with the screen on but no GPS (tunnel, underpass), distance from your steps was not added. It now is, and it is corrected by GPS afterwards. Before, a 60-second tunnel could add almost 200 m too much and take 50 seconds off the time.
+- Music: the background keep-alive no longer stops Spotify, YouTube Music, MP3s or videos, and the app is not paused by them. It now mixes with other audio. It also no longer takes over the headphone and lock-screen play/pause buttons, which could pause your run when you meant to pause your music.
+- Tip: play music from a music app, not from another browser tab. A browser stops giving GPS to a page that is not on screen, so a run in a background tab is filled from pace until you come back.
+- Checked with simulated runs (old → new): 2-minute background gap: time 249 → 360 s of 360, distance 1073 of 1080 m. 60-second tunnel: distance 1089 → 903 m of 900, time 249 → 300 s of 300. Rough GPS for 60 s: time 269 → 291 s of 300.
