@@ -278,6 +278,15 @@ NEW IN 3.10.2: run tracking with music and in the background
 - Tip: play music from a music app, not from another browser tab. A browser stops giving GPS to a page that is not on screen, so a run in a background tab is filled from pace until you come back.
 - Checked with simulated runs (old → new): 2-minute background gap: time 249 → 360 s of 360, distance 1073 of 1080 m. 60-second tunnel: distance 1089 → 903 m of 900, time 249 → 300 s of 300. Rough GPS for 60 s: time 269 → 291 s of 300.
 
+NEW IN 3.10.4
+- The install pop-up is gone. People sign up straight away.
+- Sign-up never falls back to the old screen: on a first visit a short loading card shows until the Firebase settings arrive.
+- Continue with Google opens reliably: the Google window opens right on the tap, and if the phone blocks it, the app switches to a full-page Google sign-in instead.
+- Installed Android apps (Samsung Internet included) no longer hide the top bar or the bottom menu under the phone's status bar and navigation bar.
+- Samsung Internet's dark mode no longer repaints the app (it made the Jungle muscle icon in the bottom menu invisible).
+- Home page tag reads TJP.
+- My Profile: Sign out is at the bottom, Reset device is inside Account, and Invite friends folds open like the other cards, with its own icon.
+
 NEW IN 3.10.3
 - firebase-config.json is now read even if it holds the code Firebase shows (const firebaseConfig = { apiKey: "…", … };) instead of plain JSON. The file is always fetched fresh from the site, not from a phone's saved copy.
 - Setup check: open https://thejunglepark.com/#setup-check to see whether accounts are connected: config file found, readable, project id, Firebase loaded, https. Each failed line says how to fix it.
