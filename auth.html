@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Signing in… · JUNGLE PARK</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#0B2E1F;color:#e8f3ec;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center}
+img{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 14px}b{letter-spacing:.08em}p{opacity:.8;margin:8px 0 0}</style></head>
+<body><div><img src="img/3400efdd89.png" alt=""><b>JUNGLE PARK</b><p id="m">Signing you in…</p></div>
+<script>
+/* Google sends the user back here after they pick an account (3.14).
+   Hand the result to the JUNGLE PARK tab, then close. Nothing is stored on a server. */
+(function () {
+  var q = new URLSearchParams((location.hash || '').slice(1) || (location.search || '').slice(1));
+  var r = { at: q.get('access_token') || '', id: q.get('id_token') || '', state: q.get('state') || '', err: q.get('error') || '', t: Date.now() };
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var full = /^r\./.test(r.state); // full-page sign-in (the popup was blocked): go back to the app
+  try { localStorage.setItem('jp:gauth', JSON.stringify(r)); } catch (e) {}
+  try { var bc = new BroadcastChannel('jp-auth'); bc.postMessage(r); bc.close(); } catch (e) {}
+  try { if (window.opener && !full) window.opener.postMessage({ jpAuth: r }, location.origin); } catch (e) {}
+  if (full) { location.replace('./#home'); return; }
+  setTimeout(function () { try { window.close(); } catch (e) {} }, 150);
+  setTimeout(function () { document.getElementById('m').innerHTML = r.err ? 'Sign-in was cancelled. You can close this window.' : 'Signed in. You can close this window.'; }, 1200);
+})();
+</script></body></html>

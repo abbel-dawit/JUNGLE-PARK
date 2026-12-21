@@ -298,12 +298,28 @@ NEW IN 3.14.0
 - Apple sign-in is hidden (only Google and phone are switched on in Firebase). To bring it back, remove the line ".au-apple{display:none!important}" from index.html.
 - Uploading: upload every file from this folder. Keep firebase-config.json in the repository (it is not in this folder). The two app-....js files are both needed. Old app-....js files from earlier versions can be deleted.
 
+- The website is the front door: people who aren't signed in land on the JUNGLE PARK website and sign in from its "Sign in" button (top right) or "Sign in or sign up". The sign-in screen has a Back link to the website. Signed-in users still go straight to the app. The website's Jungle / Park / Crew links now scroll the page instead of opening the app, and the "no sign-up" wording was updated.
+- The real JUNGLE PARK logo now shows on the sign-in screen, its loading card, the "Create a free account" prompt for guests and the install guide (it was a generic tree drawing).
+- Fixed: changing the address (for example typing #park) skipped the sign-in check, so a signed-out visitor could open parts of the app.
+- Faster Google sign-in (optional, recommended): Google's account picker opens directly and comes back to auth.html on your own site, skipping the slow the-jungle-park.firebaseapp.com step. It needs the steps under "FAST GOOGLE SIGN-IN" below; until then the old way is used.
+
 ACTION NEEDED FOR 3.14 (Firebase console)
 1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access".
 2. Firestore → Indexes → Single field → Add exemption: Collection ID "cplans", Field path "coachUid", tick Collection group, Ascending on → Save. Do the same for Collection ID "clogs". (Or firebase deploy --only firestore:indexes with firestore.indexes.json.)
 3. Authentication → Settings → Authorized domains: thejunglepark.com and www.thejunglepark.com must be listed, or Google and phone sign-in fail on the site.
 4. Phone sign-in needs the Blaze (pay as you go) plan, and Authentication → Settings → SMS region policy must allow Ethiopia.
 5. Check the setup any time at https://thejunglepark.com/#setup-check
+
+FAST GOOGLE SIGN-IN (optional, recommended)
+1. Firebase console → Authentication → Sign-in method → Google → open "Web SDK configuration" → copy the Web client ID (it ends in .apps.googleusercontent.com).
+2. console.cloud.google.com (same project) → APIs & Services → Credentials → OAuth 2.0 Client IDs → "Web client (auto created by Google Service)":
+   - Authorized JavaScript origins: add https://thejunglepark.com and https://www.thejunglepark.com
+   - Authorized redirect URIs: add https://thejunglepark.com/auth.html and https://www.thejunglepark.com/auth.html
+   - Save. Google says changes can take from 5 minutes to a few hours to apply.
+3. In firebase-config.json on GitHub (pencil icon), put a comma at the end of the appId line and add this line under it, before the closing }:
+   googleClientId: "PASTE-THE-WEB-CLIENT-ID.apps.googleusercontent.com"
+   Commit the change.
+4. Open https://thejunglepark.com/#setup-check: it should say "Fast Google sign-in is on". If Google shows "Error 400: redirect_uri_mismatch", step 2 is missing or not applied yet: remove the googleClientId line to go back to the old way.
 
 NEW IN 3.13.0
 - Star and written reviews of gyms and coaches, stored in Firebase so they work on the live site and in the mobile app.

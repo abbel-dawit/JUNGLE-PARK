@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="jp-lazy" content="app-2cbd125393.js"><script>(function(){var E=[];window.__jpErrs=E;addEventListener("error",function(e){E.push((e.message||"Error")+(e.filename?" ("+String(e.filename).split("/").pop()+":"+e.lineno+")":""))});addEventListener("unhandledrejection",function(e){E.push("Promise: "+String(e.reason&&e.reason.message||e.reason))});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="jp-lazy" content="app-5d0034a083.js"><script>(function(){var E=[];window.__jpErrs=E;addEventListener("error",function(e){E.push((e.message||"Error")+(e.filename?" ("+String(e.filename).split("/").pop()+":"+e.lineno+")":""))});addEventListener("unhandledrejection",function(e){E.push("Promise: "+String(e.reason&&e.reason.message||e.reason))});
 function show(){if(window.__jpStarted||document.getElementById("jpfail"))return;var d=document.createElement("div");d.id="jpfail";d.setAttribute("role","alert");d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#111;color:#fff;border:1px solid #2a2a2a;border-radius:16px;padding:16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)";
 d.innerHTML='<b style="font-size:16px">JUNGLE PARK is taking too long to start</b><p style="margin:6px 0 10px;opacity:.8">Check your connection. If it keeps happening, tap Repair: it clears the saved copy of the app (not your data) and loads it fresh.</p>'+(E.length?'<pre style="white-space:pre-wrap;font-size:11px;opacity:.7;max-height:90px;overflow:auto;margin:0 0 10px">'+E.slice(0,4).join("\n").replace(/[<&]/g,"")+'</pre>':'')+'<button id="jpfR" style="padding:10px 16px;border-radius:999px;border:0;background:#1FA463;color:#fff;font-weight:700;margin-right:8px">Reload</button><button id="jpfX" style="padding:10px 16px;border-radius:999px;border:1px solid #444;background:none;color:#fff;font-weight:700">Repair</button>';
 document.body.appendChild(d);document.getElementById("jpfR").onclick=function(){location.reload()};document.getElementById("jpfX").onclick=function(){var p=[];try{navigator.serviceWorker&&p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{window.caches&&p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}Promise.all(p).then(function(){location.replace(location.pathname+"?fresh="+Date.now())},function(){location.reload()})}}
@@ -1647,6 +1647,22 @@ body.pg-open #livePill{display:none}
 /* 3.14: Apple sign-in is switched off in Firebase for now; only Google and phone are offered */
 .au-apple{display:none!important}
 
+/* 3.14: the real JUNGLE PARK logo everywhere the generic tree was */
+.jp-logo{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.au-logo{background:none!important;box-shadow:0 0 0 1.5px var(--logo-ring,rgba(255,255,255,.18)),0 6px 18px rgba(11,46,31,.35)!important;border-radius:50%!important;overflow:hidden;padding:0!important}
+.au-logo svg,.ga-ico svg,.wt-mini-ico svg,.wt-app svg{display:none}
+.ga-ico{background:none!important;border-radius:50%!important;overflow:hidden;padding:0!important;box-shadow:0 0 0 1.5px var(--logo-ring,rgba(255,255,255,.18))}
+.wt-mini-ico,.wt-app{background:none!important;overflow:hidden;padding:0!important;border-radius:50%!important}
+/* website: Sign in button in the top bar */
+.l-signin{display:inline-block!important;text-decoration:none;margin-left:12px;appearance:none;border:1.5px solid #0a120e;background:#0a120e;color:#eef8f3;font:700 14px/1 var(--f-body,inherit);padding:10px 18px;border-radius:999px;cursor:pointer}
+.l-signin:hover{background:#1FA463;border-color:#1FA463;color:#fff}
+.l-signin:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}
+@media(max-width:560px){.l-links{align-items:center}.l-signin{margin-left:6px;padding:7px 14px;font-size:12px}}
+/* sign-in screen: back to the website */
+.au-back{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3;display:inline-flex;align-items:center;gap:4px;appearance:none;border:0;background:none;color:var(--muted,#9aa7a0);font:600 14px/1 var(--f-body,inherit);padding:10px 12px 10px 6px;border-radius:999px;cursor:pointer}
+.au-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.au-back:hover{color:var(--text,#fff);background:rgba(127,127,127,.12)}
+
 /*__V35CSS_END__*/
 /* ===== v3.7: crew as a game ===== */
 .crew-game .arena,.crew-game .inv-card,.crew-game .medal-card,.crew-game .quest-card{--fg:#F6F2EA;--muted:#A8B0C6;--faint:#7c849a;--surface:#1a2136;--surface-2:#222a42;--line:#ffffff1f;--soft:#ffffff10;color:var(--fg);border:1px solid #ffffff14;position:relative;overflow:hidden;isolation:isolate}
@@ -1780,16 +1796,16 @@ body.pg-open #livePill{display:none}
     <div class="l-left">
       <nav class="l-nav" aria-label="Site">
         <span class="l-brand"><span class="logo"><i class="paw"></i></span>JUNGLE PARK</span>
-        <div class="l-links"><a href="#feat-jungle">Jungle</a><a href="#feat-park">Park</a><a href="#feat-crew">Crew</a></div>
+        <div class="l-links"><a href="#feat-jungle">Jungle</a><a href="#feat-park">Park</a><a href="#feat-crew">Crew</a><a class="l-signin" href="#home" data-act="landSignIn">Sign in</a></div>
       </nav>
       <div class="laurels">
-        <div class="laurel"><svg viewBox="0 0 18 38"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg><span>No sign-up<br>Ever</span><svg viewBox="0 0 18 38" style="transform:scaleX(-1)"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg></div>
+        <div class="laurel"><svg viewBox="0 0 18 38"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg><span>Free<br>to join</span><svg viewBox="0 0 18 38" style="transform:scaleX(-1)"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg></div>
         <div class="laurel"><svg viewBox="0 0 18 38"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg><span>Works<br>Offline</span><svg viewBox="0 0 18 38" style="transform:scaleX(-1)"><path d="M15 2c-6 4-9 11-9 18s3 13 9 16c-8-2-13-9-13-16S7 4 15 2z"/></svg></div>
       </div>
       <h1 class="l-title"><span>Lift the</span><span class="o">Jungle.</span><span>Run the</span><span>Park.</span></h1>
-      <p class="l-copy">One app for the gym floor and the open road. Check in, train smarter, track every kilometre and race your crew on a live leaderboard. Sync by QR code, no account needed.</p>
+      <p class="l-copy">One app for the gym floor and the open road. Check in, train smarter, track every kilometre and race your crew on a live leaderboard. Sign in with Google or your phone number and pick up on any device.</p>
       <div class="l-cta">
-        <button class="btn-l dark" data-go="app"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Open the app</button>
+        <button class="btn-l dark" data-go="app" data-land="cta" data-out="Sign in or sign up"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lt">Sign in or sign up</span></button>
         <a class="btn-l light" href="#feat-jungle">Explore more <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
@@ -1829,6 +1845,7 @@ body.pg-open #livePill{display:none}
             <li>Workout plans built from your age, weight, goal and level</li>
             <li>A weekly schedule fitted around your sleep, work and life</li>
             <li>Exercise library filtered by muscle and by the gear you actually have</li>
+            <li>Track every set, rep and kilo, or follow the workouts your coach sets for each day</li>
             <li>Find local trainers and nutritionists and send them a request in the app</li>
           </ul>
         </div>
@@ -1848,11 +1865,11 @@ body.pg-open #livePill{display:none}
 
   <section class="l-band" id="feat-crew" style="background:#1A120E">
     <div class="l-wrap">
-      <div class="l-eyebrow">Sync without sign-up</div>
+      <div class="l-eyebrow">One account, every device</div>
       <h2 class="l-h2">Three steps to your crew</h2>
       <div class="l-steps">
-        <div class="l-step"><b>1 · Open</b><h4>Start instantly</h4><p>Pick a name and go. Your data lives on your device first, so tracking works with no signal.</p></div>
-        <div class="l-step"><b>2 · Scan</b><h4>Link by QR</h4><p>Scan your own code to add your phone, tablet or laptop. Scan a friend's code to add them to your leaderboard.</p></div>
+        <div class="l-step"><b>1 · Sign in</b><h4>Start in one tap</h4><p>Use Google or your phone number. Your data lives on your device first, so tracking works with no signal.</p></div>
+        <div class="l-step"><b>2 · Scan</b><h4>Add your crew</h4><p>Scan a friend's code to add them to your leaderboard. Sign in on your phone, tablet or laptop and everything is there.</p></div>
         <div class="l-step"><b>3 · Race</b><h4>Climb the board</h4><p>Earn XP for every kilometre and every session. Buddies stay synced in real time when you're online.</p></div>
       </div>
       <div class="l-devices">
@@ -1867,7 +1884,7 @@ body.pg-open #livePill{display:none}
   <section class="l-band l-final">
     <div class="l-wrap" style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
       <h2 class="l-h2">Your next milestone<br>starts on this tap.</h2>
-      <button class="btn-l dark" data-go="app"><span class="logo" style="font-size:18px"><i class="paw"></i></span>Open JUNGLE PARK</button>
+      <button class="btn-l dark" data-go="app" data-land="cta" data-out="Get started"><span class="logo" style="font-size:18px"><i class="paw"></i></span><span class="lt">Get started</span></button>
     </div>
   </section>
   <footer class="l-foot"><span>© <span class="yr">2026</span> JUNGLE PARK. All rights reserved.</span><span>Light · Dark · Your colour</span></footer>
@@ -1952,7 +1969,7 @@ body.pg-open #livePill{display:none}
 <script>window.__JP_DEMO=!1,window.__JP_DEMO_SIDE="";try{["jp:demo","jp:demoOk","jp:demoRole","jp:demoSide","jp-demo-db","jp-demo-state","jp-demo-member","jp-demo-ver","jp-demo-ts","jp-demo-rl"].forEach(k=>localStorage.removeItem(k)),["jp:demoSide","jp:demoGo","jp:demoLink"].forEach(k=>sessionStorage.removeItem(k)),window.indexedDB&&["jp-photos-demo","jp-demo-blobs","jp-media-demo"].forEach(n=>{try{indexedDB.deleteDatabase(n)}catch{}})}catch{}
 </script>
 
-<script src="app-9091aad3a0.js"></script>
+<script src="app-73ee6aea1b.js"></script>
 
 <script>(function(){if(!("serviceWorker"in navigator))return;let reg=null,reloading=!1,pending=!1,lastCheck=0;const busy=()=>{try{if(typeof R<"u"&&R.state&&R.state!=="idle"||typeof WK<"u"&&WK.on||document.getElementById("ciFull")||document.getElementById("storyv"))return!0}catch{}return!!document.querySelector("#sheets .sheet")||!!(document.activeElement&&document.activeElement.matches("input,textarea,select"))},apply=()=>{if(!reloading){if(busy()){if(!pending){pending=!0;try{toast("An update is ready. It installs when you finish.")}catch{}}return}reloading=!0,location.reload()}};setInterval(()=>{pending&&apply()},3e3),document.addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&pending&&!busy()&&(reloading=!0,location.reload())});function ask(){const c=navigator.serviceWorker.controller;c&&c.postMessage("jp-check")}function check(force){if(navigator.onLine!==!1&&!(!force&&Date.now()-lastCheck<2e4)){lastCheck=Date.now();try{reg&&reg.update().catch(()=>{})}catch{}ask()}}navigator.serviceWorker.addEventListener("message",e=>{e.data&&e.data.t==="jp-updated"&&(pending=!0,apply())});const start=()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{reg=r,r.waiting&&r.waiting.postMessage("skipWaiting"),r.addEventListener("updatefound",()=>{const w=r.installing;w&&w.addEventListener("statechange",()=>{w.state==="installed"&&navigator.serviceWorker.controller&&w.postMessage("skipWaiting")})}),setTimeout(()=>check(!0),1500)}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=!0;return}pending=!0,apply()})};document.readyState==="complete"?start():setTimeout(start,800),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&check()}),addEventListener("online",()=>check(!0)),setInterval(()=>check(!0),5*6e4)})();
 </script></body></html>

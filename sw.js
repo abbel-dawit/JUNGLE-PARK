@@ -1,4 +1,4 @@
-const C='jp-v106';const APPJS='app-9091aad3a0.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-2cbd125393.js');
+const C='jp-v107';const APPJS='app-73ee6aea1b.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-5d0034a083.js');
 // install: fetch fresh copies (never from the browser's HTTP cache), then take over right away.
 // (v3.4: index.html is fetched once; "./" is served from the same saved copy instead of downloading the page twice)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -25,7 +25,7 @@ self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()
 // the app page: the saved copy opens instantly (no waiting on a slow network); a fresh copy is checked in the background
 function appPage(req,e){return caches.match('index.html').then(hit=>{if(hit){e.waitUntil(refreshPage(req.url.split('#')[0]));return hit}
   return fetch(req,{cache:'no-cache'}).then(res=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(C).then(c=>c.put('index.html',cp))}return res}).catch(()=>caches.match('index.html')).then(r=>r||Response.error())})}
-self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||req.url.includes('formsubmit.co'))return;const url=new URL(req.url);
+self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||req.url.includes('formsubmit.co'))return;const url=new URL(req.url);if(url.origin===location.origin&&/\/auth\.html$/.test(url.pathname))return;
   if(url.hostname.includes('tile.openstreetmap.org')){e.respondWith(tileFetch(req));return}
   // the app page itself (with or without ?demo=1 and other query strings)
   if(req.mode==='navigate'||(url.origin===location.origin&&/\/(index\.html)?$/.test(url.pathname))){e.respondWith(appPage(req,e));return}
