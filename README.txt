@@ -293,9 +293,17 @@ NEW IN 3.14.0
   - Tap any This week card for its own screen: Distance (each day, 12 weeks, longest run, best pace, this week's runs), Gym sessions (volume each day, sets by muscle group, 12 weeks, top exercises, this week's workouts), Time spent (run and gym, each day and 8 weeks), XP (level, this week's XP by source, quests, XP per week). Tap a bar for that day.
 - Workouts are shared with the mobile app through users/<uid>/sessions: a workout tracked on the phone shows here and the other way round.
 
+- Faster start: the button handlers that are not needed for the first screen (gym admin, invoices, stories, bookings and so on: about 18% of the app) are now a second file that loads in the background right after the first screen. First visits on a slow connection open about half a second sooner; repeat visits open from the saved copy in about half a second. Taps that come before the second file has arrived wait for it, then run.
+- If the app ever fails to start within 12 seconds, a notice now explains it with Reload and Repair buttons (Repair clears the saved copy of the app, not the user's data, and loads it fresh).
+- Apple sign-in is hidden (only Google and phone are switched on in Firebase). To bring it back, remove the line ".au-apple{display:none!important}" from index.html.
+- Uploading: upload every file from this folder. Keep firebase-config.json in the repository (it is not in this folder). The two app-....js files are both needed. Old app-....js files from earlier versions can be deleted.
+
 ACTION NEEDED FOR 3.14 (Firebase console)
 1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access".
-2. Firestore → Indexes: two new single-field collection-group indexes (cplans.coachUid and clogs.coachUid). The first time a coach opens Client workouts, the browser console shows a link that creates each one, or use firebase deploy --only firestore:indexes with firestore.indexes.json.
+2. Firestore → Indexes → Single field → Add exemption: Collection ID "cplans", Field path "coachUid", tick Collection group, Ascending on → Save. Do the same for Collection ID "clogs". (Or firebase deploy --only firestore:indexes with firestore.indexes.json.)
+3. Authentication → Settings → Authorized domains: thejunglepark.com and www.thejunglepark.com must be listed, or Google and phone sign-in fail on the site.
+4. Phone sign-in needs the Blaze (pay as you go) plan, and Authentication → Settings → SMS region policy must allow Ethiopia.
+5. Check the setup any time at https://thejunglepark.com/#setup-check
 
 NEW IN 3.13.0
 - Star and written reviews of gyms and coaches, stored in Firebase so they work on the live site and in the mobile app.
