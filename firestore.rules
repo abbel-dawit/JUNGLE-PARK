@@ -1,12 +1,219 @@
 rules_version = '2';
-// JUNGLE PARK: each signed-in person can read and write only their own account data, nothing else.
+// JUNGLE PARK security rules (web app 3.12 and the mobile app share them).
+//
+//  users/<uid>/**                    the person's own account data (only them)
+//  users/<uid>/inbox/<id>            notifications: anyone signed in may drop one in, only the owner reads them
+//  gyms/<gid>                        public gym profile; owners edit it
+//  gyms/<gid>/coaches/<coachUid>     a coach asks to join (status 'requested'); the gym adds or removes them
+//  gyms/<gid>/members/<memberUid>    a member's subscription and coach at the gym; the member asks, the gym manages
+//  gyms/<gid>/transfers/<id>         a coach hands a member to another coach; the other coach accepts or declines
+//  gyms/<gid>/payments/<id>          the gym's own finance records (owners only)
+//  gyms/<gid>/receipts/<id>          receipt photos for those records (owners only)
+//
+// Who is an approved gym or coach is decided by JUNGLE PARK's signed access keys, which the apps check. These rules
+// make sure nobody can write as someone else.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function gym(gid) { return get(/databases/$(database)/documents/gyms/$(gid)).data; }
+    function isOwner(gid) { return signedIn() && exists(/databases/$(database)/documents/gyms/$(gid)) && gym(gid).owners.hasAny([me()]); }
+    function changes() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function uidOf(m) { return m == null ? '' : m.get('uid', ''); }
+    // the receiving coach completes a handover the giving coach started (written in the same batch as the transfer)
+    function coachTakesOver(gid, memberUid) {
+      let t = getAfter(/databases/$(database)/documents/gyms/$(gid)/transfers/$(request.resource.data.transferId)).data;
+      return signedIn() && t.to.uid == me() && t.status == 'accepted' && t.memberUid == memberUid
+          && uidOf(resource.data.get('coach', null)) == t.from.uid
+          && uidOf(request.resource.data.get('coach', null)) == me()
+          && resource.data.get('transferId', null) != request.resource.data.transferId
+          && (t.kind == 'temporary'
+              ? (request.resource.data.home == t.from && request.resource.data.until == t.until)
+              : (request.resource.data.home == null && request.resource.data.until == null))
+          && changes().hasOnly(['coach', 'home', 'until', 'transferId', 'updatedAt', 'updatedBy']);
+    }
+    // a temporary handover ran out: the original coach takes the member back
+    function homeCoachTakesBack() {
+      return signedIn() && uidOf(resource.data.get('home', null)) == me()
+          && resource.data.get('until', null) != null && resource.data.until <= request.time.toMillis()
+          && request.resource.data.coach == resource.data.home
+          && request.resource.data.home == null && request.resource.data.until == null
+          && changes().hasOnly(['coach', 'home', 'until', 'transferId', 'updatedAt', 'updatedBy']);
+    }
+
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if signedIn() && me() == uid;
       match /{rest=**} {
-        allow read, write: if request.auth != null && request.auth.uid == uid;
+        allow read, write: if signedIn() && me() == uid;
       }
+      match /inbox/{id} {
+        allow create: if signedIn() && request.resource.data.from == me()
+                      && request.resource.data.title is string && request.resource.data.title.size() <= 200
+                      && request.resource.data.get('body', '').size() <= 600;
+      }
+    }
+
+    match /gyms/{gid} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.owners == [me()] && request.resource.data.key is string;
+      // owners can add co-owners but never remove themselves by accident
+      allow update: if isOwner(gid) && request.resource.data.owners.hasAny([me()]);
+      allow delete: if false;
+
+      match /coaches/{coachUid} {
+        allow read: if true;
+        allow create: if signedIn() && coachUid == me() && request.resource.data.uid == me()
+                      && request.resource.data.status == 'requested';
+        allow update: if isOwner(gid)
+                      || (coachUid == me() && request.resource.data.status in ['requested', 'left']
+                          && changes().hasOnly(['status', 'name', 'msg', 'key', 'pid', 'requestedAt', 'updatedAt']));
+        allow delete: if isOwner(gid) || coachUid == me();
+      }
+
+      match /members/{memberUid} {
+        allow read: if isOwner(gid);
+        allow create: if isOwner(gid)
+                      || (signedIn() && memberUid == me() && request.resource.data.uid == me()
+                          && request.resource.data.status == 'requested'
+                          // only the gym sets the subscription and the coach
+                          && request.resource.data.get('months', null) == null && request.resource.data.get('sessions', null) == null
+                          && request.resource.data.get('coach', null) == null && request.resource.data.get('home', null) == null
+                          && request.resource.data.get('until', null) == null);
+        allow update: if isOwner(gid)
+                      // the member updates their request (and can ask again after it ended or was declined)
+                      || (memberUid == me() && changes().hasOnly(['request', 'name', 'phone', 'status', 'updatedAt', 'updatedBy'])
+                          && (request.resource.data.status == resource.data.status
+                              || (request.resource.data.status == 'requested' && resource.data.status in ['declined', 'ended', 'requested'])))
+                      || coachTakesOver(gid, memberUid)
+                      || homeCoachTakesBack();
+        allow delete: if isOwner(gid);
+
+      }
+
+      match /transfers/{tid} {
+        allow read: if isOwner(gid);
+        allow create: if isOwner(gid)
+                      || (signedIn() && request.resource.data.from.uid == me() && request.resource.data.by == me()
+                          && request.resource.data.status == 'pending'
+                          && uidOf(get(/databases/$(database)/documents/gyms/$(gid)/members/$(request.resource.data.memberUid)).data.get('coach', null)) == me()
+                          && get(/databases/$(database)/documents/gyms/$(gid)/coaches/$(request.resource.data.to.uid)).data.status == 'active');
+        allow update: if isOwner(gid)
+                      || (signedIn() && resource.data.status == 'pending' && changes().hasOnly(['status', 'decidedAt'])
+                          && ((resource.data.to.uid == me() && request.resource.data.status in ['accepted', 'declined'])
+                              || (resource.data.from.uid == me() && request.resource.data.status == 'cancelled')));
+      }
+
+      match /payments/{pid} {
+        allow read, write: if isOwner(gid);
+      }
+      match /receipts/{rid} {
+        allow read, delete: if isOwner(gid);
+        allow create, update: if isOwner(gid) && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+      }
+    }
+
+    // ---------- reviews of gyms and coaches ----------
+    // reviews/<gym_GID | coach_PID>          {sum, count, updatedAt}: public totals
+    // reviews/<target>/items/<uid>           one review per account: {uid, name, stars 1-5, text, member, at, createdAt}
+    // A review and the totals change in the same transaction; these rules check that the totals move by exactly
+    // the change in that person's own review, so nobody can inflate or lower a rating any other way.
+    function rvItem(t) { return /databases/$(database)/documents/reviews/$(t)/items/$(request.auth.uid); }
+    function rvAgg(t) { return /databases/$(database)/documents/reviews/$(t); }
+    function rvStarsBefore(t) { return exists(rvItem(t)) ? get(rvItem(t)).data.stars : 0; }
+    function rvStarsAfter(t) { return existsAfter(rvItem(t)) ? getAfter(rvItem(t)).data.stars : 0; }
+    function rvN(had) { return had ? 1 : 0; }
+    function rvTotalsMatch(t) {
+      let before = exists(rvAgg(t)) ? get(rvAgg(t)).data : {'sum': 0, 'count': 0};
+      let after = getAfter(rvAgg(t)).data;
+      return existsAfter(rvAgg(t))
+          && after.sum == before.sum + rvStarsAfter(t) - rvStarsBefore(t)
+          && after.count == before.count + rvN(existsAfter(rvItem(t))) - rvN(exists(rvItem(t)));
+    }
+    function rvTargetOk(t) {
+      return t.matches('gym_[A-Za-z0-9-]+') || t.matches('coach_[A-Za-z0-9-]+');
+    }
+    function rvNotOwnGym(t) {
+      let gp = /databases/$(database)/documents/gyms/$(t.split('_')[1]);
+      return !t.matches('gym_.*') || !exists(gp) || !get(gp).data.owners.hasAny([me()]);
+    }
+    function rvMemberOk(t, d) {
+      let mp = /databases/$(database)/documents/gyms/$(t.split('_')[1])/members/$(me());
+      return d.member == false
+          || (t.matches('gym_.*') && exists(mp) && get(mp).data.status in ['active', 'paused', 'ended']);
+    }
+
+    match /reviews/{target} {
+      allow read: if true;
+      allow create, update: if signedIn() && rvTargetOk(target)
+                            && request.resource.data.keys().hasOnly(['sum', 'count', 'updatedAt'])
+                            && rvTotalsMatch(target);
+      allow delete: if false;
+
+      match /items/{uid} {
+        allow read: if true;
+        allow create, update: if signedIn() && uid == me() && rvTargetOk(target) && rvNotOwnGym(target)
+                              && request.resource.data.keys().hasOnly(['uid', 'name', 'stars', 'text', 'member', 'at', 'createdAt'])
+                              && request.resource.data.uid == me()
+                              && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+                              && request.resource.data.text is string && request.resource.data.text.size() <= 600
+                              && request.resource.data.name is string && request.resource.data.name.size() <= 40
+                              && request.resource.data.member is bool && rvMemberOk(target, request.resource.data)
+                              && rvTotalsMatch(target);
+        allow delete: if signedIn() && uid == me() && rvTotalsMatch(target);
+      }
+    }
+
+    // ---------- workouts set by a coach (3.14) ----------
+    // coaching/<member>/grants/<coach>   the member lets a coach from the directory set workouts (member writes)
+    // coaching/<member>/cplans/<coach>   the coach's weekly plan for that member (that coach writes)
+    // coaching/<member>/clogs/<id>       what the member did on a planned day (member writes, coach reads)
+    // A gym coach needs no grant: the gym's member record must name them as the member's coach.
+    function gymCoachOf(gid, mid) {
+      let mp = /databases/$(database)/documents/gyms/$(gid)/members/$(mid);
+      return gid is string && gid.size() > 0 && exists(mp)
+          && (uidOf(get(mp).data.get('coach', null)) == me() || uidOf(get(mp).data.get('home', null)) == me());
+    }
+    match /coaching/{mid} {
+      match /grants/{cuid} {
+        allow read: if signedIn() && (me() == mid || me() == cuid);
+        allow create, update: if signedIn() && me() == mid && request.resource.data.coachUid == cuid;
+        allow delete: if signedIn() && me() == mid;
+      }
+      match /cplans/{cuid} {
+        allow read: if signedIn() && (me() == mid || me() == cuid);
+        allow create, update: if signedIn() && me() == cuid
+                              && request.resource.data.coachUid == cuid && request.resource.data.memberUid == mid
+                              && request.resource.data.days is list && request.resource.data.days.size() <= 7
+                              && (exists(/databases/$(database)/documents/coaching/$(mid)/grants/$(cuid))
+                                  || gymCoachOf(request.resource.data.get('gid', ''), mid));
+        allow delete: if signedIn() && (me() == cuid || me() == mid);
+      }
+      match /clogs/{lid} {
+        allow read: if signedIn() && (me() == mid || resource.data.coachUid == me());
+        allow create, update: if signedIn() && me() == mid && request.resource.data.memberUid == mid
+                              && exists(/databases/$(database)/documents/coaching/$(mid)/cplans/$(request.resource.data.coachUid));
+        allow delete: if signedIn() && me() == mid;
+      }
+    }
+    match /{path=**}/cplans/{cuid} {
+      allow read: if signedIn() && resource.data.coachUid == me();
+    }
+    match /{path=**}/clogs/{lid} {
+      allow read: if signedIn() && resource.data.coachUid == me();
+    }
+
+    // Collection-group reads: a member sees their own subscriptions everywhere, a coach the members they coach
+    // (or lent to another coach for a while), and handovers they are part of.
+    match /{path=**}/members/{memberUid} {
+      allow read: if signedIn() && (resource.data.uid == me()
+                    || resource.data.coach.uid == me()
+                    || resource.data.home.uid == me());
+    }
+    match /{path=**}/coaches/{coachUid} {
+      allow read: if true;
+    }
+    match /{path=**}/transfers/{tid} {
+      allow read: if signedIn() && (resource.data.from.uid == me() || resource.data.to.uid == me() || resource.data.memberUid == me());
     }
   }
 }

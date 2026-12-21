@@ -1,4 +1,4 @@
-const C='jp-v101';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];
+const C='jp-v105';const APPJS='app-bdf385cb93.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);
 // install: fetch fresh copies (never from the browser's HTTP cache), then take over right away.
 // (v3.4: index.html is fetched once; "./" is served from the same saved copy instead of downloading the page twice)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -17,6 +17,8 @@ let checking=null;
 function refreshPage(url){if(checking)return checking;checking=(async()=>{try{const c=await caches.open(C);const old=await c.match('index.html');const was=old?await old.text():'';
     const res=await fetch(url||'index.html',{cache:'no-cache'});if(!res||!res.ok||res.type!=='basic')return false;const nw=await res.clone().text();
     if(!nw||nw===was)return false;
+    const js=(nw.match(/<script src="(app-[0-9a-f]+\.js)"/)||[])[1];if(js&&!(await c.match(js))){const r2=await fetch(js,{cache:'no-cache'});if(!r2||!r2.ok)return false;await c.put(js,r2)}
+    if(js){for(const k of await c.keys()){const n=new URL(k.url).pathname.split('/').pop();if(/^app-[0-9a-f]+\.js$/.test(n)&&n!==js)c.delete(k)}}
     await c.put('index.html',new Response(nw,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
     if(was){const cl=await self.clients.matchAll({type:'window'});cl.forEach(w=>w.postMessage({t:'jp-updated'}))}return true}catch(x){return false}finally{checking=null}})();return checking}
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting();else if(e.data==='jp-check'){e.waitUntil(refreshPage())}});

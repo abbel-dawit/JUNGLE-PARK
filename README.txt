@@ -240,7 +240,7 @@ NEW IN 3.9.3
 
 NEW IN 3.10.0: accounts (sign up / sign in) and the Messages button
 ACCOUNTS
-- Once firebase-config.json is on the site (see SET UP FIREBASE), nobody can use the app without an account. The first screen is Sign up / Sign in with email and password, or Continue with Google (Google is hidden in the installed iPhone app, where Google's sign-in pop-up does not work well; email works everywhere). There is also Forgot password? and the install guide for phones.
+- Once firebase-config.json is on the site (see SET UP FIREBASE), nobody can use the app without an account or guest mode. Since 3.11 the first screen is Google, Apple, phone number or Browse as a guest (Google is hidden in the installed iPhone app, where Google's sign-in window does not work well; Apple and phone work there).
 - New people: Sign up, then the usual profile step (first and last name, city, nationality, photo).
 - People who already used the app before accounts: the first screen says "Save your progress". Signing up saves everything already on their phone to the new account.
 - Signing in on another phone, browser or computer brings everything back: profile, settings, gyms, coaches, workouts, runs, friends. One account everywhere, so no duplicate accounts from different browsers or the installed app.
@@ -250,10 +250,10 @@ ACCOUNTS
 
 SET UP FIREBASE (free, about 10 minutes)
 1. Go to https://console.firebase.google.com → Add project → name it (for example jungle-park). Google Analytics can be off.
-2. Build → Authentication → Get started → Sign-in method: turn on Email/Password, and Google (choose a support email).
+2. Build → Authentication → Get started → Sign-in method: turn on Google (choose a support email), Phone, and Apple (see SIGN-IN METHODS below). Turn Email/Password off: the app no longer uses it.
 3. Authentication → Settings → Authorized domains → Add domain → thejunglepark.com (also www.thejunglepark.com if you use it).
 4. Build → Firestore Database → Create database → choose a location (for example europe-west or the closest to Ethiopia) → Start in production mode.
-5. Firestore → Rules: replace everything with the contents of firestore.rules (in this folder) → Publish. This makes each person's data readable and writable only by them.
+5. Firestore → Rules: replace everything with the contents of firestore.rules (in this folder) → Publish. This makes each person's data readable and writable only by them, and controls who can change gyms, memberships, handovers and gym finance records.
 6. Project settings (gear) → General → Your apps → Web (</>) → register the app (no hosting needed). Copy the firebaseConfig values.
 7. In your GitHub repository: Add file → Create new file → name it firebase-config.json → paste the values in the same format as firebase-config.example.json → Commit. (Or send the values to Claude to add.)
 8. Open thejunglepark.com: the sign-up screen appears. These config values are not secret: Firebase web keys are meant to be public; the rules in step 5 are what protect the data.
@@ -277,6 +277,72 @@ NEW IN 3.10.2: run tracking with music and in the background
 - Music: the background keep-alive no longer stops Spotify, YouTube Music, MP3s or videos, and the app is not paused by them. It now mixes with other audio. It also no longer takes over the headphone and lock-screen play/pause buttons, which could pause your run when you meant to pause your music.
 - Tip: play music from a music app, not from another browser tab. A browser stops giving GPS to a page that is not on screen, so a run in a background tab is filled from pace until you come back.
 - Checked with simulated runs (old → new): 2-minute background gap: time 249 → 360 s of 360, distance 1073 of 1080 m. 60-second tunnel: distance 1089 → 903 m of 900, time 249 → 300 s of 300. Rough GPS for 60 s: time 269 → 291 s of 300.
+
+NEW IN 3.14.0
+- Workout tracking instead of a stopwatch. "Start a workout" is now "Track your workout" (Jungle → Train, the + button, and Today → Start now):
+  1. Pick a category: upper body, lower body, push, pull, legs, arms, back, chest, shoulders, glutes, core, or full body and cardio. 44 exercises were added to the library (98 in all).
+  2. Tick the exercises for today (from one category or several, or search). Each shows what you lifted last time.
+  3. A full-screen tracker opens. For each exercise, type the weight and reps of every set and tick it. An empty set takes the coach's target or last time's numbers when ticked. A rest timer starts after each ticked set (30 s to 4 min, with a sound). Add or remove sets and exercises as you go, see sets done and kg lifted, minimise it and come back any time (it survives a reload).
+  4. Finish: effort and notes, then the workout is saved with only the sets you ticked. Workouts earn 2 extra XP per set (up to 60).
+- Workouts set by the coach, now on the live site (before, coach workouts only worked in the test copy):
+  - Coaches: Business → Coaching → Client workouts. Set each client's week: pick a day, add exercises by category with sets, reps, kg and a note, copy a day to other days, save. Clients from your gym (assigned in the gym dashboard) and clients from your coach link (once both apps are on 3.14 and signed in) appear here.
+  - Members: today's workout from the coach shows on the Train tab and the weekly calendar. One tap builds the tracker with the coach's exercises and targets.
+  - When the member saves it, the coach is notified ("Hanna T. completed Push day · 5 of 5 exercises · 14 sets · 2,350 kg") and sees each client's week: done, part done, missed and still to come, plus every completed workout set by set.
+- Home dashboard:
+  - Tap a day in Weekly activity for that day in detail: distance, active time, sets, volume, XP, what the coach planned and whether it was done, and every run (splits, heart rate) and workout (each exercise's sets, best set, sets by muscle group).
+  - Tap any This week card for its own screen: Distance (each day, 12 weeks, longest run, best pace, this week's runs), Gym sessions (volume each day, sets by muscle group, 12 weeks, top exercises, this week's workouts), Time spent (run and gym, each day and 8 weeks), XP (level, this week's XP by source, quests, XP per week). Tap a bar for that day.
+- Workouts are shared with the mobile app through users/<uid>/sessions: a workout tracked on the phone shows here and the other way round.
+
+ACTION NEEDED FOR 3.14 (Firebase console)
+1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access".
+2. Firestore → Indexes: two new single-field collection-group indexes (cplans.coachUid and clogs.coachUid). The first time a coach opens Client workouts, the browser console shows a link that creates each one, or use firebase deploy --only firestore:indexes with firestore.indexes.json.
+
+NEW IN 3.13.0
+- Star and written reviews of gyms and coaches, stored in Firebase so they work on the live site and in the mobile app.
+  - Any signed-in member can rate a gym or a coach from 1 to 5 stars and add an optional written review (up to 600 characters). One review per account; they can edit or delete it any time.
+  - Gym reviews from people the gym has as members (active, paused or ended) get a "Member" badge.
+  - Gym owners can't review their own gym, and coaches can't review themselves.
+  - Guests can read ratings and reviews; writing one asks them to create an account.
+- Where ratings show: the gym list and gym cards (★ 4.5 (12)), the coach directory, the gym page (rating summary, how the stars split, the latest written reviews, and the gym's coaches with their ratings), and the coach's profile. Coaches see their reviews in their dashboard.
+- The old coach reviews (which only worked in the test copy of the app) are replaced by these.
+
+ACTION NEEDED FOR 3.13: publish the new firestore.rules from this folder (Firestore → Rules → replace everything → Publish). The rules make sure each account has one review per gym or coach and that the public star totals can't be changed by hand.
+
+NEW IN 3.12.0
+- No money on the member side. Gym pages no longer show prices or plans. A member picks what they want (a number of months of gym membership, or a number of sessions with a coach, optionally a specific coach and a note) and the app writes the message for them. Buttons: WhatsApp (message filled in), Telegram (message copied, then the gym's chat opens: paste it), Call, and Text (SMS with the message filled in). Price and payment are agreed directly with the gym; JUNGLE PARK never takes payments. Prices are also gone from the gyms list (and its "Lowest price" sort), classes, coach listings and coaching requests. Coaches no longer send invoices to members.
+- Signed-in members can also tap "Also send my request in the app". The gym sees it in its dashboard, and the member sees the answer and their memberships ("My memberships" at the top of the gyms list: gym, end date, sessions left, coach).
+- New gym dashboard (Business → My gym), stored in Firebase so it works on every device: Members, Coaches, Finance, Profile and More.
+  - Members: requests, active and ended members. Open a member to set the status, membership start and end (with +1/+3/+12 month buttons), coaching sessions (total, used, "Session done"), and the coach. Add walk-in members who don't use the app.
+  - Coach changes: choose Permanent, or Temporary with the date the member goes back. When that date passes, the member automatically returns to the original coach. The member and both coaches are notified.
+  - Coaches: coaches ask to join (Business → Coaching → My gyms → pick the gym, or type the gym code shown in the gym's Coaches tab). The gym sees whether each one is an approved JUNGLE PARK coach, then taps Add or Decline. Only added coaches can be assigned members.
+  - Finance: record each payment you receive (member, amount, method such as cash, bank transfer or Telebirr, date, note) and attach a photo of the receipt. A payment can add months or sessions to the member at the same time. Monthly totals and Export (CSV).
+  - Profile: name, address, hours, about, photo, phone, WhatsApp and Telegram, and which membership lengths and session packages members can ask for (no prices).
+  - More: the check-in QR code, classes and the other tools from before.
+- Coach handovers: in Business → Coaching, a coach can hand a member to another coach at the same gym (permanent or temporary until a date, with a note). The receiving coach must accept. Then the member changes coach, and the gym and member are notified. Handovers are listed in the gym's Coaches tab.
+- Notifications for all of this arrive on the bell, on every device signed in to the account.
+- JUNGLE PARK fees: a flat 130,000 birr a year per gym or coach listing, and the first 3 months after approval are free. Gyms and coaches see the date their free period ends. The old 5% app fee is gone. In the admin dashboard (1.2.0): Finance → Fees & payment details has the yearly fee and the number of free months, and New invoice has "Add the yearly fee" and shows when that business's free period ends.
+- The 3.11 coaching packages with a price per session are replaced by the above. Members who ask a coach still pick a number of sessions, without a price.
+
+ACTION NEEDED FOR 3.12 (in the Firebase console)
+1. Firestore → Rules: replace everything with the new firestore.rules from this folder → Publish. Without this, gym dashboards, requests and handovers show "You don't have access to change this."
+2. Firestore → Indexes: the app needs a few indexes for "my memberships", "my members" and handovers. Easiest: open the app as a coach and as a member once; if an index is missing, the browser console shows a Firebase link that creates it in one click. Or, with the Firebase command-line tool: firebase deploy --only firestore:indexes (uses firestore.indexes.json from this folder).
+3. Issue gym and coach keys with admin 1.2.0 (the new jungle-park-admin.html). New keys carry the person's Firebase account, which the app checks so nobody else can claim the gym. Existing gyms keep working: the app falls back to the profile id for older keys.
+4. Each gym owner opens Business → My gym once while signed in. That publishes the gym to the new gyms list. Gyms that haven't done this still appear from the directory as before, but members can only contact them by phone or WhatsApp, not send a request in the app.
+
+NEW IN 3.11.0
+- Sign-in: Continue with Google, Continue with Apple, or Continue with phone number (a 6-digit code by SMS). Email and password are gone. The same button signs up new people and signs in returning ones.
+- Browse as a guest: guests see the gyms and coaches lists and can open a gym or coach page. Anything else (home, runs, crew, profile, joining a gym, asking a coach) shows "Create a free account" with a Sign up button.
+- Sign-up is one short step: photo (optional), first and last name, city and nationality. Name is filled in from Google or Apple when they share it. The long intake form is no longer part of sign-up, and nationality and name are asked only once.
+- Intake form: the coach fills it in. In My Profile → Coaching inbox, each client has Fill in intake form. The coach fills it in at the first session, and the client gets a copy in My Profile → Goals & intake form ("Filled in by …"). Members can still fill it in themselves if they want, but they are no longer asked to.
+- Coaching packages set by gyms: in the gym dashboard, "Personal training at <gym>" → Set up coaching packages. The gym sets the price per session, which session counts members can book (for example 4, 8, 12) and which coaches work there. Members who ask one of those coaches pick a package (for example 8 sessions × 500 ETB = 4,000 ETB) and can't change the price; the gym's page also lists its coaches with a Book button. The coach sees the package with each request, and a warning if it doesn't match the gym's current prices. The packages are checked against the gym's JP1 access key, so nobody else can publish prices for a gym.
+- Faster start: the app's code is now a separate file (app-….js) next to index.html, so phones keep its compiled form between launches, and the Google font no longer holds up the first screen. Upload it with the rest; the file name changes with every version.
+
+SIGN-IN METHODS (Firebase console → Authentication → Sign-in method)
+- Google: turn on, choose a support email. Nothing else.
+- Phone (SMS): turn on. Firebase only sends real SMS on the Blaze (pay as you go) plan with a billing account. Each SMS is charged after the first 10 a day; prices depend on the country. Until then, Phone sign-in shows "SMS sign-in is not switched on yet". For testing without SMS: Phone → Phone numbers for testing → add a number and a fixed code. Recommended: Authentication → Settings → SMS region policy → Allow only the countries your members are in (for example Ethiopia), which blocks SMS abuse.
+- Apple: needs an Apple Developer Program membership (paid, yearly). In the Apple developer site: create a Services ID, turn on Sign in with Apple for it, add thejunglepark.com and <your-project>.firebaseapp.com as domains, and add https://<your-project>.firebaseapp.com/__/auth/handler as the Return URL. Create a key with Sign in with Apple. Then in Firebase turn on Apple and enter the Services ID, Team ID, Key ID and the private key. Until this is done, the Apple button shows "This sign-in method is switched off".
+- People who signed up with email and password before 3.11: if their email is a Gmail address, Continue with Google signs them into the same account with all their data. Otherwise, send them to support: you can link their account in the Firebase console (Authentication → Users) or they can start a new one.
+- Authentication → Settings → Authorized domains must list thejunglepark.com (and www.thejunglepark.com if you use it).
 
 NEW IN 3.10.4
 - The install pop-up is gone. People sign up straight away.
