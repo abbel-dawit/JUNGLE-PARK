@@ -1,4 +1,4 @@
-const C='jp-v107';const APPJS='app-73ee6aea1b.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-5d0034a083.js');
+const C='jp-v108';const APPJS='app-bad96f516d.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-5d0034a083.js');PRE.push('app-bf644fca11.css');
 // install: fetch fresh copies (never from the browser's HTTP cache), then take over right away.
 // (v3.4: index.html is fetched once; "./" is served from the same saved copy instead of downloading the page twice)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -17,13 +17,13 @@ let checking=null;
 function refreshPage(url){if(checking)return checking;checking=(async()=>{try{const c=await caches.open(C);const old=await c.match('index.html');const was=old?await old.text():'';
     const res=await fetch(url||'index.html',{cache:'no-cache'});if(!res||!res.ok||res.type!=='basic')return false;const nw=await res.clone().text();
     if(!nw||nw===was)return false;
-    const jss=[...new Set([...nw.matchAll(/(app-[0-9a-f]+\.js)/g)].map(m=>m[1]))];for(const js of jss){if(!(await c.match(js))){const r2=await fetch(js,{cache:'no-cache'});if(!r2||!r2.ok)return false;await c.put(js,r2)}}
-    if(jss.length){for(const k of await c.keys()){const n=new URL(k.url).pathname.split('/').pop();if(/^app-[0-9a-f]+\.js$/.test(n)&&!jss.includes(n))c.delete(k)}}
+    const jss=[...new Set([...nw.matchAll(/(app-[0-9a-f]+\.(?:js|css))/g)].map(m=>m[1]))];for(const js of jss){if(!(await c.match(js))){const r2=await fetch(js,{cache:'no-cache'});if(!r2||!r2.ok)return false;await c.put(js,r2)}}
+    if(jss.length){for(const k of await c.keys()){const n=new URL(k.url).pathname.split('/').pop();if(/^app-[0-9a-f]+\.(?:js|css)$/.test(n)&&!jss.includes(n))c.delete(k)}}
     await c.put('index.html',new Response(nw,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
     if(was){const cl=await self.clients.matchAll({type:'window'});cl.forEach(w=>w.postMessage({t:'jp-updated'}))}return true}catch(x){return false}finally{checking=null}})();return checking}
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting();else if(e.data==='jp-check'){e.waitUntil(refreshPage())}});
 // the app page: the saved copy opens instantly (no waiting on a slow network); a fresh copy is checked in the background
-function appPage(req,e){return caches.match('index.html').then(hit=>{if(hit){e.waitUntil(refreshPage(req.url.split('#')[0]));return hit}
+function appPage(req,e){return caches.match('index.html').then(hit=>{if(hit){e.waitUntil(new Promise(r=>setTimeout(r,6000)).then(()=>refreshPage(req.url.split('#')[0])));return hit}
   return fetch(req,{cache:'no-cache'}).then(res=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(C).then(c=>c.put('index.html',cp))}return res}).catch(()=>caches.match('index.html')).then(r=>r||Response.error())})}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||req.url.includes('formsubmit.co'))return;const url=new URL(req.url);if(url.origin===location.origin&&/\/auth\.html$/.test(url.pathname))return;
   if(url.hostname.includes('tile.openstreetmap.org')){e.respondWith(tileFetch(req));return}

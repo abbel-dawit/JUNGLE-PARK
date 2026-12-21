@@ -303,6 +303,19 @@ NEW IN 3.14.0
 - Fixed: changing the address (for example typing #park) skipped the sign-in check, so a signed-out visitor could open parts of the app.
 - Faster Google sign-in (optional, recommended): Google's account picker opens directly and comes back to auth.html on your own site, skipping the slow the-jungle-park.firebaseapp.com step. It needs the steps under "FAST GOOGLE SIGN-IN" below; until then the old way is used.
 
+- Much faster first visit (measured on a slow phone, 1.6 Mbps / 500 kbps): the website now shows in about 0.4 s / 0.6 s (was 3.5 s / 8.8 s), and the sign-in buttons work after about 2.5 s / 6.8 s (was 3.6 s / 8.8 s). How:
+  - No loading splash for people arriving on the website (it is plain HTML and shows straight away). Signed-in users still get the short splash while the app opens.
+  - The page carries only the CSS the website and the sign-in screen need (55 KB); the full stylesheet is a separate file (app-....css) that downloads after the app's code. The page went from 476 KB to 80 KB.
+  - While someone is only looking at the website, the friend-sync relay and the gyms directory wait until the app is opened.
+  - Early connection to Firebase's servers; favicons are files instead of inline pictures.
+  Upload all three app-... files (two .js and one .css).
+
+- More reliable on slow or patchy connections (Android phones on mobile data especially):
+  - If the app's main file fails to download, the page now retries it once by itself; if it still can't start, it clears its saved copy and reloads fresh once by itself (what the Repair button does). Only then does the "taking too long" notice appear, with the error.
+  - When the app opens, the check for a new version now waits 6 seconds instead of downloading the new version while the page itself is still loading.
+  - Tested with what in-app browsers (Telegram, Facebook) lack: no notifications, no offline worker, blocked storage. The app starts in all of them.
+  - After uploading a new version, keep the previous version's app-... files on GitHub for a few days: phones that still have the older page saved can then always load it.
+
 ACTION NEEDED FOR 3.14 (Firebase console)
 1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access".
 2. Firestore → Indexes → Single field → Add exemption: Collection ID "cplans", Field path "coachUid", tick Collection group, Ascending on → Save. Do the same for Collection ID "clogs". (Or firebase deploy --only firestore:indexes with firestore.indexes.json.)
