@@ -4,5 +4,6 @@
   projectId: "the-jungle-park",
   storageBucket: "the-jungle-park.firebasestorage.app",
   messagingSenderId: "199525416638",
-  appId: "1:199525416638:web:9543c151e110d0adabe8ef"
+  appId: "1:199525416638:web:9543c151e110d0adabe8ef",
+  googleClientId: "199525416638-3n0odtteejjbchgpunam1ak4k6hklkb1.apps.googleusercontent.com"
 }
