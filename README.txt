@@ -316,8 +316,21 @@ NEW IN 3.14.0
   - Tested with what in-app browsers (Telegram, Facebook) lack: no notifications, no offline worker, blocked storage. The app starts in all of them.
   - After uploading a new version, keep the previous version's app-... files on GitHub for a few days: phones that still have the older page saved can then always load it.
 
+3.14 UPDATE 2 (22 Dec 2026)
+- Sign out: takes about a second. Unsaved changes are sent first (in parallel, and only what changed); on a slow connection, after 8 seconds you can sign out anyway. Saving only sends what changed.
+- Icons that showed dark on some Android phones (dark mode forced by the phone) are now drawn as real shapes, so they stay white.
+- QR scanner: if the camera is blocked there is a "Grant camera access" button, plus step-by-step instructions for iPhone, Android (browser and installed app) and computers. When the camera is allowed in Settings, the scanner starts by itself when you come back. On Android the phone's built-in QR reader is used at once.
+- Your code (Crew > your QR): one live code, shown instantly (the offline snapshot tab is gone). Friend codes are now also kept in Firestore, so typing a code works every time, not only within 12 hours. Share sends a short link: thejunglepark.com/#f-CODE.
+- Tracker: the "Home or outdoors" choice is replaced by your gyms (the gym you are a member of is chosen first), "＋ Add another gym", and a Scan gym QR button. With no gym there is an Add gym button (scan the gym's QR, find a gym on JUNGLE PARK, or add one yourself). The same chooser is on the Train check-in card.
+- The start button reads "Start · N Workouts". The ＋ (add exercise) while tracking works again (the list opened behind the tracker).
+- Finish workout lists each exercise as a card; tap it to see its sets.
+- Day view (weekly activity): newest workout or run first.
+- Sharing: a shared workout shows every exercise, set and weight, like the day view. Sharing right after a workout shares that workout. Links are short (thejunglepark.com/#s-k7m2qx), are never printed on screen (Share and Copy link buttons instead), and open for anyone, even people without an account (they see the card and a Join button). Long gym, coach and invite links are swapped for short ones when copied or shared.
+- Links into the app (friend code, gym, coach, invite) opened by someone who is signed out now carry on after they sign in.
+- Admin dashboard requests (applications, support, payment reports) are now also stored in Firestore (ab/...), encrypted to the admin key as before. The relay forgets messages after 12 hours (big ones with photos after 3), so requests sent while the dashboard was closed were lost. Use jungle-park-admin.html 1.1.0 (kept on your computer, never on GitHub): it reads both. Requests still waiting on people's phones are stored the next time they open the app.
+
 ACTION NEEDED FOR 3.14 (Firebase console)
-1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access".
+1. Firestore → Rules: replace everything with firestore.rules from this folder → Publish. It adds the rules for coach plans (coaching/...). Without it, saving a plan shows "You don't have access", and (new in this update) the rules for short share links (s/...), friend codes (fc/...) and admin requests (ab/...). Until you publish them, share links fall back to the old long links and typed friend codes use the relay only.
 2. Firestore → Indexes → Single field → Add exemption: Collection ID "cplans", Field path "coachUid", tick Collection group, Ascending on → Save. Do the same for Collection ID "clogs". (Or firebase deploy --only firestore:indexes with firestore.indexes.json.)
 3. Authentication → Settings → Authorized domains: thejunglepark.com and www.thejunglepark.com must be listed, or Google and phone sign-in fail on the site.
 4. Phone sign-in needs the Blaze (pay as you go) plan, and Authentication → Settings → SMS region policy must allow Ethiopia.

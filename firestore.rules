@@ -9,6 +9,9 @@ rules_version = '2';
 //  gyms/<gid>/transfers/<id>         a coach hands a member to another coach; the other coach accepts or declines
 //  gyms/<gid>/payments/<id>          the gym's own finance records (owners only)
 //  gyms/<gid>/receipts/<id>          receipt photos for those records (owners only)
+//  s/<id>                            short share links (3.14): anyone can open one, the signed-in author creates it
+//  fc/<CODE>                         friend codes (3.14): anyone can look one up, only its owner writes it
+//  ab/<id>                           requests to the JUNGLE PARK admin dashboard, sealed to the admin key (3.14)
 //
 // Who is an approved gym or coach is decided by JUNGLE PARK's signed access keys, which the apps check. These rules
 // make sure nobody can write as someone else.
@@ -51,6 +54,40 @@ service cloud.firestore {
                       && request.resource.data.title is string && request.resource.data.title.size() <= 200
                       && request.resource.data.get('body', '').size() <= 600;
       }
+    }
+
+    // short share links: thejunglepark.com/#s-k7m2qx. Readable by anyone with the link (no sign-in needed),
+    // created once by a signed-in person, never edited; the author may delete it.
+    match /s/{id} {
+      allow get: if id.matches('[a-z0-9]{6,12}');
+      allow create: if signedIn() && id.matches('[a-z0-9]{6,12}')
+                    && request.resource.data.by == me()
+                    && request.resource.data.keys().hasOnly(['kind', 'payload', 'name', 'by', 'ts', 'to'])
+                    && request.resource.data.kind is string && request.resource.data.kind.size() <= 20
+                    && request.resource.data.get('payload', '').size() <= 40000
+                    && request.resource.data.get('to', '').size() <= 300
+                    && request.resource.data.get('name', '').size() <= 80;
+      allow delete: if signedIn() && resource.data.by == me();
+    }
+    // friend codes (8 letters, like K7M2-QX4P): anyone can look one up; only its owner creates or changes it
+    match /fc/{code} {
+      allow get: if code.matches('[2-9A-Z]{8}');
+      allow create: if signedIn() && code.matches('[2-9A-Z]{8}') && request.resource.data.uid == me()
+                    && request.resource.data.keys().hasOnly(['uid', 'pid', 'name', 'fs', 'ts']);
+      allow update: if signedIn() && resource.data.uid == me() && request.resource.data.uid == me()
+                    && request.resource.data.keys().hasOnly(['uid', 'pid', 'name', 'fs', 'ts']);
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+
+    // requests to the admin dashboard (applications, support, payments). Each one is encrypted in the app to the
+    // admin key, so only jungle-park-admin.html can read it; the dashboard has no Firebase account, so reading is open.
+    // Signed-in people can add one; nobody can change or delete one.
+    match /ab/{id} {
+      allow get, list: if true;
+      allow create: if signedIn() && id.size() <= 40
+                    && request.resource.data.keys().hasOnly(['box', 'ts', 'g', 'i', 'n'])
+                    && request.resource.data.box is string && request.resource.data.box.size() <= 950000
+                    && request.resource.data.ts is int;
     }
 
     match /gyms/{gid} {
