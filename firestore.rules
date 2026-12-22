@@ -16,6 +16,9 @@ rules_version = '2';
 //  rx/<topic>/m/<id>                 messages between coaches, gyms and clients (same sealed text as the relay) (3.14)
 //  dir/<uid>_<kind>                  coach listings, signed by the coach (3.14)
 //  config/app                        the reset switch: read by every app, written only from the Firebase console (3.14)
+//  lib/<id>                           coach exercise videos approved by JUNGLE PARK (signed approval) (3.14)
+//  gyms/<gid>/classes/<cid>[/bookings/<uid>]  class schedule and bookings (3.14)
+//  events/<eid>[/going/<uid>]        events by approved organizers, and who is going (3.14)
 //
 // Who is an approved gym or coach is decided by JUNGLE PARK's signed access keys, which the apps check. These rules
 // make sure nobody can write as someone else.
@@ -132,6 +135,68 @@ service cloud.firestore {
     match /config/{doc} {
       allow get: if true;
       allow list, write: if false;
+    }
+
+    // coach exercise videos: published by the coach after JUNGLE PARK approves them (the approval is signed with
+    // the admin key and checked by every app before a video is shown)
+    match /lib/{id} {
+      allow get, list: if true;
+      allow create, update: if signedIn() && request.resource.data.by == me() && id.size() <= 40
+                            && request.resource.data.keys().hasOnly(['coachId', 'by', 'coach', 'title', 'ex', 'cat', 'desc', 'cues', 'url', 'link', 'ts', 'ap']);
+      allow delete: if signedIn() && resource.data.by == me();
+    }
+
+    // ----- gym & studio classes -----
+    function clsBk(gid, cid) { return /databases/$(database)/documents/gyms/$(gid)/classes/$(cid)/bookings/$(me()); }
+    // a member may only move the seat count by one, together with their own booking
+    function seatMove(gid, cid) {
+      let before = resource.data.get('n', 0);
+      let after = request.resource.data.get('n', 0);
+      return signedIn() && changes().hasOnly(['n'])
+        && ((after == before + 1 && (resource.data.get('cap', 0) == 0 || after <= resource.data.get('cap', 0))
+             && getAfter(clsBk(gid, cid)).data.status == 'booked'
+             && (!exists(clsBk(gid, cid)) || get(clsBk(gid, cid)).data.status != 'booked'))
+         || (after == before - 1 && exists(clsBk(gid, cid)) && get(clsBk(gid, cid)).data.status == 'booked'
+             && getAfter(clsBk(gid, cid)).data.status == 'cancelled'));
+    }
+    match /gyms/{gid}/classes/{cid} {
+      allow get, list: if true;
+      allow create, delete: if isOwner(gid);
+      allow update: if isOwner(gid) || seatMove(gid, cid);
+      match /bookings/{uid} {
+        allow get: if signedIn() && (me() == uid || isOwner(gid));
+        allow list: if isOwner(gid);
+        allow create, update: if isOwner(gid)
+          || (signedIn() && me() == uid && request.resource.data.uid == me()
+              && request.resource.data.status in ['booked', 'cancelled']);
+        allow delete: if isOwner(gid);
+      }
+    }
+
+    // ----- events by approved organizers (the app checks the organizer's signed key before showing one) -----
+    function evDoc(eid) { return get(/databases/$(database)/documents/events/$(eid)).data; }
+    function evGo(eid) { return /databases/$(database)/documents/events/$(eid)/going/$(me()); }
+    function rsvpMove(eid) {
+      let before = resource.data.get('n', 0);
+      let after = request.resource.data.get('n', 0);
+      return signedIn() && changes().hasOnly(['n'])
+        && ((after == before + 1 && (resource.data.get('cap', 0) == 0 || after <= resource.data.get('cap', 0))
+             && getAfter(evGo(eid)).data.status == 'going' && (!exists(evGo(eid)) || get(evGo(eid)).data.status != 'going'))
+         || (after == before - 1 && exists(evGo(eid)) && get(evGo(eid)).data.status == 'going'
+             && getAfter(evGo(eid)).data.status == 'cancelled'));
+    }
+    match /events/{eid} {
+      allow get, list: if true;
+      allow create: if signedIn() && request.resource.data.by == me() && request.resource.data.get('n', 0) == 0;
+      allow update: if (signedIn() && resource.data.by == me() && request.resource.data.by == me()) || rsvpMove(eid);
+      allow delete: if signedIn() && resource.data.by == me();
+      match /going/{uid} {
+        allow get: if signedIn() && (me() == uid || evDoc(eid).by == me());
+        allow list: if signedIn() && evDoc(eid).by == me();
+        allow create, update: if (signedIn() && me() == uid && request.resource.data.uid == me()
+                                  && request.resource.data.status in ['going', 'cancelled'])
+                              || (signedIn() && evDoc(eid).by == me());
+      }
     }
 
     match /gyms/{gid} {
