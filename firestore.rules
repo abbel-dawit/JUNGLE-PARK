@@ -13,6 +13,9 @@ rules_version = '2';
 //  fc/<CODE>                         friend codes (3.14): anyone can look one up, only its owner writes it
 //  ab/<id>                           requests to the JUNGLE PARK admin dashboard, sealed to the admin key (3.14)
 //  ar/<id>                           replies and access keys from the admin dashboard, sealed to the person's reply channel (3.14)
+//  rx/<topic>/m/<id>                 messages between coaches, gyms and clients (same sealed text as the relay) (3.14)
+//  dir/<uid>_<kind>                  coach listings, signed by the coach (3.14)
+//  config/app                        the reset switch: read by every app, written only from the Firebase console (3.14)
 //
 // Who is an approved gym or coach is decided by JUNGLE PARK's signed access keys, which the apps check. These rules
 // make sure nobody can write as someone else.
@@ -101,6 +104,34 @@ service cloud.firestore {
                     && request.resource.data.to is string && request.resource.data.to.size() <= 64
                     && request.resource.data.m is string && request.resource.data.m.size() <= 900000
                     && request.resource.data.ts is int;
+    }
+
+    // messages between coaches, gyms and clients: the same end-to-end encrypted text that goes through the relay,
+    // kept so it arrives even when the other app was closed. Only the two people who share the channel can read it.
+    match /rx/{topic}/m/{id} {
+      allow get, list: if true;
+      allow create: if signedIn() && topic.size() <= 64 && id.size() <= 40
+                    && request.resource.data.keys().hasOnly(['m', 'ts', 'by'])
+                    && request.resource.data.by == me()
+                    && request.resource.data.m is string && request.resource.data.m.size() <= 900000
+                    && request.resource.data.ts is int;
+    }
+    // coach listings: signed by the coach's key on their device (the app checks the signature); one document per
+    // account and kind, and only that account can write it
+    match /dir/{id} {
+      allow get, list: if true;
+      allow create, update: if signedIn() && id.matches(request.auth.uid + '_[a-z]+')
+                            && request.resource.data.keys().hasOnly(['o', 'ts', 'by'])
+                            && request.resource.data.by == me()
+                            && request.resource.data.o is string && request.resource.data.o.size() <= 400000;
+      allow delete: if signedIn() && resource.data.by == me();
+    }
+
+    // app settings, including the reset switch. Apps can read it; nobody can write it from an app or a browser
+    // (the Firebase console is not bound by these rules). The reset code must also carry JUNGLE PARK's signature.
+    match /config/{doc} {
+      allow get: if true;
+      allow list, write: if false;
     }
 
     match /gyms/{gid} {
