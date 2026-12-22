@@ -12,6 +12,7 @@ rules_version = '2';
 //  s/<id>                            short share links (3.14): anyone can open one, the signed-in author creates it
 //  fc/<CODE>                         friend codes (3.14): anyone can look one up, only its owner writes it
 //  ab/<id>                           requests to the JUNGLE PARK admin dashboard, sealed to the admin key (3.14)
+//  ar/<id>                           replies and access keys from the admin dashboard, sealed to the person's reply channel (3.14)
 //
 // Who is an approved gym or coach is decided by JUNGLE PARK's signed access keys, which the apps check. These rules
 // make sure nobody can write as someone else.
@@ -87,6 +88,18 @@ service cloud.firestore {
       allow create: if signedIn() && id.size() <= 40
                     && request.resource.data.keys().hasOnly(['box', 'ts', 'g', 'i', 'n'])
                     && request.resource.data.box is string && request.resource.data.box.size() <= 950000
+                    && request.resource.data.ts is int;
+    }
+
+    // replies, approvals and access keys from the admin dashboard to one person. Each is encrypted with that person's
+    // secret reply channel, so only their app can read it (and access keys are signed, so they cannot be faked).
+    // The dashboard has no Firebase account, so it writes without signing in; nobody can change or delete one.
+    match /ar/{id} {
+      allow get, list: if true;
+      allow create: if id.size() <= 40
+                    && request.resource.data.keys().hasOnly(['to', 'm', 'ts'])
+                    && request.resource.data.to is string && request.resource.data.to.size() <= 64
+                    && request.resource.data.m is string && request.resource.data.m.size() <= 900000
                     && request.resource.data.ts is int;
     }
 
