@@ -208,11 +208,16 @@ service cloud.firestore {
 
       match /coaches/{coachUid} {
         allow read: if true;
-        allow create: if signedIn() && coachUid == me() && request.resource.data.uid == me()
-                      && request.resource.data.status == 'requested';
+        allow create: if (signedIn() && coachUid == me() && request.resource.data.uid == me()
+                          && request.resource.data.status == 'requested')
+                      // the gym invites an approved coach; the coach accepts or declines
+                      || (isOwner(gid) && request.resource.data.uid == coachUid && request.resource.data.status == 'invited');
         allow update: if isOwner(gid)
                       || (coachUid == me() && request.resource.data.status in ['requested', 'left']
-                          && changes().hasOnly(['status', 'name', 'msg', 'key', 'pid', 'requestedAt', 'updatedAt']));
+                          && changes().hasOnly(['status', 'name', 'msg', 'key', 'pid', 'requestedAt', 'updatedAt']))
+                      || (coachUid == me() && resource.data.status == 'invited'
+                          && request.resource.data.status in ['active', 'declined']
+                          && changes().hasOnly(['status', 'decidedAt', 'updatedAt', 'key', 'pid']));
         allow delete: if isOwner(gid) || coachUid == me();
       }
 
@@ -247,6 +252,13 @@ service cloud.firestore {
                       || (signedIn() && resource.data.status == 'pending' && changes().hasOnly(['status', 'decidedAt'])
                           && ((resource.data.to.uid == me() && request.resource.data.status in ['accepted', 'declined'])
                               || (resource.data.from.uid == me() && request.resource.data.status == 'cancelled')));
+      }
+
+      // check-ins: a member records their own visit; only the gym reads them
+      match /checkins/{cid} {
+        allow read: if isOwner(gid);
+        allow create: if signedIn() && request.resource.data.uid == me() && request.resource.data.ts is number
+                      && request.resource.data.get('name', '').size() <= 80;
       }
 
       match /payments/{pid} {
