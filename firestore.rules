@@ -203,7 +203,18 @@ service cloud.firestore {
       allow read: if true;
       allow create: if signedIn() && request.resource.data.owners == [me()] && request.resource.data.key is string;
       // owners can add co-owners but never remove themselves by accident
-      allow update: if isOwner(gid) && request.resource.data.owners.hasAny([me()]);
+      allow update: if (isOwner(gid) && request.resource.data.owners.hasAny([me()]))
+                    // a one-time manager invite: the owner stores only a hash of the code; whoever opens the link
+                    // within 48 hours adds themselves (and nothing else) and the invite is used up
+                    || (signedIn() && resource.data.get('ownerInvite', '') != ''
+                        && request.time.toMillis() < resource.data.get('ownerInviteAt', 0) + 172800000
+                        && request.resource.data.claim is string
+                        && hashing.sha256(request.resource.data.claim).toBase64() == resource.data.ownerInvite
+                        && request.resource.data.owners.hasAll(resource.data.owners)
+                        && request.resource.data.owners.size() == resource.data.owners.size() + 1
+                        && request.resource.data.owners.hasAny([me()])
+                        && request.resource.data.ownerInvite == ''
+                        && changes().hasOnly(['owners', 'claim', 'ownerInvite', 'ownerInviteAt']));
       allow delete: if false;
 
       match /coaches/{coachUid} {
