@@ -60,6 +60,8 @@ service cloud.firestore {
         allow create: if signedIn() && request.resource.data.from == me()
                       && request.resource.data.title is string && request.resource.data.title.size() <= 200
                       && request.resource.data.get('body', '').size() <= 600;
+        // the sender can take back what they sent (e.g. a gym cancelling a coach invite)
+        allow delete: if signedIn() && resource.data.from == me();
       }
     }
 
