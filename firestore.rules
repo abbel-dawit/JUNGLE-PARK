@@ -134,6 +134,16 @@ service cloud.firestore {
 
     // app settings, including the reset switch. Apps can read it; nobody can write it from an app or a browser
     // (the Firebase console is not bound by these rules). The reset code must also carry JUNGLE PARK's signature.
+    // signed list of turned-off / active access keys from the admin dashboard (the app checks the signature)
+    match /rv/{id} {
+      allow get, list: if true;
+      allow create: if request.resource.data.keys().hasOnly(['p', 'sig', 'at'])
+                    && request.resource.data.p is string && request.resource.data.p.size() < 200000
+                    && request.resource.data.sig is string && request.resource.data.sig.size() < 200
+                    && request.resource.data.at is int;
+      allow update, delete: if false;
+    }
+
     match /config/{doc} {
       allow get: if true;
       allow list, write: if false;

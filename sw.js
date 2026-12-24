@@ -1,4 +1,4 @@
-const C='jp-v110';const APPJS='app-500d4cfd90.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-9672536a00.js');PRE.push('app-35754930a8.css');
+const C='jp-v110';const APPJS='app-31e1eb85a3.js';const T='jp-tiles-v1';const PRE=['index.html','manifest.webmanifest','icon192.png','icon512.png','icon180.png','icon-maskable-192.png','icon-maskable-512.png','favicon-16.png','favicon-32.png','favicon-48.png','favicon.ico'];if(!/^__/.test(APPJS))PRE.push(APPJS);PRE.push('app-76c2087d52.js');PRE.push('app-bdf9f2f25e.css');
 // install: fetch fresh copies (never from the browser's HTTP cache), then take over right away.
 // (v3.4: index.html is fetched once; "./" is served from the same saved copy instead of downloading the page twice)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
