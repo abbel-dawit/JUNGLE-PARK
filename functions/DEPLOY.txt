@@ -1,0 +1,34 @@
+JUNGLE PARK - afroOtp (Ethiopian phone sign-in through AfroMessage)
+Run these in Google Cloud Shell (console.cloud.google.com, the >_ button), one block at a time.
+
+1) Project and services
+gcloud config set project the-jungle-park
+gcloud services enable cloudfunctions.googleapis.com cloudbuild.googleapis.com run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com iamcredentials.googleapis.com
+
+2) Your AfroMessage API token, stored as a secret (replace PASTE_TOKEN_HERE; keep the quotes)
+printf '%s' 'PASTE_TOKEN_HERE' | gcloud secrets create afro-token --data-file=-
+
+3) Permissions for the function
+SA=199525416638-compute@developer.gserviceaccount.com
+gcloud secrets add-iam-policy-binding afro-token --member=serviceAccount:$SA --role=roles/secretmanager.secretAccessor
+gcloud iam service-accounts add-iam-policy-binding $SA --member=serviceAccount:$SA --role=roles/iam.serviceAccountTokenCreator
+gcloud projects add-iam-policy-binding the-jungle-park --member=serviceAccount:$SA --role=roles/firebaseauth.admin --condition=None
+gcloud projects add-iam-policy-binding the-jungle-park --member=serviceAccount:$SA --role=roles/datastore.user --condition=None
+
+4) Get the code from the repo and deploy
+cd ~ && rm -rf JUNGLE-PARK && git clone --depth 1 https://github.com/abbel-dawit/JUNGLE-PARK && cd JUNGLE-PARK/functions
+gcloud functions deploy afroOtp --gen2 --runtime=nodejs22 --region=europe-west1 --source=. --entry-point=afroOtp --trigger-http --allow-unauthenticated --set-secrets=AFRO_TOKEN=afro-token:latest --memory=256Mi --max-instances=5
+
+   Optional: if AfroMessage gave you an identifier ID or an approved sender name, add to the deploy line:
+   --set-env-vars=AFRO_FROM=YOUR_IDENTIFIER_ID,AFRO_SENDER=YOUR_SENDER_NAME
+
+5) Test (sends a real SMS; replace the number)
+curl -X POST -H "Origin: https://thejunglepark.com" -H "Content-Type: application/json" -d '{"op":"send","phone":"+2519XXXXXXXX"}' https://europe-west1-the-jungle-park.cloudfunctions.net/afroOtp
+   Expect: {"ok":true,"ttl":300}
+
+Change the token later:
+printf '%s' 'NEW_TOKEN' | gcloud secrets versions add afro-token --data-file=-
+then run the deploy line in step 4 again.
+
+See errors:
+gcloud functions logs read afroOtp --region=europe-west1 --gen2 --limit=30
